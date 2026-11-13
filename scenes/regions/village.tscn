@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://btc1kqqy01pp2" path="res://assets/game/mira.png" id="8_dh4i6"]
 [ext_resource type="Texture2D" uid="uid://cbtnge7hrefcj" path="res://assets/game/flint.png" id="9_i2ytk"]
 [ext_resource type="Texture2D" uid="uid://dt0dxh0mq201v" path="res://assets/game/nature.png" id="11_nbv0b"]
+[ext_resource type="PackedScene" path="res://scenes/objects/flip_board.tscn" id="20_flip_board"]
+[ext_resource type="PackedScene" path="res://scenes/objects/flip_slab.tscn" id="21_flip_slab"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vg56g"]
 texture = ExtResource("2_cmb1o")
@@ -2208,3 +2210,10 @@ position = Vector2(0, 11)
 
 [node name="Collision" type="CollisionShape2D" parent="Tree062/Body" unique_id=285617963]
 shape = SubResource("RectangleShape2D_2joad")
+
+[node name="FlipBoard" parent="." unique_id=943110181 instance=ExtResource("20_flip_board")]
+position = Vector2(404, 426)
+dimensions = Vector2i(10, 10)
+
+[node name="FlipSlab" parent="FlipBoard" unique_id=1208724526 instance=ExtResource("21_flip_slab")]
+position = Vector2(80, 80)

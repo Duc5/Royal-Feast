@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/flip_slab.gd" id="1_slab"]
+[ext_resource type="SpriteFrames" path="res://assets/game/puzzles/flip_slab_frames.tres" id="2_frames"]
+
+; Solid footprint, slightly smaller than a 32px grid cell.
+[sub_resource type="RectangleShape2D" id="SlabBody"]
+size = Vector2(28, 28)
+
+; Separate shape for receiving spatula hits.
+[sub_resource type="RectangleShape2D" id="SlabHitArea"]
+size = Vector2(28, 28)
+
+; World layer: the chef already collides with this layer.
+[node name="FlipSlab" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_slab")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("SlabBody")
+
+; Each 96px frame is anchored at the source cell and includes its travel.
+[node name="Visual" type="Node2D" parent="."]
+
+; Nearest filtering preserves hard pixel edges. The script sets frames;
+; autoplay is intentionally disabled to keep one authoritative timer.
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual"]
+texture_filter = 1
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+
+; The attack checks an area's parent for receive_hit(), so keep this
+; area directly beneath FlipSlab. Damageable layer has bit value 4.
+[node name="DamageReceiver" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = true
+
+[node name="Collision" type="CollisionShape2D" parent="DamageReceiver"]
+shape = SubResource("SlabHitArea")
