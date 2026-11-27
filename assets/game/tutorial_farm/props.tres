@@ -1,0 +1,126 @@
+[gd_resource type="TileSet" load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/game/tutorial_farm/raised_vegetable_bed.png" id="beds"]
+[ext_resource type="Texture2D" path="res://assets/game/tutorial_farm/tomato_vines.png" id="tomatoes"]
+[ext_resource type="Texture2D" path="res://assets/game/tutorial_farm/raised_herb_planter.png" id="herbs"]
+[ext_resource type="Texture2D" path="res://assets/game/tutorial_farm/compost_bin.png" id="compost"]
+[ext_resource type="Texture2D" path="res://assets/game/tutorial_farm/supported_sockets.png" id="sockets"]
+[ext_resource type="Texture2D" path="res://assets/game/tutorial_farm/stone_trough.png" id="trough"]
+[ext_resource type="Texture2D" path="res://assets/game/house.png" id="timber"]
+[ext_resource type="Texture2D" path="res://assets/game/nature.png" id="hedges"]
+
+[sub_resource type="TileSetAtlasSource" id="beds"]
+texture = ExtResource("beds")
+texture_region_size = Vector2i(16, 16)
+0:0/size_in_atlas = Vector2i(4, 4)
+0:0/0 = 0
+0:0/0/custom_data_0 = "raised_vegetable_bed"
+
+[sub_resource type="TileSetAtlasSource" id="tomatoes"]
+texture = ExtResource("tomatoes")
+texture_region_size = Vector2i(16, 16)
+0:0/size_in_atlas = Vector2i(2, 3)
+0:0/0 = 0
+0:0/0/custom_data_0 = "tomatoes_ripe"
+2:0/size_in_atlas = Vector2i(2, 3)
+2:0/0 = 0
+2:0/0/custom_data_0 = "tomatoes_picked"
+4:0/size_in_atlas = Vector2i(2, 3)
+4:0/0 = 0
+4:0/0/custom_data_0 = "tomatoes_immature"
+
+[sub_resource type="TileSetAtlasSource" id="herbs"]
+texture = ExtResource("herbs")
+texture_region_size = Vector2i(16, 16)
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/custom_data_0 = "raised_herb_planter"
+
+[sub_resource type="TileSetAtlasSource" id="compost"]
+texture = ExtResource("compost")
+texture_region_size = Vector2i(16, 16)
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/custom_data_0 = "compost_bin"
+
+[sub_resource type="TileSetAtlasSource" id="sockets"]
+texture = ExtResource("sockets")
+texture_region_size = Vector2i(16, 16)
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/custom_data_0 = "irrigation_chamber"
+2:0/size_in_atlas = Vector2i(2, 2)
+2:0/0 = 0
+2:0/0/custom_data_0 = "broken_bridge_socket"
+
+[sub_resource type="TileSetAtlasSource" id="trough"]
+texture = ExtResource("trough")
+texture_region_size = Vector2i(16, 16)
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/custom_data_0 = "trough_filled"
+2:0/size_in_atlas = Vector2i(2, 2)
+2:0/0 = 0
+2:0/0/custom_data_0 = "trough_empty"
+
+[sub_resource type="TileSetAtlasSource" id="timber"]
+texture = ExtResource("timber")
+texture_region_size = Vector2i(16, 16)
+8:4/0 = 0
+8:4/0/custom_data_0 = "fence_8_4"
+9:4/0 = 0
+9:4/0/custom_data_0 = "fence_9_4"
+10:4/0 = 0
+10:4/0/custom_data_0 = "fence_10_4"
+11:4/0 = 0
+11:4/0/custom_data_0 = "fence_11_4"
+12:4/0 = 0
+12:4/0/custom_data_0 = "fence_12_4"
+13:4/0 = 0
+13:4/0/custom_data_0 = "fence_13_4"
+14:4/0 = 0
+14:4/0/custom_data_0 = "fence_14_4"
+8:5/0 = 0
+8:5/0/custom_data_0 = "fence_8_5"
+9:5/0 = 0
+9:5/0/custom_data_0 = "fence_9_5"
+10:5/0 = 0
+10:5/0/custom_data_0 = "fence_10_5"
+11:5/0 = 0
+11:5/0/custom_data_0 = "fence_11_5"
+12:5/0 = 0
+12:5/0/custom_data_0 = "fence_12_5"
+13:5/0 = 0
+13:5/0/custom_data_0 = "fence_13_5"
+14:5/0 = 0
+14:5/0/custom_data_0 = "fence_14_5"
+8:6/size_in_atlas = Vector2i(2, 2)
+8:6/0 = 0
+8:6/0/custom_data_0 = "garden_entrance_sign"
+25:14/size_in_atlas = Vector2i(4, 5)
+25:14/0 = 0
+25:14/0/custom_data_0 = "maintenance_hut"
+
+[sub_resource type="TileSetAtlasSource" id="hedges"]
+texture = ExtResource("hedges")
+texture_region_size = Vector2i(16, 16)
+0:0/size_in_atlas = Vector2i(2, 1)
+0:0/0 = 0
+0:0/0/custom_data_0 = "hedge_round"
+6:0/size_in_atlas = Vector2i(2, 1)
+6:0/0 = 0
+6:0/0/custom_data_0 = "hedge_layered"
+
+[resource]
+tile_size = Vector2i(16, 16)
+custom_data_layer_0/name = "asset_name"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("beds")
+sources/1 = SubResource("tomatoes")
+sources/2 = SubResource("herbs")
+sources/3 = SubResource("compost")
+sources/4 = SubResource("sockets")
+sources/5 = SubResource("trough")
+sources/6 = SubResource("timber")
+sources/7 = SubResource("hedges")
+metadata/purpose = "Garden props only; footprints and collisions belong to the region."

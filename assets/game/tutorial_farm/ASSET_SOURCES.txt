@@ -1,0 +1,56 @@
+Royal Feast - Irrigation Garden Graphics
+
+REUSED ARTWORK
+Ninja Adventure by Pixel-boy and AAA.
+Pack: https://pixel-boy.itch.io/ninja-adventure-asset-pack
+Licence: CC0 1.0 Universal.
+Original licence: assets/source/ninja_adventure/LICENSE.txt
+Original credits: assets/source/ninja_adventure/README.md
+
+Unmodified imported textures used by the garden graphics resources:
+- assets/game/floor.png: paths, cultivated soil, grass, stone banks and water.
+- assets/game/house.png: timber fences, entrance posts/sign and hut artwork.
+- assets/game/nature.png: leafy hedge sections.
+The existing assets/game/environment/water_ripples.png remains available for
+later pond decoration. Its existing animation controller is river-specific.
+The preview includes the existing slab for scale only; its source texture,
+SpriteFrames and scripts are unchanged.
+
+GARDEN-SPECIFIC RASTER ARTWORK
+The following images were prepared for this project. They are not part of
+Ninja Adventure and are not represented as covered by that pack's CC0 licence.
+Native output uses hard alpha, nearest-neighbour sizing and colours sampled
+from the existing environment textures. No runtime drawing is required.
+
+raised_vegetable_bed.png - 64 x 64. One timber-edged cultivated bed; four
+16px tiles wide and high, matching the two-by-two logical-cell crop beds.
+tomato_vines.png - 96 x 48. Three 32 x 48 frames, left to right: ripe,
+picked, immature. Align the bottom of each frame with its planting position.
+raised_herb_planter.png - 32 x 32. Heavy raised stone planter for X at (6,6).
+compost_bin.png - 32 x 32. Solid timber compost bin.
+supported_sockets.png - 64 x 32. Two 32 x 32 frames: irrigation chamber,
+then broken bridge socket. Neither includes a slab or a traversable cover.
+stone_trough.png - 64 x 32. Two 32 x 32 frames: filled, then empty.
+irrigation_channels.png - 128 x 64. Eight columns and four rows of 16px
+tiles. Rows 0-1 are wet; rows 2-3 are corresponding dry variants.
+Column order within each pair of rows:
+  Row 0: NS, EW, NE, NW, SE, SW, NES, NEW.
+  Row 1: NSW, ESW, NESW, N end, E end, S end, W end, NS culvert.
+Directions describe open connections. Dry counterparts use the same order.
+
+GRAPHICS RESOURCES
+terrain.tres: named 16px ground, bank, reservoir and channel atlas entries.
+props.tres: named multi-tile prop entries and reused fence/hedge/hut art.
+The TileSet custom field asset_name is an editor label, not a gameplay rule.
+No physics, navigation, puzzle state or scene behaviour is supplied here.
+The hut texture includes its roof silhouette. Its visible outline must not
+be treated as the logical collision footprint when building the region.
+
+asset_preview.png is a labelled viewing sheet, not gameplay scenery.
+It shows enlarged native sprites and representative unmodified pack art.
+
+IMPORT AND USE
+Keep lossless texture import, no mipmaps, and nearest texture filtering.
+Environment tiles remain 16px; puzzle cells remain 32px.
+Use ordinary Sprite2D / TileMapLayer art in the later region scene.
+The region will supply all collisions and wet/dry state changes separately.
