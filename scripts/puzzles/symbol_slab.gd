@@ -8,9 +8,12 @@ var is_sun: bool = true # track the state of our slab
 @onready var sun_slab: Sprite2D = $Visual/SunSlab
 @onready var moon_slab: Sprite2D = $Visual/MoonSlab
 
+var manager: Slab_Manager # import puzzle logic manager
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	is_sun = starts_sun
+	manager = get_parent() as Slab_Manager
 	update_face()
 
 
@@ -29,7 +32,10 @@ func set_face() -> void: # change the bool and call the visual changer
 func receive_hit(aim: Vector2, reflected: bool) -> void: # detect hits
 	if State.controls_locked: 
 		return
-	set_face()
+	if manager != null: 
+		manager.each_flip(index)
+	else:
+		set_face() # incase slab has no manager
 	Sound.effect("whack")
 	
 	
