@@ -179,8 +179,8 @@ func finish_flip() -> void:
 
 func set_platform_mode(enabled: bool) -> void:
 	is_platform = enabled
-	if not moving:
-		collision.set_deferred("disabled", enabled)
+	if not moving: #only disable collision if not flipping
+		collision.set_deferred("disabled", enabled) #disable collision
 
 
 func reset_motion(world_position: Vector2) -> void:

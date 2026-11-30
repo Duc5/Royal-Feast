@@ -51,11 +51,22 @@ func sync_environment() -> void:
 
 
 func sync_platforms() -> void:
-	for slab: StaticBody2D in board.initial_cells:
-		slab.set_platform_mode(board.get_slab_cell(slab) in board.supported_cells)
+	
+#	disable collision of slab when it is in position
+	for slab: StaticBody2D in board.initial_cells: 
+		var current_cell = board.get_slab_cell(slab)
+#		#if slab's current position is in the list of change-into-walkable cekks
+		var is_supported = current_cell in board.supported_cells
+		slab.set_platform_mode(is_supported)
+
+#	disable collision of water cell if needed
 	for cell: Vector2i in board.socket_blockers:
 		var blocker: StaticBody2D = board.socket_blockers[cell]
-		blocker.get_node("Collision").set_deferred("disabled", board.occupants.has(cell))
+		var has_slab = board.occupants.has(cell)
+		var water_collision = blocker.get_node("Collision")
+		
+ #		change collision of water cell depending on if slab on it 
+		water_collision.set_deferred("disabled", has_slab)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
