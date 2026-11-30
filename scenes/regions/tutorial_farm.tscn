@@ -16,6 +16,10 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/flip_slab.tscn" id="14_nyyc1"]
 [ext_resource type="Script" path="res://scripts/puzzles/flip_slab.gd" id="15_wmbgr"]
 
+[ext_resource type="Texture2D" path="res://assets/game/environment/water_ripples.png" id="16_flow_texture"]
+[ext_resource type="Shader" path="res://assets/game/environment/ripple_mask.gdshader" id="17_flow_mask"]
+[ext_resource type="AudioStream" path="res://assets/game/tutorial_farm/irrigation_flow.wav" id="18_flow_sound"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_brhuw"]
 size = Vector2(960, 16)
 
@@ -3209,6 +3213,33 @@ region = Rect2(224, 64, 16, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_4aus0"]
 atlas = ExtResource("3_qmj2a")
 region = Rect2(224, 64, 16, 32)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flow"]
+shader = ExtResource("17_flow_mask")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flow_0"]
+atlas = ExtResource("16_flow_texture")
+region = Rect2(6, 6, 4, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flow_1"]
+atlas = ExtResource("16_flow_texture")
+region = Rect2(22, 6, 4, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flow_2"]
+atlas = ExtResource("16_flow_texture")
+region = Rect2(38, 6, 4, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flow_3"]
+atlas = ExtResource("16_flow_texture")
+region = Rect2(54, 6, 4, 4)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_flow"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_flow_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_flow_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_flow_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_flow_3")}],
+"loop": true,
+"name": &"flow",
+"speed": 5.0
+}]
 
 [node name="TutorialFarm" type="Node2D" unique_id=364211917]
 texture_filter = 1
@@ -7276,40 +7307,152 @@ position = Vector2(96, 144)
 rotation = 1.5707964
 texture = SubResource("AtlasTexture_g7v7t")
 
+[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover96"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
+
+[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover96"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, 6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
+
 [node name="Cover112" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=1424048391]
 position = Vector2(112, 144)
 rotation = 1.5707964
 texture = SubResource("AtlasTexture_dngwf")
+
+[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover112"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
+
+[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover112"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, 6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
 
 [node name="Cover128" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=394501611]
 position = Vector2(128, 144)
 rotation = 1.5707964
 texture = SubResource("AtlasTexture_3k08k")
 
+[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover128"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
+
+[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover128"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, 6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
+
 [node name="Cover144" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=746754252]
 position = Vector2(144, 144)
 rotation = 1.5707964
 texture = SubResource("AtlasTexture_i13ia")
+
+[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover144"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
+
+[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover144"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, 6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
 
 [node name="Cover160" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=1099283371]
 position = Vector2(160, 144)
 rotation = 1.5707964
 texture = SubResource("AtlasTexture_h74yn")
 
+[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover160"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
+
+[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover160"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, 6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
+
 [node name="Cover192" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=1843883769]
 position = Vector2(192, 144)
 rotation = 1.5707964
 texture = SubResource("AtlasTexture_251wl")
+
+[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover192"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
+
+[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover192"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, 6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
 
 [node name="Cover208" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=1879379043]
 position = Vector2(208, 144)
 rotation = 1.5707964
 texture = SubResource("AtlasTexture_1oosn")
 
+[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover208"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
+
+[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover208"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, 6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
+
 [node name="Cover224" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=450750579]
 position = Vector2(224, 144)
 rotation = 1.5707964
 texture = SubResource("AtlasTexture_ulkux")
+
+[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover224"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
+
+[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover224"]
+material = SubResource("ShaderMaterial_flow")
+modulate = Color(1.3, 1.4, 1.4, 0.85)
+position = Vector2(0, 6)
+sprite_frames = SubResource("SpriteFrames_flow")
+animation = &"flow"
 
 [node name="Perimeter" type="Node2D" parent="GardenLayout" unique_id=673060407]
 
@@ -8198,6 +8341,12 @@ collision_mask = 0
 
 [node name="Collision" type="CollisionShape2D" parent="GardenLayout/SluiceChamber/WaterBlocker" unique_id=755950190]
 shape = SubResource("RectangleShape2D_rhxdy")
+
+[node name="WaterFlow" type="AudioStreamPlayer2D" parent="GardenLayout/SluiceChamber"]
+stream = ExtResource("18_flow_sound")
+volume_db = -23.0
+max_distance = 480.0
+attenuation = 1.2
 
 [node name="BrokenBridgeSocket" type="Node2D" parent="GardenLayout" unique_id=727830818]
 position = Vector2(240, 80)

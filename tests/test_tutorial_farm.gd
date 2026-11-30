@@ -10,6 +10,9 @@ var slab_a: StaticBody2D
 var slab_b: StaticBody2D
 var state: Node
 var failed := false
+var environment_changes := 0
+var reservoir_tiles: PackedByteArray
+var reservoir_tint: Color
 
 
 func _initialize() -> void:
@@ -212,7 +215,7 @@ func arrange_slabs(a_cell: Vector2i, b_cell: Vector2i) -> void:
 	board.occupants.clear()
 	board.occupants[a_cell] = slab_a
 	board.occupants[b_cell] = slab_b
-	farm.sync_platforms()
+	farm.sync_environment()
 	await frames(3)
 
 
@@ -317,7 +320,7 @@ func test_eight_flip_path() -> void:
 		if destination in board.supported_cells:
 			var blocker: StaticBody2D = board.socket_blockers[destination]
 			expect(not blocker.get_node("Collision").disabled, "Socket opened before landing")
-		await finish_flip()
+		await finish_environment_flip(slab, i <= 4, i < 4)
 		expect(board.get_slab_cell(slab) == destination, "Wrong solution landing at step " + str(i + 1))
 		if destination in board.supported_cells:
 			expect(slab.is_platform and slab.get_node("Collision").disabled, "Socket slab remained solid")
@@ -360,6 +363,152 @@ func test_water_barriers_and_platform_removal() -> void:
 	expect(board.world_to_cell(chef.global_position) == Vector2i(3, 6), "Reset stranded chef on a socket")
 	expect(not slab_b.is_platform, "Reset left B as a platform")
 	print("PASS: water blocks walking/jumping/dodging; platform removal and reset restore collisions.")
+
+
+func world_blocks(cell: Vector2i) -> bool:
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = board.cell_to_world(cell)
+	query.collision_mask = 1
+	return not chef.get_world_2d().direct_space_state.intersect_point(query).is_empty()
+
+
+func expect_irrigation(flowing: bool) -> void:
+	expect(farm.irrigation_flowing == flowing, "Irrigation disagrees with chamber occupancy")
+	expect(farm.flow_sound.playing == flowing, "Water sound disagrees with irrigation")
+	for channel: Sprite2D in farm.wet_channel_regions:
+		var expected: Rect2 = farm.wet_channel_regions[channel]
+		if not flowing:
+			expected.position += Vector2(0, 32)
+		expect(channel.texture.region == expected, "Channel uses the wrong wet/dry crop")
+	for ripple: AnimatedSprite2D in farm.flow_sprites:
+		expect(ripple.visible == flowing and ripple.is_playing() == flowing,
+			"Ripple visibility or animation disagrees with irrigation")
+		expect(ripple.get_parent() is Sprite2D, "Flow sprite is detached from its channel")
+	var reservoir: TileMapLayer = farm.get_node("GardenLayout/DeepPond/PondSurface")
+	expect(reservoir.get("tile_map_data") == reservoir_tiles and reservoir.modulate == reservoir_tint,
+		"Irrigation changed the reservoir surface")
+	for inlet in farm.get_node("GardenLayout/IrrigationVisuals/ReservoirCulvert").get_children():
+		expect(inlet.texture.region.position.y == 16, "Blocking irrigation dried the upstream inlet")
+
+
+func finish_environment_flip(slab: StaticBody2D, flowing_before: bool, flowing_after: bool) -> void:
+	var source := board.get_slab_cell(slab)
+	var destination := board.pending_destination
+	var changes_before := environment_changes
+	for i in range(40):
+		if not board.is_busy():
+			break
+		expect(board.get_slab_cell(slab) == source and board.pending_destination == destination,
+			"Occupancy or reservation changed during a flip")
+		expect(environment_changes == changes_before, "Environmental landing signal fired early")
+		expect_irrigation(flowing_before)
+		expect(world_blocks(source) and world_blocks(destination), "Flip exposed its reserved movement strip")
+		await frames()
+	expect(not board.is_busy() and board.get_slab_cell(slab) == destination, "Environmental flip did not land")
+	expect(environment_changes == changes_before + 1, "Landing did not publish exactly one change")
+	expect_irrigation(flowing_after)
+	for cell: Vector2i in board.supported_cells:
+		var occupied := board.occupants.has(cell)
+		expect(board.socket_blockers[cell].get_node("Collision").disabled == occupied,
+			"Socket collision disagrees with landed occupancy")
+		expect(world_blocks(cell) == not occupied, "Physical socket walkability disagrees with occupancy")
+	for resting_slab in [slab_a, slab_b]:
+		var supported := board.get_slab_cell(resting_slab) in board.supported_cells
+		expect(resting_slab.is_platform == supported and resting_slab.get_node("Collision").disabled == supported,
+			"Slab collision disagrees with its landed platform state")
+
+
+func test_irrigation_and_socket_identities() -> void:
+	expect(farm.flow_sound.stream is AudioStreamWAV, "Water loop is not an imported audio asset")
+	expect(farm.flow_sound.stream.loop_mode == AudioStreamWAV.LOOP_FORWARD, "Water audio does not loop")
+	expect(farm.flow_sound.stream.get_length() > 2.0, "Water recording is unexpectedly short")
+	for chamber_slab in [slab_a, slab_b]:
+		var bridge_slab: StaticBody2D = slab_b if chamber_slab == slab_a else slab_a
+		# Isolated identity cases start beside the chamber. The separate eight-flip
+		# test walks the complete intended solution from the unchanged initial scene.
+		if chamber_slab == slab_a:
+			await arrange_slabs(Vector2i(7, 5), Vector2i(6, 3))
+		else:
+			await arrange_slabs(Vector2i(6, 3), Vector2i(7, 5))
+		await place_chef(Vector2i(7, 6))
+		expect_irrigation(true)
+		await start_swing(Vector2i.UP)
+		expect(board.active_slab == chamber_slab, "Either-identity chamber flip failed")
+		await finish_environment_flip(chamber_slab, true, false)
+		await walk_to(Vector2i(7, 4))
+		await walk_to(Vector2i(5, 3))
+		await start_swing(Vector2i.RIGHT)
+		expect(board.active_slab == bridge_slab, "Could not approach bridge with either identity")
+		await finish_environment_flip(bridge_slab, false, false)
+		await walk_to(Vector2i(7, 4))
+		await start_swing(Vector2i.UP)
+		expect(board.active_slab == bridge_slab, "Either-identity bridge flip failed")
+		await finish_environment_flip(bridge_slab, false, false)
+		await walk_to(Vector2i(7, 1))
+		await walk_to(Vector2i(7, 3))
+		await start_swing(Vector2i.DOWN)
+		expect(board.active_slab == chamber_slab, "Occupied chamber permanently locked its slab")
+		await finish_environment_flip(chamber_slab, false, true)
+		expect(chamber_slab.get_node("Collision").disabled == false,
+			"Removed chamber slab failed to become a ground obstacle")
+		# Reset from the bridge with the chamber empty, then from both occupied.
+		await walk_to(Vector2i(7, 2))
+		await reset()
+		expect_irrigation(true)
+		expect(world_blocks(Vector2i(7, 4)) and world_blocks(Vector2i(7, 2)), "Reset left a socket open")
+		await arrange_slabs(Vector2i(7, 4), Vector2i(7, 2))
+		await place_chef(Vector2i(7, 2))
+		expect_irrigation(false)
+		await reset()
+		expect_irrigation(true)
+		expect(board.world_to_cell(chef.global_position) == Vector2i(3, 6), "Reset stranded chef on water")
+	print("PASS: both identities support chamber/bridge walking; landing stops flow and removal resumes it; reservoir stays full.")
+
+
+func test_flow_animation() -> void:
+	await reset()
+	var ripple: AnimatedSprite2D = farm.flow_sprites[0]
+	var first_frame := ripple.frame
+	await frames(15)
+	expect(ripple.frame != first_frame, "Flow animation did not advance its imported sprite frames")
+	await arrange_slabs(Vector2i(7, 4), Vector2i(6, 3))
+	var stopped_frame := ripple.frame
+	await frames(15)
+	expect(not ripple.visible and ripple.frame == stopped_frame, "Blocked channel kept animating")
+	await reset()
+	print("PASS: imported water frames animate while flowing and stop while blocked.")
+
+
+func test_irrigation_reset_during_flight() -> void:
+	for removing in [false, true]:
+		await arrange_slabs(Vector2i(7, 4) if removing else Vector2i(7, 5), Vector2i(6, 3))
+		await place_chef(Vector2i(7, 3) if removing else Vector2i(7, 6))
+		await start_swing(Vector2i.DOWN if removing else Vector2i.UP)
+		expect(board.active_slab == slab_a, "Reset test did not start a socket flip")
+		expect_irrigation(not removing)
+		await reset()
+		await frames(30)
+		expect_irrigation(true)
+		expect(not board.is_busy() and board.get_slab_cell(slab_a) == Vector2i(4, 5), "Reset left a stale socket landing")
+		expect(world_blocks(Vector2i(7, 4)) and world_blocks(Vector2i(7, 2)), "Cancelled flip left water traversable")
+	print("PASS: resetting incoming and outgoing socket flips restores water, audio, platforms and collisions.")
+
+
+func test_independent_irrigation_instances() -> void:
+	await arrange_slabs(Vector2i(7, 4), Vector2i(6, 3))
+	expect_irrigation(false)
+	var second := load("res://scenes/regions/tutorial_farm.tscn").instantiate() as Node2D
+	second.position = Vector2(1200, 0)
+	fixture.add_child(second)
+	await frames(3)
+	expect(second.irrigation_flowing and second.flow_sound.playing, "Second garden inherited blocked flow")
+	for channel: Sprite2D in second.wet_channel_regions:
+		expect(channel.texture.region.position.y == 16, "Second garden inherited dry textures")
+	expect_irrigation(false)
+	second.queue_free()
+	await frames(2)
+	await reset()
+	print("PASS: garden instances keep their own wet/dry atlas state.")
 
 
 func model_reachable(a: Vector2i, b: Vector2i, start: Vector2i) -> Dictionary:
@@ -494,6 +643,10 @@ func run_tests() -> void:
 	board = farm.board
 	slab_a = board.get_node("SlabA")
 	slab_b = board.get_node("SlabB")
+	board.changed.connect(func(): environment_changes += 1)
+	var reservoir: TileMapLayer = farm.get_node("GardenLayout/DeepPond/PondSurface")
+	reservoir_tiles = reservoir.get("tile_map_data")
+	reservoir_tint = reservoir.modulate
 	chef.get_node("Camera2D").position_smoothing_enabled = false
 	await frames(4)
 	expect(board.dimensions == Vector2i(11, 9) and board.cell_size == 32, "Wrong board dimensions")
@@ -517,6 +670,10 @@ func run_tests() -> void:
 	await test_concurrency_pause_and_reset()
 	await test_eight_flip_path()
 	await test_water_barriers_and_platform_removal()
+	await test_irrigation_and_socket_identities()
+	await test_flow_animation()
+	await test_irrigation_reset_during_flight()
+	await test_independent_irrigation_instances()
 	test_shortest_solution()
 	await test_village_regression()
 	print("Farm tests finished.")

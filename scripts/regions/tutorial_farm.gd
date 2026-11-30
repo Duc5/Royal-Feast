@@ -1,15 +1,53 @@
 extends Node2D
-## Local slab platforms and reset. Irrigation and quest state are separate.
+## Socket platforms and irrigation follow landed slab occupancy.
+
+const CHAMBER_CELL := Vector2i(7, 4)
+const DRY_CHANNEL_OFFSET := Vector2(0, 32)
+
+var irrigation_flowing := true
+var wet_channel_regions: Dictionary = {}
 
 @onready var board: FlipBoard = $GardenLayout/FlipBoard
 @onready var chef_start: Marker2D = $GardenLayout/PlacementMarkers/ChefStart
+@onready var downstream: Node2D = $GardenLayout/IrrigationVisuals/DownstreamCulvert
+@onready var flow_sound: AudioStreamPlayer2D = $GardenLayout/SluiceChamber/WaterFlow
+@onready var flow_sprites: Array[Node] = downstream.find_children("*", "AnimatedSprite2D", true, false)
 
 
 func _ready() -> void:
 	board.register_socket(Vector2i(7, 4), $GardenLayout/SluiceChamber/WaterBlocker)
 	board.register_socket(Vector2i(7, 2), $GardenLayout/BrokenBridgeSocket/WaterBlocker)
-	board.changed.connect(sync_platforms)
+	# Keep the approved atlas crops, including any edits made in the scene.
+	# Each instance needs its own textures so one garden cannot dry another.
+	for child in downstream.get_children():
+		if child is Sprite2D:
+			child.texture = child.texture.duplicate()
+			wet_channel_regions[child] = child.texture.region
+	board.changed.connect(sync_environment)
+	sync_environment()
+
+
+func sync_environment() -> void:
+	# The board emits changed on landing and reset, never at take-off.
 	sync_platforms()
+	irrigation_flowing = not board.occupants.has(CHAMBER_CELL)
+	for channel: Sprite2D in wet_channel_regions:
+		var region: Rect2 = wet_channel_regions[channel]
+		if not irrigation_flowing:
+			region.position += DRY_CHANNEL_OFFSET
+		channel.texture.region = region
+	for ripple: AnimatedSprite2D in flow_sprites:
+		ripple.visible = irrigation_flowing
+		if irrigation_flowing:
+			if not ripple.is_playing():
+				ripple.play(&"flow")
+		else:
+			ripple.stop()
+	if irrigation_flowing:
+		if not flow_sound.playing:
+			flow_sound.play()
+	else:
+		flow_sound.stop()
 
 
 func sync_platforms() -> void:

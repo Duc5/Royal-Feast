@@ -11,8 +11,9 @@ Unmodified imported textures used by the garden graphics resources:
 - assets/game/floor.png: paths, cultivated soil, grass, stone banks and water.
 - assets/game/house.png: timber fences, entrance posts/sign and hut artwork.
 - assets/game/nature.png: leafy hedge sections.
-The existing assets/game/environment/water_ripples.png remains available for
-later pond decoration. Its existing animation controller is river-specific.
+assets/game/environment/water_ripples.png supplies four imported frames for
+the small downstream flow ripples. The garden uses native AnimatedSprite2D
+nodes and its own cropped SpriteFrames, not the river-specific controller.
 The preview includes the existing slab for scale only; its source texture,
 SpriteFrames and scripts are unchanged.
 
@@ -54,3 +55,13 @@ Keep lossless texture import, no mipmaps, and nearest texture filtering.
 Environment tiles remain 16px; puzzle cells remain 32px.
 Use ordinary Sprite2D / TileMapLayer art in the later region scene.
 The region will supply all collisions and wet/dry state changes separately.
+
+IRRIGATION AUDIO
+irrigation_flow.wav: Waterflow Sound by TyberiusGames, CC0 1.0 Universal.
+Source: https://opengameart.org/content/waterflow-sound
+Original recording: https://opengameart.org/sites/default/files/waterflow.mp3
+Licence: https://creativecommons.org/publicdomain/zero/1.0/
+Prepared as mono 44.1 kHz, 16-bit PCM. Trimmed 0.15 seconds from each end,
+removed DC offset, normalised peak to 0.8 and crossfaded 0.3 seconds at the
+loop seam. Resulting loop is approximately 5.069 seconds, played quietly
+from the chamber. This is a recorded water effect, not part of Ninja Adventure.
