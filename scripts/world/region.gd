@@ -33,7 +33,9 @@ func _ready() -> void:
 	if region_id == "mountains":
 		for i: int in range(3):
 			get_node("Wind%d"%i).position = WindRules.PATTERNS[State.seed_value%3][i]
-			
+		
+	if region_id == "cave":
+		State.controls_locked = false # for testing	
 			
 	if region_id == "volcano":
 		var patterns: Array = [
