@@ -14,8 +14,10 @@ const FLIP_CHART := { # the best solution is 1,3,4
 	4: [3, 1, 2]
 	}
 	
-func each_flip(i: int) -> void: # we
-	if solved:
+# for each flip, check if we are solved
+# then flip that slab, along with the other target slabs from the flip chart
+func each_flip(i: int) -> void:
+	if solved: # ensures once solved the moons stay the same
 		return
 	slabs[i].set_face()
 	for target: int in FLIP_CHART.get(i, []):

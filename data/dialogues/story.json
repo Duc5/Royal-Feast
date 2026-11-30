@@ -39,5 +39,12 @@
 	"The chef places the three legendary ingredients on the grand kitchen counter.",
 	"Steward Quill: What will you cook now?",
     "Chef: ...I probably should have thought about that."
-  ]
+  ],
+"spirit": [
+	"The Moon Spirit: What a hot day! I see you have also taken refuge in this cave.",
+	"The Moon Spirit: You wish to traverse the chasm? I want to help, but these sun stones burn too bright for my magic..."
+],
+"spirit_repeat": [
+	"The Moon Spirit: Turn these stones to moon. Only then will my magic answer."
+]
 }
