@@ -29,6 +29,7 @@ func check_win() -> void:
 		if slab == null or slab.is_sun:
 			return
 	solved = true
+	State.set_flag("cave_bridge")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
