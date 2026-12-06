@@ -2,7 +2,7 @@ extends Control
 
 signal new_game_requested
 signal continue_requested
-const REGION_NAMES: Dictionary = {"village":"Bramblewick Village","forest":"Riverwood Forest","mountains":"Whispering Peaks","volcano":"Emberfall Forge","kitchen":"The Royal Kitchen"}
+const REGION_NAMES: Dictionary = {"village":"Bramblewick Village","tutorial_farm":"Tomato Garden","forest":"Riverwood Forest","mountains":"Whispering Peaks","volcano":"Emberfall Forge","kitchen":"The Royal Kitchen"}
 var mode: String = "title":
 	set(value):
 		if mode != "none" and value == "none":

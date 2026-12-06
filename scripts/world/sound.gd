@@ -12,7 +12,8 @@ func _ready() -> void:
 #Change soundtrack depending on region player is in
 func region(id: String) -> void:
 	if DisplayServer.get_name() == "headless": return
-	music.stream = load("res://assets/game/" + id + ".ogg")
+	var track := "village" if id == "tutorial_farm" else id
+	music.stream = load("res://assets/game/" + track + ".ogg")
 	music.play()
 
 #Play small sounds like footsteps, fireball shot, etc.

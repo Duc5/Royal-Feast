@@ -1,0 +1,85 @@
+[gd_resource type="TileSet" format=3 uid="uid://cnd7ftqa3b6uu"]
+
+[ext_resource type="Texture2D" uid="uid://cgintvbrch751" path="res://assets/game/tutorial_farm/irrigation_channels.png" id="1_liktc"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_liktc"]
+texture = ExtResource("1_liktc")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2s3pn"]
+texture = ExtResource("1_liktc")
+margins = Vector2i(20, 0)
+texture_region_size = Vector2i(8, 16)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w4vei"]
+texture = ExtResource("1_liktc")
+margins = Vector2i(20, 32)
+texture_region_size = Vector2i(8, 16)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_02vd1"]
+texture = ExtResource("1_liktc")
+margins = Vector2i(112, 20)
+texture_region_size = Vector2i(16, 8)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y2dwl"]
+texture = ExtResource("1_liktc")
+margins = Vector2i(112, 52)
+texture_region_size = Vector2i(16, 8)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e1hx0"]
+texture = ExtResource("1_liktc")
+margins = Vector2i(0, 4)
+texture_region_size = Vector2i(16, 8)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l006n"]
+texture = ExtResource("1_liktc")
+margins = Vector2i(0, 36)
+texture_region_size = Vector2i(16, 8)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(4, 4)
+sources/0 = SubResource("TileSetAtlasSource_liktc")
+sources/1 = SubResource("TileSetAtlasSource_2s3pn")
+sources/2 = SubResource("TileSetAtlasSource_w4vei")
+sources/3 = SubResource("TileSetAtlasSource_02vd1")
+sources/4 = SubResource("TileSetAtlasSource_y2dwl")
+sources/5 = SubResource("TileSetAtlasSource_e1hx0")
+sources/6 = SubResource("TileSetAtlasSource_l006n")
+metadata/purpose = "Connected farm water network; paired wet/dry tiles. No physics or navigation."

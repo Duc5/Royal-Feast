@@ -1,9 +1,9 @@
 {
   "rowan": [
-	"Elder Rowan: The ingredients you seek are no ordinary harvest. Each belongs to a journey",
+	"Off to cook for the King, are you? Start at the tomato garden. Follow the lane north through the stone arch.",
   ],
   "rowan_repeat": [
-    "Elder Rowan: Good luck young man."
+    "The tomato garden is just beyond the stone arch, up the north lane."
   ],
   "bram": [
 	"Bram: When the forest won't give you a path, ask the trees.",
@@ -31,9 +31,8 @@
   ],
   "letter": [
 	"To the Esteemed Chef,",
-	"You have been selected to prepare the King's birthday feast but our pantry is terribly unprepared.",
-	"Find three extraordinary treasures. The Dewcrown Mushroom, the Skyfeather Egg, and the Cinderheart Pepper.",
-	"Return to the Royal Kitchen with all three ingredients.",
+	"The King requests a birthday feast, and he has asked for you by name.",
+	"Start at the tomato garden north of Bramblewick. Bring your spatula. The garden could use a chef's touch.",
   ],
   "ending": [
 	"The chef places the three legendary ingredients on the grand kitchen counter.",

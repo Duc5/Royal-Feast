@@ -11,4 +11,4 @@ script = ExtResource("test")
 
 [node name="Chef" parent="." unique_id=1742996136 instance=ExtResource("chef")]
 z_index = 5
-position = Vector2(416, 432)
+position = Vector2(416, 464)

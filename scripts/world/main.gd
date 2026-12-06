@@ -14,14 +14,14 @@ func _ready() -> void:
 	hud.continue_requested.connect(continue_game)
 	
 #	Starting map
-	load_region("village",Vector2(280,500))
+	load_region("village")
 	
 	State.controls_locked = true
 
 #If there is a save, player can choose to restart or continue game
 func new_game() -> void:
 	State.reset()
-	load_region("village",Vector2(280,500))
+	load_region("village")
 	chef.health.restore()
 	State.controls_locked = false
 	hud.mode = "none"
@@ -42,22 +42,12 @@ func travel(id: String) -> void:
 	if State.controls_locked:
 		return
 
-	var from: String = State.region_id
-#	Same spawn position for every region but village
-	var spawn := Vector2(480,688) 
-	if id == "village":
-#		if returning to village, spawn position will be at the different gates
-		var spawn_map ={"forest":Vector2(805,380),
-				"mountains":Vector2(480,155),
-				"volcano":Vector2(780,610),
-				"kitchen":Vector2(480,640)}
-		spawn = spawn_map.get(from,Vector2(480,400))
-	load_region(id,spawn)
+	load_region(id)
 	State.save_game()
 	State.notified.emit("Arrived · " + hud.REGION_NAMES[id])
 	
 #load new current region into region slot and change game state
-func load_region(id: String, spawn: Vector2) -> void:
+func load_region(id: String, spawn: Vector2 = Vector2.INF) -> void:
 	if is_instance_valid(region):
 #		detach current region from regionSlot node
 		$RegionSlot.remove_child(region)
@@ -71,17 +61,31 @@ func load_region(id: String, spawn: Vector2) -> void:
 	State.region_id = id
 	region = load("res://scenes/regions/"+id+".tscn").instantiate()
 	$RegionSlot.add_child(region)
+
+	# The garden's slabs reset when the scene loads, so resume at its puzzle start.
+	if id == "tutorial_farm":
+		spawn = region.get_node("GardenLayout/PlacementMarkers/ChefStart").global_position
+	elif spawn == Vector2.INF:
+		spawn = region.get_node("HomeStart").global_position if id == "village" else Vector2(480, 688)
 	
 #	clear player interaction with previous region, reset movements and position 
 	chef.position = spawn
 	chef.checkpoint = spawn
+	chef.velocity = Vector2.ZERO
+	chef.dodge_time = 0.0
+	chef.attack_time = 0.0
+	chef.attack_cooldown = 0.0
 	chef.height = 0
 	chef.vertical_speed = 0
 	chef.hovering = false
 	chef.launch_wind = null
-	chef.get_node("Camera2D").position = Vector2.ZERO
+	var camera: Camera2D = chef.get_node("Camera2D")
+	var bounds := State.region_size()
+	camera.limit_right = bounds.x
+	camera.limit_bottom = bounds.y
+	camera.position = Vector2.ZERO
 	chef.interaction.target = null
-	chef.get_node("Camera2D").reset_smoothing()
+	camera.reset_smoothing()
 	State.chef_position = spawn
 	State.has_rock = false
 	Sound.region(id)

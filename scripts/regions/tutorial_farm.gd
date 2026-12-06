@@ -8,9 +8,10 @@ var water_flowing := true
 
 @onready var board: FlipBoard = $GardenLayout/FlipBoard
 @onready var chef_start: Marker2D = $GardenLayout/PlacementMarkers/ChefStart
-@onready var horizontal_pipe: Node2D = $GardenLayout/WaterSystem/HorizontalPipe
 @onready var water_sound: AudioStreamPlayer2D = $GardenLayout/WaterGate/WaterFlow
-@onready var water_animations: Array[Node] = horizontal_pipe.find_children("*", "AnimatedSprite2D", true, false)
+@onready var wet_pipe: TileMapLayer = $GardenLayout/WaterSystem/HorizontalPipe/Wet
+@onready var dry_pipe: TileMapLayer = $GardenLayout/WaterSystem/HorizontalPipe/Dry
+@onready var water_animation: AnimationPlayer = $GardenLayout/WaterSystem/HorizontalPipe/AnimationPlayer
 
 
 func _ready() -> void:
@@ -23,24 +24,24 @@ func _ready() -> void:
 func sync_environment() -> void:
 	# The board emits changed on landing and reset, never at take-off.
 	sync_platforms()
+	
+#	whether slab is on the water gate
 	water_flowing = not board.occupants.has(WATER_GATE)
-	# Both appearances are configured in the scene, under one movable section.
-	for section in horizontal_pipe.get_children():
-		section.get_node("Wet").visible = water_flowing
-		section.get_node("Dry").visible = not water_flowing
-	for animation: AnimatedSprite2D in water_animations:
-		if water_flowing:
-			if not animation.is_playing():
-				animation.play(&"flow")
-		else:
-			animation.stop()
+	
+	wet_pipe.visible = water_flowing
+	dry_pipe.visible = not water_flowing
+	if water_flowing:
+		if not water_animation.is_playing():
+			water_animation.play(&"flow")
+	else:
+		water_animation.stop()
 	if water_flowing:
 		if not water_sound.playing:
 			water_sound.play()
 	else:
 		water_sound.stop()
 
-
+#Make certain cells walkable on conidtion
 func sync_platforms() -> void:
 	
 #	disable collision of slab when it is in position
@@ -59,14 +60,17 @@ func sync_platforms() -> void:
  #		change collision of water cell depending on if slab on it 
 		water_collision.set_deferred("disabled", has_slab)
 
-
+#Detece R key to reset puzzle
 func _unhandled_key_input(event: InputEvent) -> void:
+	
+#	When key is pressed and not when released
 	if event is InputEventKey and event.pressed and not event.echo:
+#		if key is R then reset puzzle
 		if event.physical_keycode == KEY_R and not State.controls_locked:
 			get_viewport().set_input_as_handled()
 			reset_puzzle.call_deferred()
 
-
+#Reset all configurations to redo the puzzle
 func reset_puzzle() -> void:
 	board.reset_puzzle()
 	var chef := get_tree().get_first_node_in_group("player") as ChefPlayer

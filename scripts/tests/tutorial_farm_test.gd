@@ -10,3 +10,5 @@ func _ready() -> void:
 	State.controls_locked = false
 	State.region_id = "tutorial_farm"
 	farm.reset_puzzle()
+	chef.get_node("Camera2D").limit_bottom = 608
+	chef.get_node("Camera2D").reset_smoothing()
