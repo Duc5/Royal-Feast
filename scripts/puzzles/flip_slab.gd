@@ -72,18 +72,16 @@ func receive_hit(
 	# The attack hitbox already provides the main range check.
 	# This extra check makes the receiver's own rules explicit.
 	if towards_slab.length() > 50.0:
+#		Too far
 		return
 
 	# Example: an eastward flip requires the chef to be west
 	# of the slab. Aiming east from its north side is rejected.
 	if not board.valid_standing_position(chef.global_position, self, direction):
 		return
-
-	if not board.request_flip(
-		self,
-		direction,
-		resting_body_size
-	):
+		
+#	Check if flip is illegal (obstructed, out of board,etc.)
+	if not board.request_flip(	self,direction,resting_body_size):
 		return
 
 	start_flip(direction)
@@ -107,6 +105,7 @@ func start_flip(direction: Vector2i) -> void:
 	sprite.animation = animation_for_direction(direction)
 	sprite.frame = 0
 
+#	Start and end global position
 	flip_start = global_position
 	flip_end = board.cell_to_world(board.pending_destination)
 
@@ -144,13 +143,13 @@ func _physics_process(delta: float) -> void:
 	if State.controls_locked:
 		return
 
+	
 	elapsed = minf(elapsed + delta, flip_duration)
 	var progress := elapsed / flip_duration
 
-	# The existing movement timer also selects the sprite frame, so
-	# pauses and duration changes affect the whole flip together.
-	# Do not translate Visual as well: travel is baked into the frames.
+
 	var frame_count := sprite.sprite_frames.get_frame_count(sprite.animation)
+#	choose displaying frame depending on progress of flip
 	sprite.frame = mini(int(progress * frame_count), frame_count - 1)
 
 	if progress >= 1.0:

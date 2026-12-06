@@ -54,7 +54,12 @@ IMPORT AND USE
 Keep lossless texture import, no mipmaps, and nearest texture filtering.
 Environment tiles remain 16px; puzzle cells remain 32px.
 Use ordinary Sprite2D / TileMapLayer art in the later region scene.
-The region will supply all collisions and wet/dry state changes separately.
+Wet and dry horizontal pipe sprites are configured in tutorial_farm.tscn.
+Each Channel parent groups both appearances and its water animations, so
+moving a section keeps them together. The region script switches visibility
+and playback; it does not change texture crops or duplicate textures at runtime.
+VerticalPipe carries water from the pond to WaterGate and stays wet.
+The region supplies collision behaviour separately.
 
 IRRIGATION AUDIO
 irrigation_flow.wav: Waterflow Sound by TyberiusGames, CC0 1.0 Universal.

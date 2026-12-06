@@ -3250,6 +3250,38 @@ region = Rect2(224, 64, 16, 32)
 atlas = ExtResource("3_qmj2a")
 region = Rect2(224, 64, 16, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dry_pipe_1"]
+atlas = ExtResource("5_ovrht")
+region = Rect2(112, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dry_pipe_2"]
+atlas = ExtResource("5_ovrht")
+region = Rect2(112, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dry_pipe_3"]
+atlas = ExtResource("5_ovrht")
+region = Rect2(112, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dry_pipe_4"]
+atlas = ExtResource("5_ovrht")
+region = Rect2(112, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dry_pipe_5"]
+atlas = ExtResource("5_ovrht")
+region = Rect2(112, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dry_pipe_6"]
+atlas = ExtResource("5_ovrht")
+region = Rect2(112, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dry_pipe_7"]
+atlas = ExtResource("5_ovrht")
+region = Rect2(112, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dry_pipe_8"]
+atlas = ExtResource("5_ovrht")
+region = Rect2(112, 48, 16, 16)
+
 [node name="TutorialFarm" type="Node2D" unique_id=364211917]
 texture_filter = 1
 script = ExtResource("1_ovrht")
@@ -7135,333 +7167,389 @@ metadata/layout = PackedStringArray("###########", "#~~~~~~Ttt#", "#~~~~~~G~~#",
 tile_map_data = PackedByteArray("AAAAAAAAAAABAAgAAAABAAAAAAAAAAsAAAACAAAAAAABAAsAAAADAAAAAAABAAgAAAAEAAAAAAAAAAsAAAAFAAAAAAABAAsAAAAGAAAAAAABAAgAAAAHAAAAAAAAAAsAAAAIAAAAAAABAAsAAAAJAAAAAAABAAgAAAAKAAAAAAAAAAsAAAALAAAAAAABAAsAAAAMAAAAAAABAAgAAAANAAAAAAAAAAsAAAAOAAAAAAABAAsAAAAPAAAAAAABAAgAAAAQAAAAAAAAAAsAAAARAAAAAAABAAsAAAASAAAAAAABAAgAAAATAAAAAAAAAAsAAAAUAAAAAAABAAsAAAAVAAAAAAABAAgAAAAAAAEAAAAAAAsAAAABAAEAAAABAAsAAAACAAEAAAABAAgAAAADAAEAAAAAAAsAAAAEAAEAAAABAAsAAAAFAAEAAAABAAgAAAAGAAEAAAAAAAsAAAAHAAEAAAABAAsAAAAIAAEAAAABAAgAAAAJAAEAAAAAAAsAAAAKAAEAAAABAAsAAAALAAEAAAABAAgAAAAMAAEAAAAAAAsAAAANAAEAAAABAAsAAAAOAAEAAAABAAgAAAAPAAEAAAAAAAsAAAAQAAEAAAABAAsAAAARAAEAAAABAAgAAAASAAEAAAAAAAsAAAATAAEAAAABAAsAAAAUAAEAAAABAAgAAAAVAAEAAAAAAAsAAAAAAAIAAAABAAsAAAABAAIAAAABAAgAAAACAAIAAAAAAAsAAAADAAIAAAABAAsAAAAEAAIAAAABAAgAAAAFAAIAAAAAAAsAAAAGAAIAAAABAAsAAAAHAAIAAAABAAgAAAAIAAIAAAAAAAsAAAAJAAIAAAABAAsAAAAKAAIAAAABAAgAAAALAAIAAAAAAAsAAAAMAAIAAAABAAsAAAANAAIAAAABAAgAAAAOAAIAAAAAAAsAAAAPAAIAAAABAAsAAAAQAAIAAAABAAgAAAARAAIAAAAAAAsAAAASAAIAAAABAAsAAAATAAIAAAABAAgAAAAUAAIAAAAAAAsAAAAVAAIAAAABAAsAAAAAAAMAAAABAAgAAAABAAMAAAAAAAsAAAACAAMAAAABAAsAAAADAAMAAAABAAgAAAAEAAMAAAAAAAsAAAAFAAMAAAABAAsAAAAGAAMAAAABAAgAAAAHAAMAAAAAAAsAAAAIAAMAAAABAAsAAAAJAAMAAAABAAgAAAAKAAMAAAAAAAsAAAALAAMAAAABAAsAAAAMAAMAAAABAAgAAAANAAMAAAAAAAsAAAAOAAMAAAABAAsAAAAPAAMAAAABAAgAAAAQAAMAAAAAAAsAAAARAAMAAAABAAsAAAASAAMAAAABAAgAAAATAAMAAAAAAAsAAAAUAAMAAAABAAsAAAAVAAMAAAABAAgAAAAAAAQAAAAAAAsAAAABAAQAAAABAAsAAAACAAQAAAABAAgAAAADAAQAAAAAAAsAAAAEAAQAAAABAAsAAAAFAAQAAAABAAgAAAAGAAQAAAAAAAsAAAAHAAQAAAABAAsAAAAIAAQAAAABAAgAAAAJAAQAAAAAAAsAAAAKAAQAAAABAAsAAAALAAQAAAABAAgAAAAMAAQAAAAAAAsAAAANAAQAAAABAAsAAAAOAAQAAAABAAgAAAAPAAQAAAAAAAsAAAAQAAQAAAABAAsAAAARAAQAAAABAAgAAAASAAQAAAAAAAsAAAATAAQAAAABAAsAAAAUAAQAAAABAAgAAAAVAAQAAAAAAAsAAAAAAAUAAAABAAsAAAABAAUAAAABAAgAAAACAAUAAAAAAAsAAAADAAUAAAABAAsAAAAEAAUAAAABAAgAAAAFAAUAAAAAAAsAAAAGAAUAAAABAAsAAAAHAAUAAAABAAgAAAAIAAUAAAAAAAsAAAAJAAUAAAABAAsAAAAKAAUAAAABAAgAAAALAAUAAAAAAAsAAAAMAAUAAAABAAsAAAANAAUAAAABAAgAAAAOAAUAAAAAAAsAAAAPAAUAAAABAAsAAAAQAAUAAAABAAgAAAARAAUAAAAAAAsAAAASAAUAAAABAAsAAAATAAUAAAABAAgAAAAUAAUAAAAAAAsAAAAVAAUAAAABAAsAAAAAAAYAAAABAAgAAAABAAYAAAAAAAsAAAACAAYAAAABAAsAAAADAAYAAAABAAgAAAAEAAYAAAAAAAsAAAAFAAYAAAABAAsAAAAGAAYAAAABAAgAAAAHAAYAAAAAAAsAAAAIAAYAAAABAAsAAAAJAAYAAAABAAgAAAAKAAYAAAAAAAsAAAALAAYAAAABAAsAAAAMAAYAAAABAAgAAAANAAYAAAAAAAsAAAAOAAYAAAABAAsAAAAPAAYAAAABAAgAAAAQAAYAAAAAAAsAAAARAAYAAAABAAsAAAASAAYAAAABAAgAAAATAAYAAAAAAAsAAAAUAAYAAAABAAsAAAAVAAYAAAABAAgAAAAAAAcAAAAAAAsAAAABAAcAAAABAAsAAAACAAcAAAABAAgAAAADAAcAAAAAAAsAAAAEAAcAAAABAAsAAAAFAAcAAAABAAgAAAAGAAcAAAAAAAsAAAAHAAcAAAABAAsAAAAIAAcAAAABAAgAAAAJAAcAAAAAAAsAAAAKAAcAAAABAAsAAAALAAcAAAABAAgAAAAMAAcAAAAAAAsAAAANAAcAAAABAAsAAAAOAAcAAAABAAgAAAAPAAcAAAAAAAsAAAAQAAcAAAABAAsAAAARAAcAAAABAAgAAAASAAcAAAAAAAsAAAATAAcAAAABAAsAAAAUAAcAAAABAAgAAAAVAAcAAAAAAAsAAAAAAAgAAAABAAsAAAABAAgAAAABAAgAAAACAAgAAAAAAAsAAAADAAgAAAABAAsAAAAEAAgAAAABAAgAAAAFAAgAAAAAAAsAAAAGAAgAAAABAAsAAAAHAAgAAAABAAgAAAAIAAgAAAAAAAsAAAAJAAgAAAABAAsAAAAKAAgAAAABAAgAAAALAAgAAAAAAAsAAAAMAAgAAAABAAsAAAANAAgAAAABAAgAAAAOAAgAAAAAAAsAAAAPAAgAAAABAAsAAAAQAAgAAAABAAgAAAARAAgAAAAAAAsAAAASAAgAAAABAAsAAAATAAgAAAABAAgAAAAUAAgAAAAAAAsAAAAVAAgAAAABAAsAAAAAAAkAAAABAAgAAAABAAkAAAAAAAsAAAACAAkAAAABAAsAAAADAAkAAAABAAgAAAAEAAkAAAAAAAsAAAAFAAkAAAABAAsAAAAGAAkAAAABAAgAAAAHAAkAAAAAAAsAAAAIAAkAAAABAAsAAAAJAAkAAAABAAgAAAAKAAkAAAAAAAsAAAALAAkAAAABAAsAAAAMAAkAAAABAAgAAAANAAkAAAAAAAsAAAAOAAkAAAABAAsAAAAPAAkAAAABAAgAAAAQAAkAAAAAAAsAAAARAAkAAAABAAsAAAASAAkAAAABAAgAAAATAAkAAAAAAAsAAAAUAAkAAAABAAsAAAAVAAkAAAABAAgAAAAAAAoAAAAAAAsAAAABAAoAAAABAAsAAAACAAoAAAABAAgAAAADAAoAAAAAAAsAAAAEAAoAAAABAAsAAAAFAAoAAAABAAgAAAAGAAoAAAAAAAsAAAAHAAoAAAABAAsAAAAIAAoAAAABAAgAAAAJAAoAAAAAAAsAAAAKAAoAAAABAAsAAAALAAoAAAABAAgAAAAMAAoAAAAAAAsAAAANAAoAAAABAAsAAAAOAAoAAAABAAgAAAAPAAoAAAAAAAsAAAAQAAoAAAABAAsAAAARAAoAAAABAAgAAAASAAoAAAAAAAsAAAATAAoAAAABAAsAAAAUAAoAAAABAAgAAAAVAAoAAAAAAAsAAAAAAAsAAAABAAsAAAABAAsAAAABAAgAAAACAAsAAAAAAAsAAAADAAsAAAABAAsAAAAEAAsAAAABAAgAAAAFAAsAAAAAAAsAAAAGAAsAAAABAAsAAAAHAAsAAAABAAgAAAAIAAsAAAAAAAsAAAAJAAsAAAABAAsAAAAKAAsAAAABAAgAAAALAAsAAAAAAAsAAAAMAAsAAAABAAsAAAANAAsAAAABAAgAAAAOAAsAAAAAAAsAAAAPAAsAAAABAAsAAAAQAAsAAAABAAgAAAARAAsAAAAAAAsAAAASAAsAAAABAAsAAAATAAsAAAABAAgAAAAUAAsAAAAAAAsAAAAVAAsAAAABAAsAAAAAAAwAAAABAAgAAAABAAwAAAAAAAsAAAACAAwAAAABAAsAAAADAAwAAAABAAgAAAAEAAwAAAAAAAsAAAAFAAwAAAABAAsAAAAGAAwAAAABAAgAAAAHAAwAAAAAAAsAAAAIAAwAAAABAAsAAAAJAAwAAAABAAgAAAAKAAwAAAAAAAsAAAALAAwAAAABAAsAAAAMAAwAAAABAAgAAAANAAwAAAAAAAsAAAAOAAwAAAABAAsAAAAPAAwAAAABAAgAAAAQAAwAAAAAAAsAAAARAAwAAAABAAsAAAASAAwAAAABAAgAAAATAAwAAAAAAAsAAAAUAAwAAAABAAsAAAAVAAwAAAABAAgAAAAAAA0AAAAAAAsAAAABAA0AAAABAAsAAAACAA0AAAABAAgAAAADAA0AAAAAAAsAAAAEAA0AAAABAAsAAAAFAA0AAAABAAgAAAAGAA0AAAAAAAsAAAAHAA0AAAABAAsAAAAIAA0AAAABAAgAAAAJAA0AAAAAAAsAAAAKAA0AAAABAAsAAAALAA0AAAABAAgAAAAMAA0AAAAAAAsAAAANAA0AAAABAAsAAAAOAA0AAAABAAgAAAAPAA0AAAAAAAsAAAAQAA0AAAABAAsAAAARAA0AAAABAAgAAAASAA0AAAAAAAsAAAATAA0AAAABAAsAAAAUAA0AAAABAAgAAAAVAA0AAAAAAAsAAAAAAA4AAAABAAsAAAABAA4AAAABAAgAAAACAA4AAAAAAAsAAAADAA4AAAABAAsAAAAEAA4AAAABAAgAAAAFAA4AAAAAAAsAAAAGAA4AAAABAAsAAAAHAA4AAAABAAgAAAAIAA4AAAAAAAsAAAAJAA4AAAABAAsAAAAKAA4AAAABAAgAAAALAA4AAAAAAAsAAAAMAA4AAAABAAsAAAANAA4AAAABAAgAAAAOAA4AAAAAAAsAAAAPAA4AAAABAAsAAAAQAA4AAAABAAgAAAARAA4AAAAAAAsAAAASAA4AAAABAAsAAAATAA4AAAABAAgAAAAUAA4AAAAAAAsAAAAVAA4AAAABAAsAAAAAAA8AAAABAAgAAAABAA8AAAAAAAsAAAACAA8AAAABAAsAAAADAA8AAAABAAgAAAAEAA8AAAAAAAsAAAAFAA8AAAABAAsAAAAGAA8AAAABAAgAAAAHAA8AAAAAAAsAAAAIAA8AAAABAAsAAAAJAA8AAAABAAgAAAAKAA8AAAAAAAsAAAALAA8AAAABAAsAAAAMAA8AAAABAAgAAAANAA8AAAAAAAsAAAAOAA8AAAABAAsAAAAPAA8AAAABAAgAAAAQAA8AAAAAAAsAAAARAA8AAAABAAsAAAASAA8AAAABAAgAAAATAA8AAAAAAAsAAAAUAA8AAAABAAsAAAAVAA8AAAABAAgAAAAAABAAAAAAAAsAAAABABAAAAABAAsAAAACABAAAAABAAgAAAADABAAAAAAAAsAAAAEABAAAAABAAsAAAAFABAAAAABAAgAAAAGABAAAAAAAAsAAAAHABAAAAABAAsAAAAIABAAAAABAAgAAAAJABAAAAAAAAsAAAAKABAAAAABAAsAAAALABAAAAABAAgAAAAMABAAAAAAAAsAAAANABAAAAABAAsAAAAOABAAAAABAAgAAAAPABAAAAAAAAsAAAAQABAAAAABAAsAAAARABAAAAABAAgAAAASABAAAAAAAAsAAAATABAAAAABAAsAAAAUABAAAAABAAgAAAAVABAAAAAAAAsAAAAAABEAAAABAAsAAAABABEAAAABAAgAAAACABEAAAAAAAsAAAADABEAAAABAAsAAAAEABEAAAABAAgAAAAFABEAAAAAAAsAAAAGABEAAAABAAsAAAAHABEAAAABAAgAAAAIABEAAAAAAAsAAAAJABEAAAABAAsAAAAKABEAAAABAAgAAAALABEAAAAAAAsAAAAMABEAAAABAAsAAAANABEAAAABAAgAAAAOABEAAAAAAAsAAAAPABEAAAABAAsAAAAQABEAAAABAAgAAAARABEAAAAAAAsAAAASABEAAAABAAsAAAATABEAAAABAAgAAAAUABEAAAAAAAsAAAAVABEAAAABAAsAAAA=")
 tile_set = ExtResource("1_lured")
 
-[node name="DeepPond" type="Node2D" parent="GardenLayout" unique_id=1358926415]
+[node name="Pond" type="Node2D" parent="GardenLayout" unique_id=1358926415]
 metadata/_edit_group_ = true
 
-[node name="PondSurface" type="TileMapLayer" parent="GardenLayout/DeepPond" unique_id=469903484]
+[node name="PondSurface" type="TileMapLayer" parent="GardenLayout/Pond" unique_id=469903484]
 modulate = Color(0.34, 0.48, 0.56, 1)
 tile_map_data = PackedByteArray("AAACAAIAAAABABYAAAADAAIAAAABABYAAAACAAMAAAABABYAAAADAAMAAAABABYAAAAEAAIAAAABABYAAAAFAAIAAAAFABYAAAAEAAMAAAAFABYAAAAFAAMAAAABABYAAAAGAAIAAAABABYAAAAHAAIAAAABABYAAAAGAAMAAAABABYAAAAHAAMAAAABABYAAAAIAAIAAAABABYAAAAJAAIAAAABABYAAAAIAAMAAAABABYAAAAJAAMAAAAFABYAAAAKAAIAAAABABYAAAALAAIAAAABABYAAAAKAAMAAAABABYAAAALAAMAAAABABYAAAAMAAIAAAABABYAAAANAAIAAAABABYAAAAMAAMAAAABABYAAAANAAMAAAABABYAAAACAAQAAAABABYAAAADAAQAAAABABYAAAACAAUAAAABABYAAAADAAUAAAABABYAAAAEAAQAAAABABYAAAAFAAQAAAAFABYAAAAEAAUAAAAFABYAAAAFAAUAAAABABYAAAAGAAQAAAABABYAAAAHAAQAAAABABYAAAAGAAUAAAABABYAAAAHAAUAAAABABYAAAAIAAQAAAABABYAAAAJAAQAAAABABYAAAAIAAUAAAABABYAAAAJAAUAAAAFABYAAAAKAAQAAAABABYAAAALAAQAAAABABYAAAAKAAUAAAABABYAAAALAAUAAAABABYAAAAMAAQAAAABABYAAAANAAQAAAABABYAAAAMAAUAAAABABYAAAANAAUAAAABABYAAAAQAAQAAAABABYAAAARAAQAAAABABYAAAAQAAUAAAABABYAAAARAAUAAAABABYAAAASAAQAAAABABYAAAATAAQAAAAFABYAAAASAAUAAAAFABYAAAATAAUAAAABABYAAAA=")
 tile_set = ExtResource("1_lured")
 
-[node name="Body" type="StaticBody2D" parent="GardenLayout/DeepPond" unique_id=649018908]
+[node name="Body" type="StaticBody2D" parent="GardenLayout/Pond" unique_id=649018908]
 collision_mask = 0
 
-[node name="Water_01_01" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=1749891914]
+[node name="Water_01_01" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=1749891914]
 position = Vector2(48, 48)
 shape = SubResource("RectangleShape2D_urc2g")
 
-[node name="Water_02_01" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=62977099]
+[node name="Water_02_01" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=62977099]
 position = Vector2(80, 48)
 shape = SubResource("RectangleShape2D_hakkd")
 
-[node name="Water_03_01" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=1632792705]
+[node name="Water_03_01" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=1632792705]
 position = Vector2(112, 48)
 shape = SubResource("RectangleShape2D_4n7m8")
 
-[node name="Water_04_01" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=924841669]
+[node name="Water_04_01" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=924841669]
 position = Vector2(144, 48)
 shape = SubResource("RectangleShape2D_vcio7")
 
-[node name="Water_05_01" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=397493993]
+[node name="Water_05_01" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=397493993]
 position = Vector2(176, 48)
 shape = SubResource("RectangleShape2D_bhqqe")
 
-[node name="Water_06_01" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=1676519814]
+[node name="Water_06_01" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=1676519814]
 position = Vector2(208, 48)
 shape = SubResource("RectangleShape2D_wddva")
 
-[node name="Water_01_02" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=538499242]
+[node name="Water_01_02" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=538499242]
 position = Vector2(48, 80)
 shape = SubResource("RectangleShape2D_7x7hx")
 
-[node name="Water_02_02" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=354136463]
+[node name="Water_02_02" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=354136463]
 position = Vector2(80, 80)
 shape = SubResource("RectangleShape2D_il25x")
 
-[node name="Water_03_02" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=301116152]
+[node name="Water_03_02" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=301116152]
 position = Vector2(112, 80)
 shape = SubResource("RectangleShape2D_xq652")
 
-[node name="Water_04_02" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=817320611]
+[node name="Water_04_02" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=817320611]
 position = Vector2(144, 80)
 shape = SubResource("RectangleShape2D_dl63l")
 
-[node name="Water_05_02" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=1722368269]
+[node name="Water_05_02" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=1722368269]
 position = Vector2(176, 80)
 shape = SubResource("RectangleShape2D_8qv27")
 
-[node name="Water_06_02" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=1967132566]
+[node name="Water_06_02" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=1967132566]
 position = Vector2(208, 80)
 shape = SubResource("RectangleShape2D_5i5bo")
 
-[node name="Water_08_02" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=1638549948]
+[node name="Water_08_02" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=1638549948]
 position = Vector2(272, 80)
 shape = SubResource("RectangleShape2D_87vgi")
 
-[node name="Water_09_02" type="CollisionShape2D" parent="GardenLayout/DeepPond/Body" unique_id=1488660704]
+[node name="Water_09_02" type="CollisionShape2D" parent="GardenLayout/Pond/Body" unique_id=1488660704]
 position = Vector2(304, 80)
 shape = SubResource("RectangleShape2D_1pxq0")
 
-[node name="StoneBanks" type="Node2D" parent="GardenLayout/DeepPond" unique_id=666654347]
+[node name="StoneBanks" type="Node2D" parent="GardenLayout/Pond" unique_id=666654347]
 
-[node name="Bank_6_1_1_0_0" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=914752445]
+[node name="Bank_6_1_1_0_0" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=914752445]
 position = Vector2(222, 40)
 rotation = 1.5707964
 texture = SubResource("AtlasTexture_aqndw")
 
-[node name="Bank_6_1_1_0_1" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=1523075659]
+[node name="Bank_6_1_1_0_1" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=1523075659]
 position = Vector2(222, 56)
 rotation = 1.5707964
 texture = SubResource("AtlasTexture_yjdif")
 
-[node name="Bank_1_2_0_1_0" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=147992364]
+[node name="Bank_1_2_0_1_0" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=147992364]
 position = Vector2(40, 94)
 texture = SubResource("AtlasTexture_07vva")
 
-[node name="Bank_1_2_0_1_1" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=104354386]
+[node name="Bank_1_2_0_1_1" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=104354386]
 position = Vector2(56, 94)
 texture = SubResource("AtlasTexture_fr6lc")
 
-[node name="Bank_2_2_0_1_0" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=400189612]
+[node name="Bank_2_2_0_1_0" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=400189612]
 position = Vector2(72, 94)
 texture = SubResource("AtlasTexture_4h8r5")
 
-[node name="Bank_2_2_0_1_1" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=1888347792]
+[node name="Bank_2_2_0_1_1" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=1888347792]
 position = Vector2(88, 94)
 texture = SubResource("AtlasTexture_adon4")
 
-[node name="Bank_3_2_0_1_0" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=995318101]
+[node name="Bank_3_2_0_1_0" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=995318101]
 position = Vector2(104, 94)
 texture = SubResource("AtlasTexture_cbhc6")
 
-[node name="Bank_3_2_0_1_1" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=2090100100]
+[node name="Bank_3_2_0_1_1" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=2090100100]
 position = Vector2(120, 94)
 texture = SubResource("AtlasTexture_o5rlg")
 
-[node name="Bank_4_2_0_1_0" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=1971007038]
+[node name="Bank_4_2_0_1_0" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=1971007038]
 position = Vector2(136, 94)
 texture = SubResource("AtlasTexture_sbs6m")
 
-[node name="Bank_4_2_0_1_1" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=267928310]
+[node name="Bank_4_2_0_1_1" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=267928310]
 position = Vector2(152, 94)
 texture = SubResource("AtlasTexture_nur7o")
 
-[node name="Bank_5_2_0_1_0" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=54825716]
+[node name="Bank_5_2_0_1_0" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=54825716]
 position = Vector2(168, 94)
 texture = SubResource("AtlasTexture_mfl5h")
 
-[node name="Bank_5_2_0_1_1" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=370366332]
+[node name="Bank_5_2_0_1_1" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=370366332]
 position = Vector2(184, 94)
 texture = SubResource("AtlasTexture_ib6eo")
 
-[node name="Bank_6_2_0_1_0" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=869455586]
+[node name="Bank_6_2_0_1_0" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=869455586]
 position = Vector2(200, 94)
 texture = SubResource("AtlasTexture_i1e0r")
 
-[node name="Bank_6_2_0_1_1" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=997653941]
+[node name="Bank_6_2_0_1_1" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=997653941]
 position = Vector2(216, 94)
 texture = SubResource("AtlasTexture_pffv7")
 
-[node name="Bank_8_2_0_-1_0" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=911942831]
+[node name="Bank_8_2_0_-1_0" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=911942831]
 position = Vector2(264, 66)
 texture = SubResource("AtlasTexture_gotka")
 
-[node name="Bank_8_2_0_-1_1" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=124205523]
+[node name="Bank_8_2_0_-1_1" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=124205523]
 position = Vector2(280, 66)
 texture = SubResource("AtlasTexture_t6qf4")
 
-[node name="Bank_8_2_0_1_0" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=2073618778]
+[node name="Bank_8_2_0_1_0" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=2073618778]
 position = Vector2(264, 94)
 texture = SubResource("AtlasTexture_brjy8")
 
-[node name="Bank_8_2_0_1_1" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=100780134]
+[node name="Bank_8_2_0_1_1" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=100780134]
 position = Vector2(280, 94)
 texture = SubResource("AtlasTexture_616d0")
 
-[node name="Bank_9_2_0_-1_0" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=869788623]
+[node name="Bank_9_2_0_-1_0" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=869788623]
 position = Vector2(296, 66)
 texture = SubResource("AtlasTexture_y5egh")
 
-[node name="Bank_9_2_0_-1_1" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=713364649]
+[node name="Bank_9_2_0_-1_1" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=713364649]
 position = Vector2(312, 66)
 texture = SubResource("AtlasTexture_py0jj")
 
-[node name="Bank_9_2_0_1_0" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=1939668081]
+[node name="Bank_9_2_0_1_0" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=1939668081]
 position = Vector2(296, 94)
 texture = SubResource("AtlasTexture_nvbq5")
 
-[node name="Bank_9_2_0_1_1" type="Sprite2D" parent="GardenLayout/DeepPond/StoneBanks" unique_id=1284297507]
+[node name="Bank_9_2_0_1_1" type="Sprite2D" parent="GardenLayout/Pond/StoneBanks" unique_id=1284297507]
 position = Vector2(312, 94)
 texture = SubResource("AtlasTexture_41tjj")
 
-[node name="IrrigationVisuals" type="TileMapLayer" parent="GardenLayout" unique_id=833944789]
+[node name="WaterSystem" type="TileMapLayer" parent="GardenLayout" unique_id=833944789]
 tile_set = ExtResource("1_lured")
 
-[node name="ReservoirCulvert" type="Node2D" parent="GardenLayout/IrrigationVisuals" unique_id=2066104818]
+[node name="VerticalPipe" type="Node2D" parent="GardenLayout/WaterSystem" unique_id=2066104818]
 metadata/_edit_group_ = true
 
-[node name="CoveredInlet" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/ReservoirCulvert" unique_id=1631765136]
+[node name="CoveredInlet" type="Sprite2D" parent="GardenLayout/WaterSystem/VerticalPipe" unique_id=1631765136]
 position = Vector2(240, 112)
 texture = SubResource("AtlasTexture_si0y2")
 
-[node name="ChamberInlet" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/ReservoirCulvert" unique_id=644391360]
+[node name="ChamberInlet" type="Sprite2D" parent="GardenLayout/WaterSystem/VerticalPipe" unique_id=644391360]
 position = Vector2(240, 128)
 texture = SubResource("AtlasTexture_6q33p")
 
-[node name="DownstreamCulvert" type="Node2D" parent="GardenLayout/IrrigationVisuals" unique_id=1944671826]
+[node name="HorizontalPipe" type="Node2D" parent="GardenLayout/WaterSystem" unique_id=1944671826]
 metadata/_edit_group_ = true
 
-[node name="Cover96" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=436532274]
+[node name="Channel1" type="Node2D" parent="GardenLayout/WaterSystem/HorizontalPipe"]
 position = Vector2(96, 144)
 rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="Wet" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel1" unique_id=436532274]
 texture = SubResource("AtlasTexture_g7v7t")
 
-[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover96" unique_id=948751330]
+[node name="InletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel1/Wet" unique_id=948751330]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover96" unique_id=439056709]
+[node name="OutletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel1/Wet" unique_id=439056709]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, 6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="Cover112" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=1424048391]
+[node name="Dry" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel1"]
+visible = false
+texture = SubResource("AtlasTexture_dry_pipe_1")
+
+[node name="Channel2" type="Node2D" parent="GardenLayout/WaterSystem/HorizontalPipe"]
 position = Vector2(112, 144)
 rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="Wet" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel2" unique_id=1424048391]
 texture = SubResource("AtlasTexture_dngwf")
 
-[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover112" unique_id=2112388468]
+[node name="InletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel2/Wet" unique_id=2112388468]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover112" unique_id=168298788]
+[node name="OutletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel2/Wet" unique_id=168298788]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, 6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="Cover128" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=394501611]
+[node name="Dry" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel2"]
+visible = false
+texture = SubResource("AtlasTexture_dry_pipe_2")
+
+[node name="Channel3" type="Node2D" parent="GardenLayout/WaterSystem/HorizontalPipe"]
 position = Vector2(128, 144)
 rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="Wet" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel3" unique_id=394501611]
 texture = SubResource("AtlasTexture_3k08k")
 
-[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover128" unique_id=1142140881]
+[node name="InletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel3/Wet" unique_id=1142140881]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover128" unique_id=2005403234]
+[node name="OutletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel3/Wet" unique_id=2005403234]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, 6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="Cover144" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=746754252]
+[node name="Dry" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel3"]
+visible = false
+texture = SubResource("AtlasTexture_dry_pipe_3")
+
+[node name="Channel4" type="Node2D" parent="GardenLayout/WaterSystem/HorizontalPipe"]
 position = Vector2(144, 144)
 rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="Wet" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel4" unique_id=746754252]
 texture = SubResource("AtlasTexture_i13ia")
 
-[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover144" unique_id=699396523]
+[node name="InletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel4/Wet" unique_id=699396523]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover144" unique_id=1498221355]
+[node name="OutletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel4/Wet" unique_id=1498221355]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, 6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="Cover160" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=1099283371]
+[node name="Dry" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel4"]
+visible = false
+texture = SubResource("AtlasTexture_dry_pipe_4")
+
+[node name="Channel5" type="Node2D" parent="GardenLayout/WaterSystem/HorizontalPipe"]
 position = Vector2(160, 144)
 rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="Wet" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel5" unique_id=1099283371]
 texture = SubResource("AtlasTexture_h74yn")
 
-[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover160" unique_id=1274687903]
+[node name="InletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel5/Wet" unique_id=1274687903]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover160" unique_id=1333740960]
+[node name="OutletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel5/Wet" unique_id=1333740960]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, 6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="Cover192" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=1843883769]
+[node name="Dry" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel5"]
+visible = false
+texture = SubResource("AtlasTexture_dry_pipe_5")
+
+[node name="Channel6" type="Node2D" parent="GardenLayout/WaterSystem/HorizontalPipe"]
 position = Vector2(192, 144)
 rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="Wet" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel6" unique_id=1843883769]
 texture = SubResource("AtlasTexture_251wl")
 
-[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover192" unique_id=349056972]
+[node name="InletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel6/Wet" unique_id=349056972]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover192" unique_id=1914071751]
+[node name="OutletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel6/Wet" unique_id=1914071751]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, 6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="Cover208" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=1879379043]
+[node name="Dry" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel6"]
+visible = false
+texture = SubResource("AtlasTexture_dry_pipe_6")
+
+[node name="Channel7" type="Node2D" parent="GardenLayout/WaterSystem/HorizontalPipe"]
 position = Vector2(208, 144)
 rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="Wet" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel7" unique_id=1879379043]
 texture = SubResource("AtlasTexture_1oosn")
 
-[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover208" unique_id=556696245]
+[node name="InletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel7/Wet" unique_id=556696245]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover208" unique_id=115409701]
+[node name="OutletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel7/Wet" unique_id=115409701]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, 6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="Cover224" type="Sprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert" unique_id=450750579]
+[node name="Dry" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel7"]
+visible = false
+texture = SubResource("AtlasTexture_dry_pipe_7")
+
+[node name="Channel8" type="Node2D" parent="GardenLayout/WaterSystem/HorizontalPipe"]
 position = Vector2(224, 144)
 rotation = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="Wet" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel8" unique_id=450750579]
 texture = SubResource("AtlasTexture_ulkux")
 
-[node name="FlowInlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover224" unique_id=1338488401]
+[node name="InletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel8/Wet" unique_id=1338488401]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
 
-[node name="FlowOutlet" type="AnimatedSprite2D" parent="GardenLayout/IrrigationVisuals/DownstreamCulvert/Cover224" unique_id=1786115563]
+[node name="OutletAnimation" type="AnimatedSprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel8/Wet" unique_id=1786115563]
 modulate = Color(1.3, 1.4, 1.4, 0.85)
 material = SubResource("ShaderMaterial_flow")
 position = Vector2(0, 6)
 sprite_frames = SubResource("SpriteFrames_flow")
 animation = &"flow"
+
+[node name="Dry" type="Sprite2D" parent="GardenLayout/WaterSystem/HorizontalPipe/Channel8"]
+visible = false
+texture = SubResource("AtlasTexture_dry_pipe_8")
 
 [node name="Perimeter" type="Node2D" parent="GardenLayout" unique_id=673060407]
 
@@ -8331,65 +8419,65 @@ shape = SubResource("RectangleShape2D_7e3j3")
 [node name="Compost" type="Sprite2D" parent="GardenLayout/CompostBin" unique_id=1812991403]
 texture = SubResource("AtlasTexture_m1anh")
 
-[node name="SluiceChamber" type="Node2D" parent="GardenLayout" unique_id=1194590904]
+[node name="WaterGate" type="Node2D" parent="GardenLayout" unique_id=1194590904]
 position = Vector2(240, 144)
 metadata/grid_cell = Vector2i(7, 4)
 metadata/_edit_group_ = true
 
-[node name="WaterSurface" type="TileMapLayer" parent="GardenLayout/SluiceChamber" unique_id=1087112601]
+[node name="WaterSurface" type="TileMapLayer" parent="GardenLayout/WaterGate" unique_id=1087112601]
 modulate = Color(0.34, 0.48, 0.56, 1)
 position = Vector2(-16, -16)
 tile_map_data = PackedByteArray("AAAAAAAAAAAFABYAAAABAAAAAAABABYAAAAAAAEAAAABABYAAAABAAEAAAABABYAAAA=")
 tile_set = ExtResource("1_lured")
 
-[node name="StoneSupports" type="Sprite2D" parent="GardenLayout/SluiceChamber" unique_id=26315351]
+[node name="StoneSupports" type="Sprite2D" parent="GardenLayout/WaterGate" unique_id=26315351]
 texture = SubResource("AtlasTexture_thsiy")
 
-[node name="WaterBlocker" type="StaticBody2D" parent="GardenLayout/SluiceChamber" unique_id=1692097217]
+[node name="WaterBlocker" type="StaticBody2D" parent="GardenLayout/WaterGate" unique_id=1692097217]
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape2D" parent="GardenLayout/SluiceChamber/WaterBlocker" unique_id=755950190]
+[node name="Collision" type="CollisionShape2D" parent="GardenLayout/WaterGate/WaterBlocker" unique_id=755950190]
 shape = SubResource("RectangleShape2D_rhxdy")
 
-[node name="WaterFlow" type="AudioStreamPlayer2D" parent="GardenLayout/SluiceChamber" unique_id=452147874]
+[node name="WaterFlow" type="AudioStreamPlayer2D" parent="GardenLayout/WaterGate" unique_id=452147874]
 stream = ExtResource("18_flow_sound")
 volume_db = -23.0
 max_distance = 480.0
 attenuation = 1.2
 
-[node name="BrokenBridgeSocket" type="Node2D" parent="GardenLayout" unique_id=727830818]
+[node name="BridgeGap" type="Node2D" parent="GardenLayout" unique_id=727830818]
 position = Vector2(240, 80)
 metadata/grid_cell = Vector2i(7, 2)
 metadata/_edit_group_ = true
 
-[node name="WaterSurface" type="TileMapLayer" parent="GardenLayout/BrokenBridgeSocket" unique_id=1919628028]
+[node name="WaterSurface" type="TileMapLayer" parent="GardenLayout/BridgeGap" unique_id=1919628028]
 modulate = Color(0.34, 0.48, 0.56, 1)
 position = Vector2(-16, -16)
 tile_map_data = PackedByteArray("AAAAAAAAAAAFABYAAAABAAAAAAABABYAAAAAAAEAAAABABYAAAABAAEAAAABABYAAAA=")
 tile_set = ExtResource("1_lured")
 
-[node name="StoneSupports" type="Sprite2D" parent="GardenLayout/BrokenBridgeSocket" unique_id=1694550483]
+[node name="StoneSupports" type="Sprite2D" parent="GardenLayout/BridgeGap" unique_id=1694550483]
 texture = SubResource("AtlasTexture_m1pe3")
 
-[node name="WaterBlocker" type="StaticBody2D" parent="GardenLayout/BrokenBridgeSocket" unique_id=1133430318]
+[node name="WaterBlocker" type="StaticBody2D" parent="GardenLayout/BridgeGap" unique_id=1133430318]
 collision_mask = 0
 
-[node name="Collision" type="CollisionShape2D" parent="GardenLayout/BrokenBridgeSocket/WaterBlocker" unique_id=634179107]
+[node name="Collision" type="CollisionShape2D" parent="GardenLayout/BridgeGap/WaterBlocker" unique_id=634179107]
 shape = SubResource("RectangleShape2D_u142j")
 
-[node name="Bank_7_2_0_-1_0" type="Sprite2D" parent="GardenLayout/BrokenBridgeSocket" unique_id=832103517]
+[node name="Bank_7_2_0_-1_0" type="Sprite2D" parent="GardenLayout/BridgeGap" unique_id=832103517]
 position = Vector2(-8, -14)
 texture = SubResource("AtlasTexture_4b8l0")
 
-[node name="Bank_7_2_0_-1_1" type="Sprite2D" parent="GardenLayout/BrokenBridgeSocket" unique_id=1767554319]
+[node name="Bank_7_2_0_-1_1" type="Sprite2D" parent="GardenLayout/BridgeGap" unique_id=1767554319]
 position = Vector2(8, -14)
 texture = SubResource("AtlasTexture_2rlf5")
 
-[node name="Bank_7_2_0_1_0" type="Sprite2D" parent="GardenLayout/BrokenBridgeSocket" unique_id=536068437]
+[node name="Bank_7_2_0_1_0" type="Sprite2D" parent="GardenLayout/BridgeGap" unique_id=536068437]
 position = Vector2(-8, 14)
 texture = SubResource("AtlasTexture_ti01w")
 
-[node name="Bank_7_2_0_1_1" type="Sprite2D" parent="GardenLayout/BrokenBridgeSocket" unique_id=199673307]
+[node name="Bank_7_2_0_1_1" type="Sprite2D" parent="GardenLayout/BridgeGap" unique_id=199673307]
 position = Vector2(8, 14)
 texture = SubResource("AtlasTexture_qa4ka")
 

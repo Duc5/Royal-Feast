@@ -1,28 +1,21 @@
 extends Node2D
-## Socket platforms and irrigation follow landed slab occupancy.
+## Platforms and water flow follow landed slab positions.
 
-const CHAMBER_CELL := Vector2i(7, 4)
-const DRY_CHANNEL_OFFSET := Vector2(0, 32)
+const WATER_GATE := Vector2i(7, 4)
 
-var irrigation_flowing := true
-var wet_channel_regions: Dictionary = {}
+# Whether water flows to the garden.
+var water_flowing := true
 
 @onready var board: FlipBoard = $GardenLayout/FlipBoard
 @onready var chef_start: Marker2D = $GardenLayout/PlacementMarkers/ChefStart
-@onready var downstream: Node2D = $GardenLayout/IrrigationVisuals/DownstreamCulvert
-@onready var flow_sound: AudioStreamPlayer2D = $GardenLayout/SluiceChamber/WaterFlow
-@onready var flow_sprites: Array[Node] = downstream.find_children("*", "AnimatedSprite2D", true, false)
+@onready var horizontal_pipe: Node2D = $GardenLayout/WaterSystem/HorizontalPipe
+@onready var water_sound: AudioStreamPlayer2D = $GardenLayout/WaterGate/WaterFlow
+@onready var water_animations: Array[Node] = horizontal_pipe.find_children("*", "AnimatedSprite2D", true, false)
 
 
 func _ready() -> void:
-	board.register_socket(Vector2i(7, 4), $GardenLayout/SluiceChamber/WaterBlocker)
-	board.register_socket(Vector2i(7, 2), $GardenLayout/BrokenBridgeSocket/WaterBlocker)
-	# Keep the approved atlas crops, including any edits made in the scene.
-	# Each instance needs its own textures so one garden cannot dry another.
-	for child in downstream.get_children():
-		if child is Sprite2D:
-			child.texture = child.texture.duplicate()
-			wet_channel_regions[child] = child.texture.region
+	board.register_socket(WATER_GATE, $GardenLayout/WaterGate/WaterBlocker)
+	board.register_socket(Vector2i(7, 2), $GardenLayout/BridgeGap/WaterBlocker)
 	board.changed.connect(sync_environment)
 	sync_environment()
 
@@ -30,24 +23,22 @@ func _ready() -> void:
 func sync_environment() -> void:
 	# The board emits changed on landing and reset, never at take-off.
 	sync_platforms()
-	irrigation_flowing = not board.occupants.has(CHAMBER_CELL)
-	for channel: Sprite2D in wet_channel_regions:
-		var region: Rect2 = wet_channel_regions[channel]
-		if not irrigation_flowing:
-			region.position += DRY_CHANNEL_OFFSET
-		channel.texture.region = region
-	for ripple: AnimatedSprite2D in flow_sprites:
-		ripple.visible = irrigation_flowing
-		if irrigation_flowing:
-			if not ripple.is_playing():
-				ripple.play(&"flow")
+	water_flowing = not board.occupants.has(WATER_GATE)
+	# Both appearances are configured in the scene, under one movable section.
+	for section in horizontal_pipe.get_children():
+		section.get_node("Wet").visible = water_flowing
+		section.get_node("Dry").visible = not water_flowing
+	for animation: AnimatedSprite2D in water_animations:
+		if water_flowing:
+			if not animation.is_playing():
+				animation.play(&"flow")
 		else:
-			ripple.stop()
-	if irrigation_flowing:
-		if not flow_sound.playing:
-			flow_sound.play()
+			animation.stop()
+	if water_flowing:
+		if not water_sound.playing:
+			water_sound.play()
 	else:
-		flow_sound.stop()
+		water_sound.stop()
 
 
 func sync_platforms() -> void:

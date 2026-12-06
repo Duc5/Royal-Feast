@@ -81,12 +81,12 @@ func register_slab(slab: StaticBody2D) -> bool:
 	slab.global_position = cell_to_world(cell)
 	return true
 
-
+#Get cell coordinate of slab
 func get_slab_cell(slab: StaticBody2D) -> Vector2i:
 	var cell: Variant = occupants.find_key(slab)
 	return Vector2i(-1, -1) if cell == null else cell
 
-
+#Check if a cell is valid for slab to be flipped into 
 func accepts_slab(cell: Vector2i) -> bool:
 	return contains_cell(cell) and cell not in blocked_cells and (
 		cell not in water_cells or cell in supported_cells
@@ -98,17 +98,18 @@ func is_busy() -> bool:
 
 
 func valid_standing_position(world_position: Vector2, slab: StaticBody2D, direction: Vector2i) -> bool:
+#	Cell player need to stand on to flip slab on the direction passed in
 	var standing_cell := get_slab_cell(slab) - direction
-	# Physics keeps the chef outside the slab. Allow the whole standing cell,
-	# including natural contact with its edge; diagonal cells still fail.
+	#check if player's position is valid
 	return world_to_cell(world_position) == standing_cell
 
-
+#A socket is a water cell that can become walkable when slab is flipped on
+#Registers the socket cells at runtime
 func register_socket(cell: Vector2i, blocker: StaticBody2D) -> void:
 	assert(cell in supported_cells)
 	socket_blockers[cell] = blocker
 
-
+#Update state of flip board
 func finish_flip(slab: StaticBody2D) -> void:
 	if slab != active_slab:
 		return
@@ -122,8 +123,11 @@ func reset_puzzle() -> void:
 	active_slab = null
 	occupants.clear()
 	for slab: StaticBody2D in initial_cells:
+#		Get initial cell coordinate of this slab
 		var cell: Vector2i = initial_cells[slab]
+#		Update cell states to move slabs to initial cell
 		occupants[cell] = slab
+#		Physically move slab
 		slab.reset_motion(cell_to_world(cell))
 	changed.emit()
 
@@ -131,7 +135,7 @@ func reset_puzzle() -> void:
 func request_flip(slab: StaticBody2D,direction: Vector2i,body_size: Vector2) -> bool:
 	if is_busy():
 		return false
-	#reject anything except a one-cell move.
+	#magnitude of flip direction must be exactly 1
 	if absi(direction.x) + absi(direction.y) != 1:
 		return false
 
@@ -142,6 +146,7 @@ func request_flip(slab: StaticBody2D,direction: Vector2i,body_size: Vector2) -> 
 	var source := get_slab_cell(slab)
 	var destination := source + direction
 
+#	Check if to-be-flipped cell can accept this slab
 	if not accepts_slab(destination):
 		return false
 
@@ -149,7 +154,7 @@ func request_flip(slab: StaticBody2D,direction: Vector2i,body_size: Vector2) -> 
 	if occupants.has(destination):
 		return false
 
-	# Then check physical obstacles in the village.
+	# check other physical obstacles in the village, decoration assets
 	# The helper returns true when the movement space is empty.
 	if not is_movement_space_clear(slab,source,direction,body_size):
 		return false
@@ -159,13 +164,14 @@ func request_flip(slab: StaticBody2D,direction: Vector2i,body_size: Vector2) -> 
 	pending_destination = destination
 	return true
 
+#Check if the entire flipping motion is not colliding with anything
 func is_movement_space_clear(slab: StaticBody2D,source: Vector2i,direction: Vector2i,body_size: Vector2) -> bool:
 	# Convert a one-cell direction into pixel movement.
 	# Example: right on a 32px grid becomes Vector2(32, 0).
 	var movement := Vector2(direction) * float(cell_size)
 
-	# Make a rectangle covering the slab's starting footprint,
-	# its landing footprint, and the space between them.
+	# Make a rectangle covering the slab's starting footprint, its landing footprint, 
+	# and the space between them.
 	var movement_check_shape := RectangleShape2D.new()
 	movement_check_shape.size = body_size + movement.abs()
 
@@ -188,9 +194,11 @@ func is_movement_space_clear(slab: StaticBody2D,source: Vector2i,direction: Vect
 	# The slab occupies part of the checking rectangle, so ignore
 	# its own physical body when looking for obstructions.
 	query.exclude = [slab.get_rid()]
-	# Supported water blocks walking, but may receive a slab. Other water and
+	
+	# socket water blocks block walking, but may receive a slab. Other water and
 	# every unrelated World body still participate in the physical sweep.
 	for cell in [source, source + direction]:
+#		if cell is the socket blocker, exclue it from the check
 		if socket_blockers.has(cell):
 			var blocker: StaticBody2D = socket_blockers[cell]
 			query.exclude = query.exclude + [blocker.get_rid()]
@@ -198,6 +206,8 @@ func is_movement_space_clear(slab: StaticBody2D,source: Vector2i,direction: Vect
 	# Ask Godot whether anything overlaps the rectangle.
 	# One result is enough to know the movement is blocked.
 	var physics_space := get_world_2d().direct_space_state
+	
+#	Check for collision
 	var obstacles := physics_space.intersect_shape(query, 1)
 
 	# Empty results mean the movement space is clear.
