@@ -25,7 +25,6 @@ var quests: Array[IngredientData] = []
 @onready var screens: Dictionary = {
 	"title": $TitleScreen,
 	"dialogue": $DialogueScreen,
-	"map": $MapScreen,
 	"pause": $PauseScreen,
 	"ending": $EndingScreen
 }
@@ -86,8 +85,6 @@ func show_mode() -> void:
 		"title":
 			$TitleScreen/Panel/Content/Continue.visible = FileAccess.file_exists(State.SAVE_PATH)
 			$TitleScreen/Panel/Content/New.grab_focus()
-		"map":
-			$MapScreen/Panel/Content/Close.grab_focus()
 		"pause":
 			$PauseScreen/Panel/Content/Resume.grab_focus()
 		"ending":
@@ -135,16 +132,13 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("pause"):
 		if mode == "none": set_mode("pause")
-		elif mode in ["pause","map"]:
+		elif mode == "pause":
 			set_mode("none")
 		elif mode == "dialogue": 
 			advance()
 		get_viewport().set_input_as_handled()
 	elif mode == "dialogue" and (event.is_action_pressed("interact") or event.is_action_pressed("jump") or event.is_action_pressed("ui_accept")):
 		advance()
-		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("map") and mode in ["none","map"]:
-		set_mode("none" if mode == "map" else "map")
 		get_viewport().set_input_as_handled()
 	elif mode == "ending" and event.is_action_pressed("ui_accept"):
 		if ending_clock > 2: set_mode("title")
@@ -158,14 +152,12 @@ func perform(action: String) -> void:
 		"resume": set_mode("none")
 		"title": State.save_game(); set_mode("title")
 		"quit": State.save_game(); get_tree().quit()
-		"close": set_mode("none")
 
 
 func refresh_content() -> void:
 	var player: ChefPlayer = chef()
 	$HUDOverlay/TopBar/Content/Location/Region.text = REGION_NAMES[State.region_id]
 	$HUDOverlay/TopBar/Content/Count.text = "INGREDIENTS   %d / 3" % State.inventory.size()
-	$MapScreen/Panel/Content/Title.text = REGION_NAMES[State.region_id].to_upper()
 	for i: int in range(3):
 		if player != null:
 			var heart := $HUDOverlay/Hearts.get_child(i) as TextureRect

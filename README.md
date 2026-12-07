@@ -22,7 +22,6 @@ cd Royal-Feast
 | Jump | Space |
 | Interact | E |
 | Optional hint | H |
-| Map | M |
 | Pause | Escape |
 
 ## Project structure

@@ -64,6 +64,7 @@ func load_region(id: String, spawn: Vector2 = Vector2.INF) -> void:
 
 	# The garden's slabs reset when the scene loads, so resume at its puzzle start.
 	if id == "tutorial_farm":
+#		ChefStart is the starting position at level 1
 		spawn = region.get_node("GardenLayout/PlacementMarkers/ChefStart").global_position
 	elif spawn == Vector2.INF:
 		spawn = region.get_node("HomeStart").global_position if id == "village" else Vector2(480, 688)
@@ -89,7 +90,6 @@ func load_region(id: String, spawn: Vector2 = Vector2.INF) -> void:
 	State.chef_position = spawn
 	State.has_rock = false
 	Sound.region(id)
-	State.reveal(spawn)
 	
 #	Signal game state changed
 	State.changed.emit()

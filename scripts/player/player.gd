@@ -124,9 +124,8 @@ func _physics_process(delta: float) -> void:
 			if projectile.global_position.distance_to(global_position) < 36 and aim.dot((projectile.global_position-global_position).normalized()) > -0.3:
 				projectile.reflect(aim)
 				
-	# State uses these for the map fog and for saving where the chef is
+	# Update the chef's position for saving
 	State.chef_position = global_position
-	State.reveal(global_position)
 	animate()
 
 ## returns the updraft the chef is currently over, or null. only counts if
