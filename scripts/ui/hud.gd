@@ -157,12 +157,12 @@ func perform(action: String) -> void:
 func refresh_content() -> void:
 	var player: ChefPlayer = chef()
 	$HUDOverlay/TopBar/Content/Location/Region.text = REGION_NAMES[State.region_id]
-	$HUDOverlay/TopBar/Content/Count.text = "INGREDIENTS   %d / 3" % State.inventory.size()
+	$HUDOverlay/TopBar/Content/Count.text = "INGREDIENTS   %d / %d" % [State.inventory.size(), State.ITEMS.size()]
 	for i: int in range(3):
 		if player != null:
 			var heart := $HUDOverlay/Hearts.get_child(i) as TextureRect
 			heart.texture = full_heart if i < player.health.current else empty_heart
-		if i >= quests.size(): continue
+	for i: int in range(quests.size()):
 		var q: IngredientData = quests[i]
 		var icon := $HUDOverlay/TopBar/Content/Ingredients.get_child(i) as TextureRect
 		icon.texture = q.icon

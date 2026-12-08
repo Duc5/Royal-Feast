@@ -109,6 +109,13 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Item3" type="TextureRect" parent="Canvas/HUDOverlay/TopBar/Content/Ingredients"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Hearts" type="HBoxContainer" parent="Canvas/HUDOverlay" unique_id=2087597680]
 layout_mode = 0
 offset_left = 14.0
@@ -258,6 +265,13 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Item2" type="TextureRect" parent="Canvas/TitleScreen/Panel/Content/Ingredients" unique_id=1855498610]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Item3" type="TextureRect" parent="Canvas/TitleScreen/Panel/Content/Ingredients"]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 mouse_filter = 2

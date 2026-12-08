@@ -639,6 +639,20 @@ func test_village_handoff() -> void:
 	if state.region_id == "tutorial_farm":
 		var farm_start: Marker2D = game.region.get_node("GardenLayout/PlacementMarkers/ChefStart")
 		expect(chef.global_position == farm_start.global_position, "The tomato garden did not use its start marker")
+		var hud: Control = game.hud
+		var icons: HBoxContainer = hud.get_node("HUDOverlay/TopBar/Content/Ingredients")
+		expect(icons.get_child_count() == 4 and hud.get_node("TitleScreen/Panel/Content/Ingredients").get_child_count() == 4,
+			"Both HUD ingredient rows need four slots")
+		expect(hud.get_node("HUDOverlay/Hearts").get_child_count() == 3, "Ingredient count changed the heart count")
+		expect(hud.get_node("HUDOverlay/TopBar/Content/Count").text == "INGREDIENTS   0 / 4", "HUD has an outdated ingredient total")
+		chef.global_position = game.region.get_node("TomatoGarden/TomatoBed1/Planter0_0").global_position + Vector2(-40, 0)
+		await frames(3)
+		expect(hud.get_node("HUDOverlay/Prompt").visible, "Main-game gathering prompt is hidden")
+		await press_gather()
+		expect(icons.get_child(0).modulate == Color.WHITE, "Tomato icon did not illuminate")
+		expect(hud.get_node("HUDOverlay/TopBar/Content/Count").text == "INGREDIENTS   1 / 4", "HUD did not update after gathering")
+		expect(hud.toast == "Obtained — Tomatoes", "Main-game collection notification is missing")
+		expect(icons.get_child(0).texture.resource_path == "res://assets/custom/tomato.svg", "HUD displays the wrong first ingredient")
 	game.queue_free()
 	await frames(2)
 
@@ -711,8 +725,104 @@ func test_expanded_destination() -> void:
 	print("PASS: the solved bridge leads to the full tomato garden through a clear walking path.")
 
 
+func press_gather() -> void:
+	Input.action_press("interact")
+	await frames(2)
+	Input.action_release("interact")
+	await frames(2)
+
+
+func test_tomato_collection() -> void:
+	var overlays := farm.get_node("TomatoGarden").find_children("TomatoCollectable", "Node2D", true, false)
+	expect(overlays.size() == 9, "Each tomato planter needs one collectable overlay")
+	var notices: Array[String] = []
+	var on_notice := func(message: String): notices.append(message)
+	state.notified.connect(on_notice)
+	var sounds: Array[Node] = []
+	var on_sound := func(node: Node):
+		if node is AudioStreamPlayer and node.stream != null and node.stream.resource_path.ends_with("/collect.wav"):
+			sounds.append(node)
+	root.get_node("Sound").child_entered_tree.connect(on_sound)
+
+	# Start at the solved bridge. Walk through the terrace lanes to every bed,
+	# testing each as the first collection point in a fresh ingredient state.
+	for column in range(3):
+		if column == 0:
+			await walk_to_point(Vector2(544, 272))
+			for y in [240, 208, 176, 144, 112, 80, 72]:
+				await walk_to_point(Vector2(544, y))
+		var standing_x := 600 + column * 112
+		while chef.global_position.x < standing_x - 2:
+			await walk_to_point(Vector2(minf(standing_x, chef.global_position.x + 32), 72))
+		for row in range(3):
+			state.reset()
+			state.region_id = "tutorial_farm"
+			var target := overlays[column * 3 + row] as Node2D
+			var standing_y := 112 + row * 64
+			while chef.global_position.y < standing_y - 2:
+				await walk_to_point(Vector2(standing_x, minf(standing_y, chef.global_position.y + 32)))
+			await frames(3)
+			expect(chef.interaction.target == target, "Bed is not reachable for gathering: " + str(target.get_path()))
+			expect(target.prompt() == "E  Gather · Tomatoes", "Wrong tomato gathering prompt")
+			var sound_count := sounds.size()
+			var notice_count := notices.size()
+			await press_gather()
+			expect(state.inventory == ["tomato"], "E did not collect exactly one tomato ingredient")
+			expect(notices.size() == notice_count + 1 and notices.back() == "Obtained — Tomatoes", "Wrong collection notification")
+			if DisplayServer.get_name() != "headless":
+				expect(sounds.size() == sound_count + 1, "Collection should play one collect sound")
+			for overlay in overlays:
+				expect(not overlay.visible, "Another bed still offers tomatoes after collection")
+				expect(overlay.get_parent().get_node("Vegetables").visible, "Collection hid original planter artwork")
+				expect(not overlay.get_parent().get_node("Body/Collision").disabled, "Collection removed planter collision")
+			await press_gather()
+			expect(not state.collect("tomato"), "Duplicate tomato ingredient was accepted")
+			expect(notices.size() == notice_count + 1, "Duplicate collection produced a notification")
+			if DisplayServer.get_name() != "headless":
+				expect(sounds.size() == sound_count + 1, "Duplicate collection played a sound")
+		for y in [208, 176, 144, 112, 80, 72]:
+			await walk_to_point(Vector2(standing_x, y))
+
+	# Use an isolated save path; never write the player's real save during tests.
+	state.save_enabled = true
+	var save_path := "res://.godot/tomato_test_save.json"
+	expect(state.save_game(save_path), "Could not save tomato progress")
+	state.save_enabled = false
+	state.reset()
+	expect(overlays.all(func(node): return node.visible), "New game did not restore tomato overlays")
+	expect(state.load_game(save_path), "Could not load tomato progress")
+	expect("tomato" in state.inventory and overlays.all(func(node): return not node.visible), "Loaded tomato progress was not restored")
+	DirAccess.remove_absolute(save_path)
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_R
+	key.pressed = true
+	fixture.get_viewport().push_input(key, true)
+	await frames(4)
+	key.pressed = false
+	fixture.get_viewport().push_input(key, true)
+	expect("tomato" in state.inventory and overlays.all(func(node): return not node.visible), "R reset removed collected tomatoes")
+	state.notified.disconnect(on_notice)
+	root.get_node("Sound").child_entered_tree.disconnect(on_sound)
+	state.reset()
+	state.region_id = "tutorial_farm"
+	print("PASS: all nine tomato beds reached on foot and gathered with E; overlays, duplicates, reset and isolated save/load.")
+
+
+func test_tomatoes_before_bridge() -> void:
+	# The closest dry bank is still farther than the 42-pixel interaction reach.
+	for column in range(3):
+		chef.global_position = Vector2(640 + column * 112, 328)
+		await frames(3)
+		expect(chef.interaction.target == null, "Tomatoes can be gathered across the pond")
+		await press_gather()
+		expect(state.inventory.is_empty(), "Tomatoes collected before crossing the bridge")
+	await reset()
+
+
 func run_tests() -> void:
 	state = root.get_node("State")
+	state.save_enabled = false
+	state.reset()
 	# A separate viewport accepts virtual mouse input without moving the OS cursor.
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(640, 360)
@@ -752,8 +862,12 @@ func run_tests() -> void:
 	await test_destinations()
 	await test_concurrency_pause_and_reset()
 	await test_outer_barriers()
+	await test_tomatoes_before_bridge()
 	await test_eight_flip_path()
 	await test_expanded_destination()
+	await test_tomato_collection()
+	# Collection tests exercise R; restore the solved sockets for removal tests.
+	await test_eight_flip_path()
 	await test_water_barriers_and_platform_removal()
 	await test_irrigation_and_socket_identities()
 	await test_flow_animation()

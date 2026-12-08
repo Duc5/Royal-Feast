@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://is1j1hv6sgfy" path="res://assets/game/tutorial_farm/raised_vegetable_bed.png" id="18_vv6ls"]
 [ext_resource type="Texture2D" uid="uid://dt0dxh0mq201v" path="res://assets/game/nature.png" id="19_8uxed"]
 
+[ext_resource type="PackedScene" path="res://scenes/objects/tomato_collectable.tscn" id="20_tomato"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_brhuw"]
 size = Vector2(960, 16)
 
@@ -1172,48 +1174,6 @@ collision_mask = 0
 position = Vector2(640, 416)
 shape = SubResource("RectangleShape2D_3brbk")
 
-[node name="ProduceStack640" type="Node2D" parent="StorageCompound" unique_id=574663050]
-position = Vector2(640, 496)
-metadata/_edit_group_ = true
-
-[node name="Basket0" type="Node2D" parent="StorageCompound/ProduceStack640" unique_id=18594649]
-position = Vector2(-8, -8)
-metadata/_edit_group_ = true
-
-[node name="Sprite" type="Sprite2D" parent="StorageCompound/ProduceStack640/Basket0" unique_id=1164541607]
-position = Vector2(0, -6)
-texture = SubResource("AtlasTexture_ar03p")
-
-[node name="Basket1" type="Node2D" parent="StorageCompound/ProduceStack640" unique_id=537936158]
-position = Vector2(8, -8)
-metadata/_edit_group_ = true
-
-[node name="Sprite" type="Sprite2D" parent="StorageCompound/ProduceStack640/Basket1" unique_id=1507703986]
-position = Vector2(0, -6)
-texture = SubResource("AtlasTexture_ar03p")
-
-[node name="Basket2" type="Node2D" parent="StorageCompound/ProduceStack640" unique_id=346823622]
-position = Vector2(-8, 8)
-metadata/_edit_group_ = true
-
-[node name="Sprite" type="Sprite2D" parent="StorageCompound/ProduceStack640/Basket2" unique_id=920962151]
-position = Vector2(0, -6)
-texture = SubResource("AtlasTexture_ar03p")
-
-[node name="Basket3" type="Node2D" parent="StorageCompound/ProduceStack640" unique_id=896270299]
-position = Vector2(8, 8)
-metadata/_edit_group_ = true
-
-[node name="Sprite" type="Sprite2D" parent="StorageCompound/ProduceStack640/Basket3" unique_id=412092790]
-position = Vector2(0, -6)
-texture = SubResource("AtlasTexture_ar03p")
-
-[node name="Body" type="StaticBody2D" parent="StorageCompound/ProduceStack640" unique_id=645590575]
-collision_mask = 0
-
-[node name="Collision" type="CollisionShape2D" parent="StorageCompound/ProduceStack640/Body" unique_id=215122047]
-shape = SubResource("RectangleShape2D_ostt3")
-
 [node name="StoredProduce0" type="Node2D" parent="StorageCompound" unique_id=169848093]
 position = Vector2(712, 464)
 metadata/_edit_group_ = true
@@ -1330,6 +1290,66 @@ tile_set = SubResource("TileSet_c1ot0")
 collision_mask = 0
 
 [node name="Collision" type="CollisionShape2D" parent="StartingArea/SmallBed512/Body" unique_id=1604458656]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_dwsof")
+
+[node name="SmallBed544" type="Node2D" parent="StartingArea"]
+position = Vector2(528, 480)
+metadata/_edit_group_ = true
+
+[node name="Plants" type="TileMapLayer" parent="StartingArea/SmallBed544"]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAADAAAAAAAAAAEAAAAAAAMAAAABAAEAAAADAAMAAAA=")
+tile_set = SubResource("TileSet_c1ot0")
+
+[node name="Body" type="StaticBody2D" parent="StartingArea/SmallBed544"]
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="StartingArea/SmallBed544/Body"]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_dwsof")
+
+[node name="SmallBed576" type="Node2D" parent="StartingArea"]
+position = Vector2(560, 480)
+metadata/_edit_group_ = true
+
+[node name="Plants" type="TileMapLayer" parent="StartingArea/SmallBed576"]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAADAAAAAAAAAAEAAAAAAAMAAAABAAEAAAADAAMAAAA=")
+tile_set = SubResource("TileSet_c1ot0")
+
+[node name="Body" type="StaticBody2D" parent="StartingArea/SmallBed576"]
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="StartingArea/SmallBed576/Body"]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_dwsof")
+
+[node name="SmallBed608" type="Node2D" parent="StartingArea"]
+position = Vector2(592, 480)
+metadata/_edit_group_ = true
+
+[node name="Plants" type="TileMapLayer" parent="StartingArea/SmallBed608"]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAADAAAAAAAAAAEAAAAAAAMAAAABAAEAAAADAAMAAAA=")
+tile_set = SubResource("TileSet_c1ot0")
+
+[node name="Body" type="StaticBody2D" parent="StartingArea/SmallBed608"]
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="StartingArea/SmallBed608/Body"]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_dwsof")
+
+[node name="SmallBed640" type="Node2D" parent="StartingArea"]
+position = Vector2(624, 480)
+metadata/_edit_group_ = true
+
+[node name="Plants" type="TileMapLayer" parent="StartingArea/SmallBed640"]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAADAAAAAAAAAAEAAAAAAAMAAAABAAEAAAADAAMAAAA=")
+tile_set = SubResource("TileSet_c1ot0")
+
+[node name="Body" type="StaticBody2D" parent="StartingArea/SmallBed640"]
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="StartingArea/SmallBed640/Body"]
 position = Vector2(16, 16)
 shape = SubResource("RectangleShape2D_dwsof")
 
@@ -1580,6 +1600,8 @@ shape = SubResource("RectangleShape2D_i177f")
 [node name="Vegetables" type="Sprite2D" parent="TomatoGarden/TomatoBed1/Planter0_0" unique_id=329334622]
 texture = SubResource("AtlasTexture_i8ndy")
 
+[node name="TomatoCollectable" parent="TomatoGarden/TomatoBed1/Planter0_0" instance=ExtResource("20_tomato")]
+
 [node name="Planter0_1" type="Node2D" parent="TomatoGarden/TomatoBed1" unique_id=1957643096]
 position = Vector2(640, 176)
 metadata/_edit_group_ = true
@@ -1593,6 +1615,8 @@ shape = SubResource("RectangleShape2D_i177f")
 [node name="Vegetables" type="Sprite2D" parent="TomatoGarden/TomatoBed1/Planter0_1" unique_id=153770328]
 texture = SubResource("AtlasTexture_i8ndy")
 
+[node name="TomatoCollectable" parent="TomatoGarden/TomatoBed1/Planter0_1" instance=ExtResource("20_tomato")]
+
 [node name="Planter0_2" type="Node2D" parent="TomatoGarden/TomatoBed1" unique_id=379141634]
 position = Vector2(640, 240)
 metadata/_edit_group_ = true
@@ -1605,6 +1629,8 @@ shape = SubResource("RectangleShape2D_i177f")
 
 [node name="Vegetables" type="Sprite2D" parent="TomatoGarden/TomatoBed1/Planter0_2" unique_id=1393124163]
 texture = SubResource("AtlasTexture_i8ndy")
+
+[node name="TomatoCollectable" parent="TomatoGarden/TomatoBed1/Planter0_2" instance=ExtResource("20_tomato")]
 
 [node name="Vine624_0" type="Sprite2D" parent="TomatoGarden/TomatoBed1" unique_id=145759317]
 position = Vector2(624, 104)
@@ -1654,6 +1680,8 @@ shape = SubResource("RectangleShape2D_i177f")
 [node name="Vegetables" type="Sprite2D" parent="TomatoGarden/TomatoBed2/Planter1_0" unique_id=1852484775]
 texture = SubResource("AtlasTexture_i8ndy")
 
+[node name="TomatoCollectable" parent="TomatoGarden/TomatoBed2/Planter1_0" instance=ExtResource("20_tomato")]
+
 [node name="Planter1_1" type="Node2D" parent="TomatoGarden/TomatoBed2" unique_id=1896647384]
 position = Vector2(752, 176)
 metadata/_edit_group_ = true
@@ -1667,6 +1695,8 @@ shape = SubResource("RectangleShape2D_i177f")
 [node name="Vegetables" type="Sprite2D" parent="TomatoGarden/TomatoBed2/Planter1_1" unique_id=995126581]
 texture = SubResource("AtlasTexture_i8ndy")
 
+[node name="TomatoCollectable" parent="TomatoGarden/TomatoBed2/Planter1_1" instance=ExtResource("20_tomato")]
+
 [node name="Planter1_2" type="Node2D" parent="TomatoGarden/TomatoBed2" unique_id=518561335]
 position = Vector2(752, 240)
 metadata/_edit_group_ = true
@@ -1679,6 +1709,8 @@ shape = SubResource("RectangleShape2D_i177f")
 
 [node name="Vegetables" type="Sprite2D" parent="TomatoGarden/TomatoBed2/Planter1_2" unique_id=260131686]
 texture = SubResource("AtlasTexture_i8ndy")
+
+[node name="TomatoCollectable" parent="TomatoGarden/TomatoBed2/Planter1_2" instance=ExtResource("20_tomato")]
 
 [node name="Vine736_0" type="Sprite2D" parent="TomatoGarden/TomatoBed2" unique_id=1834213823]
 position = Vector2(736, 104)
@@ -1728,6 +1760,8 @@ shape = SubResource("RectangleShape2D_i177f")
 [node name="Vegetables" type="Sprite2D" parent="TomatoGarden/TomatoBed3/Planter2_0" unique_id=1811154158]
 texture = SubResource("AtlasTexture_i8ndy")
 
+[node name="TomatoCollectable" parent="TomatoGarden/TomatoBed3/Planter2_0" instance=ExtResource("20_tomato")]
+
 [node name="Planter2_1" type="Node2D" parent="TomatoGarden/TomatoBed3" unique_id=389695957]
 position = Vector2(864, 176)
 metadata/_edit_group_ = true
@@ -1741,6 +1775,8 @@ shape = SubResource("RectangleShape2D_i177f")
 [node name="Vegetables" type="Sprite2D" parent="TomatoGarden/TomatoBed3/Planter2_1" unique_id=1257407386]
 texture = SubResource("AtlasTexture_i8ndy")
 
+[node name="TomatoCollectable" parent="TomatoGarden/TomatoBed3/Planter2_1" instance=ExtResource("20_tomato")]
+
 [node name="Planter2_2" type="Node2D" parent="TomatoGarden/TomatoBed3" unique_id=1474308063]
 position = Vector2(864, 240)
 metadata/_edit_group_ = true
@@ -1753,6 +1789,8 @@ shape = SubResource("RectangleShape2D_i177f")
 
 [node name="Vegetables" type="Sprite2D" parent="TomatoGarden/TomatoBed3/Planter2_2" unique_id=177733481]
 texture = SubResource("AtlasTexture_i8ndy")
+
+[node name="TomatoCollectable" parent="TomatoGarden/TomatoBed3/Planter2_2" instance=ExtResource("20_tomato")]
 
 [node name="Vine848_0" type="Sprite2D" parent="TomatoGarden/TomatoBed3" unique_id=404896885]
 position = Vector2(848, 104)

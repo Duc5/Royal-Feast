@@ -11,7 +11,7 @@ signal ending_requested
 
 const SAVE_PATH: String = "user://royal_feast.json"
 const SAVE_VERSION := 2
-const ITEMS: Array[String] = ["mushroom", "egg", "pepper"]
+const ITEMS: Array[String] = ["tomato", "mushroom", "egg", "pepper"]
 
 #Store dimension of different regions
 const REGION_SIZES := {
@@ -75,7 +75,13 @@ func collect(id: String) -> bool:
 	inventory.append(id)
 	changed.emit()
 	Sound.effect("collect")
-	notified.emit("Obtained — " + {"mushroom":"Dewcrown Mushroom", "egg":"Skyfeather Egg", "pepper":"Cinderheart Pepper"}[id])
+	var ingredient_names := {
+		"tomato": "Tomatoes",
+		"mushroom": "Dewcrown Mushroom",
+		"egg": "Skyfeather Egg",
+		"pepper": "Cinderheart Pepper"
+	}
+	notified.emit("Obtained — " + ingredient_names[id])
 	save_game()
 	return true
 
