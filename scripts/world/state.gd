@@ -37,7 +37,7 @@ func _ready() -> void:
 
 #Setting up input mapping each key to each action
 func setup_input() -> void:
-	var actions: Dictionary = {"left": KEY_A, "right": KEY_D, "up": KEY_W, "down": KEY_S, "interact": KEY_E, "dodge": KEY_SHIFT, "jump": KEY_SPACE, "hint": KEY_H, "pause": KEY_ESCAPE}
+	var actions: Dictionary = {"left": KEY_A, "right": KEY_D, "up": KEY_W, "down": KEY_S, "interact": KEY_E, "dodge": KEY_SHIFT, "jump": KEY_SPACE, "pause": KEY_ESCAPE}
 #	Keyboard actions
 	for action: String in actions:
 		if not InputMap.has_action(action):

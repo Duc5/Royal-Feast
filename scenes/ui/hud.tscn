@@ -150,7 +150,7 @@ mouse_filter = 2
 [node name="Text" type="Label" parent="Canvas/HUDOverlay/BottomBar" unique_id=829594600]
 layout_mode = 2
 theme_override_font_sizes/font_size = 7
-text = "WASD Move  Left Click Whack  Shift Dodge  Space Jump  E Use  H Hint  Esc Pause"
+text = "WASD Move  Left Click Whack  Shift Dodge  Space Jump  E Use  Esc Pause"
 horizontal_alignment = 1
 
 [node name="Stone" type="HBoxContainer" parent="Canvas/HUDOverlay" unique_id=1377470905]
