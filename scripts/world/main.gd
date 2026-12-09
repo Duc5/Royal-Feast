@@ -21,7 +21,7 @@ func _ready() -> void:
 #If there is a save, player can choose to restart or continue game
 func new_game() -> void:
 	State.reset()
-	load_region("village",Vector2(280,500))
+	load_region("village", Vector2(480,688))
 	chef.health.restore()
 	State.controls_locked = false
 	hud.mode = "none"
@@ -52,6 +52,8 @@ func travel(id: String) -> void:
 				"volcano":Vector2(780,610),
 				"kitchen":Vector2(480,640)}
 		spawn = spawn_map.get(from,Vector2(480,400))
+	elif id == "cave":
+		spawn = Vector2(1000, 600)
 	load_region(id,spawn)
 	State.save_game()
 	State.notified.emit("Arrived · " + hud.REGION_NAMES[id])

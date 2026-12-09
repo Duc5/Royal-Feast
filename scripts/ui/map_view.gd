@@ -11,7 +11,7 @@ func _draw() -> void:
 	var discovery: Dictionary = State.discovered.get(State.region_id,{})
 	var scale_x: float = rect.size.x/60.0
 	var scale_y: float = rect.size.y/48.0
-	var colors: Dictionary = {"village":Color("708259"),"forest":Color("4b775d"),"mountains":Color("b1c9d2"),"volcano":Color("685251"),"kitchen":Color("a38e71")}
+	var colors: Dictionary = {"village":Color("708259"),"forest":Color("4b775d"),"mountains":Color("b1c9d2"),"volcano":Color("685251"),"kitchen":Color("a38e71"),"cave":Color("3a3a4a"),"cave_outside":Color("708259")}
 	for key: String in discovery:
 		var parts: PackedStringArray = key.split(",")
 		var x: int = int(parts[0])

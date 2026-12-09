@@ -144,7 +144,7 @@ func load_game(path: String = SAVE_PATH) -> bool:
 	conversations = data.get("conversations",{})
 	seed_value = int(data.get("seed",0))
 	region_id = str(data.get("region","village"))
-	if region_id not in ["village","forest","mountains","volcano","kitchen"]:
+	if region_id not in ["village","forest","mountains","volcano","kitchen","cave","cave_outside"]:
 		region_id = "village"
 	var pos: Array = data.get("position",[280,500])
 	chef_position = Vector2(float(pos[0]), float(pos[1]))
