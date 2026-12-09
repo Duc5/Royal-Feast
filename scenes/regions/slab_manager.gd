@@ -30,6 +30,7 @@ func check_win() -> void:
 			return
 	solved = true
 	State.set_flag("cave_bridge")
+	Sound.effect("collect")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
