@@ -42,7 +42,10 @@ func travel(id: String) -> void:
 	if State.controls_locked:
 		return
 
-	load_region(id)
+	var spawn := Vector2.INF
+	if id == "cave":
+		spawn = Vector2(1000, 600)
+	load_region(id, spawn)
 	State.save_game()
 	State.notified.emit("Arrived · " + hud.REGION_NAMES[id])
 	

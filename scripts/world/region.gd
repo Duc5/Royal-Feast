@@ -27,7 +27,8 @@ func _ready() -> void:
 	if region_id == "mountains":
 		for i: int in range(3):
 			get_node("Wind%d"%i).position = WindRules.PATTERNS[State.seed_value%3][i]
-			
+		
+
 			
 	if region_id == "volcano":
 		var patterns: Array = [
@@ -55,6 +56,12 @@ func sync() -> void:
 		$GreenhouseBarrier/Collision.set_deferred("disabled",solved)
 		$GreenhouseBarrier/ForgeDoor.visible = not solved
 		$Spout/WarningRing.visible = spout_clock < 0.65
+	
+	if region_id == "cave":	
+		var solved: bool = State.flags.get("cave_bridge", false)
+		$ChasmMiddle/Collision.set_deferred("disabled", solved)   # chasm becomes walkable
+		$Bridge.visible = solved                          # bridge appears
+		
 		
 #	Allow displaying ingredients on table once they are all collected
 	if region_id == "kitchen" and State.flags.get("presented",false) and not has_node("IngredientDisplay"):
