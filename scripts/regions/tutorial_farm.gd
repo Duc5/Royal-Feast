@@ -83,7 +83,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 #	When key is pressed and not when released
 	if event is InputEventKey and event.pressed and not event.echo:
 #		if key is R then reset puzzle
-		if event.physical_keycode == KEY_R and not State.controls_locked:
+		if event.is_action_pressed("restart") and not State.controls_locked:
 			get_viewport().set_input_as_handled()
 			reset_puzzle.call_deferred()
 

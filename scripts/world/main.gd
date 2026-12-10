@@ -99,6 +99,29 @@ func load_region(id: String, spawn: Vector2 = Vector2.INF) -> void:
 #	Signal game state changed
 	State.changed.emit()
 
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("restart") and not event.is_echo():
+		if not State.controls_locked:
+			if State.region_id in ["cave", "level_3_terrain"]:
+				get_viewport().set_input_as_handled()
+				restart_region.call_deferred()
+
+
+func restart_region() -> void:
+	if State.controls_locked or State.region_id not in ["cave", "level_3_terrain"]:
+		return
+	if State.region_id == "cave":
+		if "mushroom" in State.inventory:
+			State.notified.emit("You have already completed this puzzle.")
+			return
+		State.flags.erase("cave_bridge")
+	load_region(State.region_id)
+	chef.hit_ids.clear()
+	State.input_grace_frames = 2
+	State.save_game()
+	State.notified.emit("Puzzle restarted.")
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		State.save_game()
