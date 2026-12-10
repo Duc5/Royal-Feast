@@ -597,7 +597,7 @@ func test_village_handoff() -> void:
 		var icons: HBoxContainer = hud.get_node("HUDOverlay/TopBar/Content/Ingredients")
 		expect(icons.get_child_count() == 4 and hud.get_node("TitleScreen/Panel/Content/Ingredients").get_child_count() == 4,
 			"Both HUD ingredient rows need four slots")
-		expect(hud.get_node("HUDOverlay/Hearts").get_child_count() == 3, "Ingredient count changed the heart count")
+		expect(not hud.has_node("HUDOverlay/Hearts"), "Removed heart HUD is still present")
 		expect(hud.get_node("HUDOverlay/TopBar/Content/Count").text == "INGREDIENTS   0 / 4", "HUD has an outdated ingredient total")
 		chef.global_position = game.region.get_node("TomatoGarden/TomatoBed1/Planter0_0").global_position + Vector2(-40, 0)
 		await frames(3)

@@ -116,36 +116,6 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Hearts" type="HBoxContainer" parent="Canvas/HUDOverlay" unique_id=2087597680]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 45.0
-offset_right = 78.0
-offset_bottom = 61.0
-mouse_filter = 2
-theme_override_constants/separation = 3
-
-[node name="Heart0" type="TextureRect" parent="Canvas/HUDOverlay/Hearts" unique_id=2060964492]
-custom_minimum_size = Vector2(16, 16)
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Heart1" type="TextureRect" parent="Canvas/HUDOverlay/Hearts" unique_id=194343288]
-custom_minimum_size = Vector2(16, 16)
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Heart2" type="TextureRect" parent="Canvas/HUDOverlay/Hearts" unique_id=1157263559]
-custom_minimum_size = Vector2(16, 16)
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
 [node name="BottomBar" type="PanelContainer" parent="Canvas/HUDOverlay" unique_id=1195934102]
 layout_mode = 0
 offset_left = 6.0

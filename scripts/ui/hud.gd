@@ -28,8 +28,6 @@ var quests: Array[IngredientData] = []
 	"pause": $PauseScreen,
 	"ending": $EndingScreen
 }
-@onready var full_heart: AtlasTexture = preload("res://assets/game/ui/royal_feast_theme.tres").get_meta("heart_full")
-@onready var empty_heart: AtlasTexture = preload("res://assets/game/ui/royal_feast_theme.tres").get_meta("heart_empty")
 
 # Initialise HUD. Preserve the named callbacks used by the current game state.
 func _ready() -> void:
@@ -158,10 +156,6 @@ func refresh_content() -> void:
 	var player: ChefPlayer = chef()
 	$HUDOverlay/TopBar/Content/Location/Region.text = REGION_NAMES[State.region_id]
 	$HUDOverlay/TopBar/Content/Count.text = "INGREDIENTS   %d / %d" % [State.inventory.size(), State.ITEMS.size()]
-	for i: int in range(3):
-		if player != null:
-			var heart := $HUDOverlay/Hearts.get_child(i) as TextureRect
-			heart.texture = full_heart if i < player.health.current else empty_heart
 	for i: int in range(quests.size()):
 		var q: IngredientData = quests[i]
 		var icon := $HUDOverlay/TopBar/Content/Ingredients.get_child(i) as TextureRect
