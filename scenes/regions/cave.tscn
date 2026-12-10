@@ -1621,10 +1621,10 @@ size = Vector2(324, 36)
 [sub_resource type="CircleShape2D" id="hit"]
 radius = 13.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_lbgvn"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_p822y"]
 radius = 13.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_p822y"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_lbgvn"]
 radius = 13.0
 
 [node name="Cave" type="Node2D" unique_id=1108590443]
@@ -1760,43 +1760,6 @@ monitoring = false
 [node name="Shape" type="CollisionShape2D" parent="Ingredient/DamageReceiver" unique_id=324700638]
 shape = SubResource("hit")
 
-[node name="VillageGate" type="Node2D" parent="Ingredient" unique_id=57498492]
-position = Vector2(905, -4)
-script = ExtResource("6_lbgvn")
-kind = "gate"
-stable_id = "gate"
-display_name = "Bramblewick  v"
-destination = "cave_outside"
-extra_reach = 6.0
-
-[node name="Sprite" type="Sprite2D" parent="Ingredient/VillageGate" unique_id=1471035907]
-position = Vector2(0, -12)
-texture = ExtResource("6_bk8q5")
-region_enabled = true
-region_rect = Rect2(136, 100, 16, 20)
-
-[node name="DamageReceiver" type="Area2D" parent="Ingredient/VillageGate" unique_id=1428636109]
-position = Vector2(0, -10)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-
-[node name="Shape" type="CollisionShape2D" parent="Ingredient/VillageGate/DamageReceiver" unique_id=1477839883]
-shape = SubResource("CircleShape2D_lbgvn")
-
-[node name="_Label_298" type="Label" parent="Ingredient/VillageGate" unique_id=518095314]
-offset_left = -39.0
-offset_top = -39.0
-offset_right = 26.0
-offset_bottom = -28.0
-theme_override_colors/font_color = Color(0.9490196, 0.8745098, 0.6745098, 1)
-theme_override_colors/font_shadow_color = Color(0.1882353, 0.21960784, 0.28627452, 1)
-theme_override_constants/shadow_offset_y = 1
-theme_override_fonts/font = ExtResource("8_yvalg")
-theme_override_font_sizes/font_size = 8
-text = "Return To Forest"
-metadata/_edit_use_anchors_ = true
-
 [node name="SlabManager" type="Node2D" parent="." unique_id=1355406253]
 position = Vector2(289, -24)
 script = ExtResource("3_4rfkg")
@@ -1860,3 +1823,43 @@ metadata/_edit_use_anchors_ = true
 [node name="Earthquake" type="Node2D" parent="." unique_id=1222239158]
 position = Vector2(809, 395)
 script = ExtResource("11_nrnpb")
+
+[node name="ChefStart" type="Marker2D" parent="." unique_id=631321290]
+position = Vector2(880, 600)
+
+[node name="ExitGate" type="Node2D" parent="." unique_id=57498492]
+position = Vector2(926, 562)
+script = ExtResource("6_lbgvn")
+kind = "gate"
+stable_id = "gate"
+display_name = "Cabe Exterior  v"
+destination = "cave_outside"
+extra_reach = 6.0
+
+[node name="Sprite" type="Sprite2D" parent="ExitGate" unique_id=1471035907]
+position = Vector2(0, -12)
+texture = ExtResource("6_bk8q5")
+region_enabled = true
+region_rect = Rect2(136, 100, 16, 20)
+
+[node name="DamageReceiver" type="Area2D" parent="ExitGate" unique_id=1428636109]
+position = Vector2(0, -10)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="ExitGate/DamageReceiver" unique_id=1477839883]
+shape = SubResource("CircleShape2D_lbgvn")
+
+[node name="Leave Cave" type="Label" parent="ExitGate" unique_id=518095314]
+offset_left = -39.0
+offset_top = -39.0
+offset_right = 26.0
+offset_bottom = -28.0
+theme_override_colors/font_color = Color(0.9490196, 0.8745098, 0.6745098, 1)
+theme_override_colors/font_shadow_color = Color(0.1882353, 0.21960784, 0.28627452, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("8_yvalg")
+theme_override_font_sizes/font_size = 8
+text = "Leave Cave"
+metadata/_edit_use_anchors_ = true

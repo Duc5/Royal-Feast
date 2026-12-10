@@ -42,10 +42,7 @@ func travel(id: String) -> void:
 	if State.controls_locked:
 		return
 
-	var spawn := Vector2.INF
-	if id == "cave":
-		spawn = Vector2(1000, 600)
-	load_region(id, spawn)
+	load_region(id)
 	State.save_game()
 	State.notified.emit("Arrived · " + hud.REGION_NAMES[id])
 	
@@ -67,11 +64,16 @@ func load_region(id: String, spawn: Vector2 = Vector2.INF) -> void:
 
 	# The garden's slabs reset when the scene loads, so resume at its puzzle start.
 	if id == "tutorial_farm":
-#		ChefStart is the starting position at level 1
 		spawn = region.get_node("GardenLayout/PlacementMarkers/ChefStart").global_position
+
 	elif spawn == Vector2.INF:
-		spawn = region.get_node("HomeStart").global_position if id == "village" else Vector2(480, 688)
-	
+		if id == "village":
+			spawn = region.get_node("HomeStart").global_position
+#		Each region should have a ChefStart marker
+		elif region.has_node("ChefStart"):
+			spawn = region.get_node("ChefStart").global_position
+		else:
+			spawn = Vector2(480, 688)
 #	clear player interaction with previous region, reset movements and position 
 	chef.position = spawn
 	chef.checkpoint = spawn

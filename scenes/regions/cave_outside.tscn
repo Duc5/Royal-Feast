@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://dy0if7vodrhph" path="res://assets/custom/terrain.svg" id="2_aqq36"]
 [ext_resource type="PackedScene" path="res://scenes/effects/river_ripples.tscn" id="3_7eqqm"]
 [ext_resource type="Script" uid="uid://bth0tif7ca4df" path="res://scripts/interaction/interactable.gd" id="4_0o6un"]
-[ext_resource type="Texture2D" uid="uid://cno2yujif74ud" path="res://assets/custom/mushroom.svg" id="5_utfne"]
 [ext_resource type="Texture2D" uid="uid://cruqngnmo2p7k" path="res://assets/game/house.png" id="6_6pnma"]
 [ext_resource type="FontFile" uid="uid://be231qortbrmm" path="res://assets/game/font.ttf" id="7_yj7j2"]
 [ext_resource type="Texture2D" uid="uid://dt0dxh0mq201v" path="res://assets/game/nature.png" id="8_gp57b"]
@@ -32,11 +31,11 @@ size = Vector2(960, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bqh50"]
 size = Vector2(16, 768)
 
-[sub_resource type="CircleShape2D" id="hit"]
-radius = 13.0
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2mm88"]
 size = Vector2(16, 768)
+
+[sub_resource type="CircleShape2D" id="hit"]
+radius = 13.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5xjbn"]
 size = Vector2(12, 9)
@@ -213,27 +212,6 @@ position = Vector2(8, 384)
 [node name="Collision" type="CollisionShape2D" parent="WestBoundary" unique_id=1702608658]
 shape = SubResource("RectangleShape2D_bqh50")
 
-[node name="Mushroom" type="Node2D" parent="." unique_id=1617009885]
-position = Vector2(480, 245)
-script = ExtResource("4_0o6un")
-kind = "ingredient"
-stable_id = "mushroom"
-display_name = "Dewcrown Mushroom"
-requires_flag = "forest_bridge"
-
-[node name="Sprite" type="Sprite2D" parent="Mushroom" unique_id=2085006724]
-position = Vector2(0, -12)
-texture = ExtResource("5_utfne")
-
-[node name="DamageReceiver" type="Area2D" parent="Mushroom" unique_id=1534283047]
-position = Vector2(0, -10)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-
-[node name="Shape" type="CollisionShape2D" parent="Mushroom/DamageReceiver" unique_id=1572685863]
-shape = SubResource("hit")
-
 [node name="EastBoundary" type="StaticBody2D" parent="." unique_id=1639390888]
 position = Vector2(952, 384)
 
@@ -241,31 +219,31 @@ position = Vector2(952, 384)
 position = Vector2(-460, -10)
 shape = SubResource("RectangleShape2D_2mm88")
 
-[node name="VillageGate" type="Node2D" parent="." unique_id=1220350274]
+[node name="CaveEntrance" type="Node2D" parent="." unique_id=1220350274]
 position = Vector2(473, 556)
 script = ExtResource("4_0o6un")
 kind = "gate"
 stable_id = "village"
-display_name = "Bramblewick  v"
+display_name = "TheMoonCave"
 destination = "cave"
 extra_reach = 6.0
 
-[node name="Sprite" type="Sprite2D" parent="VillageGate" unique_id=1914398132]
+[node name="Sprite" type="Sprite2D" parent="CaveEntrance" unique_id=1914398132]
 position = Vector2(0, -12)
 texture = ExtResource("6_6pnma")
 region_enabled = true
 region_rect = Rect2(136, 100, 16, 20)
 
-[node name="DamageReceiver" type="Area2D" parent="VillageGate" unique_id=83764459]
+[node name="DamageReceiver" type="Area2D" parent="CaveEntrance" unique_id=83764459]
 position = Vector2(0, -10)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 
-[node name="Shape" type="CollisionShape2D" parent="VillageGate/DamageReceiver" unique_id=1037857169]
+[node name="Shape" type="CollisionShape2D" parent="CaveEntrance/DamageReceiver" unique_id=1037857169]
 shape = SubResource("hit")
 
-[node name="@Label@298" type="Label" parent="VillageGate" unique_id=805013308]
+[node name="@Label@298" type="Label" parent="CaveEntrance" unique_id=805013308]
 offset_left = -39.0
 offset_top = -39.0
 offset_right = 26.0
