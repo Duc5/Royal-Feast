@@ -2,6 +2,7 @@ extends Node2D
 ## Platforms and water flow follow landed slab positions.
 
 const WATER_GATE := Vector2i(7, 4)
+const PRACTICE_GAP := Vector2i(16, 9)
 
 # Whether water flows to the garden.
 var water_flowing := true
@@ -19,6 +20,7 @@ var practice_hint_shown := false
 func _ready() -> void:
 	board.register_socket(WATER_GATE, $GardenLayout/WaterGate/WaterBlocker)
 	board.register_socket(Vector2i(7, 2), $GardenLayout/BridgeGap/WaterBlocker)
+	board.register_socket(PRACTICE_GAP, $GardenLayout/PracticeGap/WaterBlocker)
 	board.changed.connect(sync_environment)
 	sync_environment()
 

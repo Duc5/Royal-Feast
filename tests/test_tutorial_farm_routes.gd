@@ -39,8 +39,8 @@ func sample_mask(cell: Vector2i, half_size: Vector2) -> Dictionary:
 				result[sample] = true
 	return result
 
-func reachable(a: Vector2i, b: Vector2i, start: Vector2i) -> Dictionary:
-	var pair := str(a) + "/" + str(b)
+func reachable(a: Vector2i, b: Vector2i, start: Vector2i, practice := Vector2i(16, 9)) -> Dictionary:
+	var pair := str(a) + "/" + str(b) + "/" + str(practice)
 	if components.has(pair):
 		for existing: Dictionary in components[pair]:
 			if existing.has(start):
@@ -48,11 +48,11 @@ func reachable(a: Vector2i, b: Vector2i, start: Vector2i) -> Dictionary:
 	else:
 		components[pair] = []
 	var blocked := {}
-	for cell in [a, b]:
+	for cell in [a, b, practice]:
 		if cell not in board.supported_cells:
 			blocked.merge(slab_masks[cell])
 	for cell: Vector2i in board.supported_cells:
-		if cell != a and cell != b:
+		if cell not in [a, b, practice]:
 			blocked.merge(water_masks[cell])
 	var found := {}
 	var queue: Array[Vector2i] = []
@@ -140,11 +140,17 @@ func run_tests() -> void:
 	for cell: Vector2i in slab_component(board.initial_cells[slab_b]):
 		expect(not practice_area.has(cell), "B can escape into the practice slab area")
 	print("PASS: all three slabs checked against permanent scenery; C is isolated from A/B. Practice cells=", practice_area.size())
-	# C cannot enter the main puzzle or either socket. Omitting it below can only
-	# give the chef more walking space, so it cannot hide a shorter main solution.
+	# C cannot enter the main puzzle or its sockets. Search A/B with C already
+	# supporting the compulsory crossing; moving C later cannot add main routes.
 	var a: Vector2i = board.initial_cells[slab_a]
 	var b: Vector2i = board.initial_cells[slab_b]
 	var start := Vector2i(farm.chef_start.global_position / STEP)
+	var enclosed := reachable(a, b, start, board.initial_cells[practice])
+	for point: Vector2i in enclosed:
+		expect(point.x * STEP > 848, "Starting area bypasses the practice crossing")
+	expect(enclosed.has(Vector2i(board.cell_to_world(Vector2i(18, 9)) / STEP)), "Practice standing cell is unreachable")
+	expect(sweeps.get(str(Vector2i(17, 9)) + str(Vector2i.LEFT), false), "Practice flip has a physical obstruction")
+	print("PASS: initial area is enclosed and the one westward practice flip opens its only crossing.")
 	var initial_area := reachable(a, b, start)
 	expect(not has_goal(initial_area), "Tomato garden can be reached without flipping")
 	var initial := {"a": a, "b": b, "chef": start, "depth": 0, "ways": 1, "moves": []}

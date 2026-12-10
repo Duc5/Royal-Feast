@@ -274,16 +274,12 @@ size = Vector2(32, 32)
 atlas = ExtResource("11_3brbj")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_thsiy"]
-atlas = ExtResource("12_0kwll")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rhxdy"]
-size = Vector2(32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_m1pe3"]
 atlas = ExtResource("12_0kwll")
 region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rhxdy"]
+size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u142j"]
 size = Vector2(32, 32)
@@ -303,6 +299,23 @@ region = Rect2(16, 32, 16, 4)
 [sub_resource type="AtlasTexture" id="AtlasTexture_qa4ka"]
 atlas = ExtResource("3_o400d")
 region = Rect2(16, 32, 16, 4)
+
+[sub_resource type="TileSetAtlasSource" id="practice_TileSetAtlasSource_uqufv"]
+texture = ExtResource("3_o400d")
+texture_region_size = Vector2i(16, 4)
+1:8/next_alternative_id = 2
+1:8/0 = 0
+1:8/1 = 1
+1:8/1/transpose = true
+
+[sub_resource type="TileSet" id="practice_TileSet_0eagf"]
+sources/0 = SubResource("practice_TileSetAtlasSource_uqufv")
+
+[sub_resource type="RectangleShape2D" id="practice_RectangleShape2D_oitib"]
+size = Vector2(32, 224)
+
+[sub_resource type="RectangleShape2D" id="practice_RectangleShape2D_byxuh"]
+size = Vector2(32, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4i216"]
 size = Vector2(64, 64)
@@ -562,6 +575,15 @@ region = Rect2(0, 0, 32, 48)
 atlas = ExtResource("7_8rvsd")
 region = Rect2(0, 0, 32, 48)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bridge_links"]
+texture = ExtResource("3_o400d")
+texture_region_size = Vector2i(16, 4)
+1:8/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_bridge_links"]
+tile_size = Vector2i(4, 4)
+sources/0 = SubResource("TileSetAtlasSource_bridge_links")
+
 [node name="TutorialFarm" type="Node2D" unique_id=364211917]
 texture_filter = 1
 script = ExtResource("1_7lea7")
@@ -690,7 +712,7 @@ tile_set = SubResource("bank_refactor_TileSet_xyiqp")
 
 [node name="SouthBankEastOfBridge" type="TileMapLayer" parent="GardenLayout/Pond/StoneBanks" unique_id=563801269]
 position = Vector2(256, 86)
-tile_map_data = PackedByteArray("AAAAAAAAAAABAAgAAAABAAAAAAABAAgAAAACAAAAAAABAAgAAAADAAAAAAABAAgAAAAEAAAAAAABAAgAAAAFAAAAAAABAAgAAAAGAAAAAAABAAgAAAAHAAAAAAABAAgAAAAIAAAAAAABAAgAAAAJAAAAAAABAAgAAAAKAAAAAAABAAgAAAALAAAAAAABAAgAAAAMAAAAAAABAAgAAAANAAAAAAABAAgAAAAOAAAAAAABAAgAAAAPAAAAAAABAAgAAAAQAAAAAAABAAgAAAARAAAAAAABAAgAAAASAAAAAAABAAgAAAATAAAAAAABAAgAAAAUAAAAAAABAAgAAAAVAAAAAAABAAgAAAAWAAAAAAABAAgAAAAXAAAAAAABAAgAAAAYAAAAAAABAAgAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAgAAAABAAAAAAABAAgAAAACAAAAAAABAAgAAAADAAAAAAABAAgAAAAEAAAAAAABAAgAAAAFAAAAAAABAAgAAAAGAAAAAAABAAgAAAAHAAAAAAABAAgAAAAIAAAAAAABAAgAAAAJAAAAAAABAAgAAAAKAAAAAAABAAgAAAALAAAAAAABAAgAAAAMAAAAAAABAAgAAAANAAAAAAABAAgAAAAOAAAAAAABAAgAAAAPAAAAAAABAAgAAAASAAAAAAABAAgAAAATAAAAAAABAAgAAAAUAAAAAAABAAgAAAAVAAAAAAABAAgAAAAWAAAAAAABAAgAAAAXAAAAAAABAAgAAAAYAAAAAAABAAgAAAA=")
 tile_set = SubResource("bank_refactor_TileSet_xyiqp")
 
 [node name="NorthernShoreBank" type="TileMapLayer" parent="GardenLayout/Pond/StoneBanks" unique_id=1981107957]
@@ -835,7 +857,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAFABYAAAABAAAAAAABABYAAAAAAAEAAAABABY
 tile_set = ExtResource("2_xmp8o")
 
 [node name="StoneSupports" type="Sprite2D" parent="GardenLayout/WaterGate" unique_id=26315351]
-texture = SubResource("AtlasTexture_thsiy")
+texture = SubResource("AtlasTexture_m1pe3")
 
 [node name="WaterBlocker" type="StaticBody2D" parent="GardenLayout/WaterGate" unique_id=1692097217]
 collision_mask = 0
@@ -869,20 +891,83 @@ collision_mask = 0
 [node name="Collision" type="CollisionShape2D" parent="GardenLayout/BridgeGap/WaterBlocker" unique_id=634179107]
 shape = SubResource("RectangleShape2D_u142j")
 
-[node name="Bank_7_2_0_-1_0" type="Sprite2D" parent="GardenLayout/BridgeGap" unique_id=832103517]
-position = Vector2(-8, -14)
+[node name="EdgeLinks" type="TileMapLayer" parent="GardenLayout/BridgeGap"]
+position = Vector2(2, 0)
+tile_map_data = PackedByteArray("AAD9//z/AAABAAgAAAABAPz/AAABAAgAAAD9/wMAAAABAAgAAAABAAMAAAABAAgAAAA=")
+tile_set = SubResource("TileSet_bridge_links")
+
+[node name="PracticeStream" type="Node2D" parent="GardenLayout" unique_id=1514462359]
+metadata/_edit_group_ = true
+
+[node name="WaterSurface" type="TileMapLayer" parent="GardenLayout/PracticeStream" unique_id=1864981451]
+modulate = Color(0.34, 0.48, 0.56, 1)
+z_index = -8
+position = Vector2(512, 64)
+tile_map_data = PackedByteArray("AAAAAAAAAAABABYAAAABAAAAAAABABYAAAAAAAEAAAABABYAAAABAAEAAAABABYAAAAAAAIAAAABABYAAAABAAIAAAABABYAAAAAAAMAAAABABYAAAABAAMAAAABABYAAAAAAAQAAAABABYAAAABAAQAAAABABYAAAAAAAUAAAABABYAAAABAAUAAAABABYAAAAAAAYAAAABABYAAAABAAYAAAABABYAAAAAAAcAAAABABYAAAABAAcAAAABABYAAAAAAAgAAAABABYAAAABAAgAAAABABYAAAAAAAkAAAABABYAAAABAAkAAAABABYAAAAAAAoAAAABABYAAAABAAoAAAABABYAAAAAAAsAAAABABYAAAABAAsAAAABABYAAAAAAAwAAAABABYAAAABAAwAAAABABYAAAAAAA0AAAABABYAAAABAA0AAAABABYAAAAAAA4AAAABABYAAAABAA4AAAABABYAAAAAAA8AAAABABYAAAABAA8AAAABABYAAAAAABAAAAABABYAAAABABAAAAABABYAAAAAABEAAAABABYAAAABABEAAAABABYAAAAAABIAAAABABYAAAABABIAAAABABYAAAAAABMAAAABABYAAAABABMAAAABABYAAAA=")
+tile_set = ExtResource("2_xmp8o")
+
+[node name="StoneBanks" type="Node2D" parent="GardenLayout/PracticeStream" unique_id=1066590375]
+
+[node name="WestBank" type="TileMapLayer" parent="GardenLayout/PracticeStream/StoneBanks" unique_id=983345232]
+position = Vector2(504, 64)
+tile_map_data = PackedByteArray("AAAAAAIAAAABAAgAAQAAAAMAAAABAAgAAQAAAAQAAAABAAgAAQAAAAUAAAABAAgAAQAAAAYAAAABAAgAAQAAAAcAAAABAAgAAQAAAAgAAAABAAgAAQAAAAkAAAABAAgAAQAAAAoAAAABAAgAAQAAAAsAAAABAAgAAQAAAAwAAAABAAgAAQAAAA0AAAABAAgAAQAAABAAAAABAAgAAQAAABEAAAABAAgAAQAAABIAAAABAAgAAQAAABMAAAABAAgAAQA=")
+tile_set = SubResource("practice_TileSet_0eagf")
+
+[node name="EastBank" type="TileMapLayer" parent="GardenLayout/PracticeStream/StoneBanks" unique_id=370811281]
+position = Vector2(536, 64)
+tile_map_data = PackedByteArray("AAAAAAIAAAABAAgAAQAAAAMAAAABAAgAAQAAAAQAAAABAAgAAQAAAAUAAAABAAgAAQAAAAYAAAABAAgAAQAAAAcAAAABAAgAAQAAAAgAAAABAAgAAQAAAAkAAAABAAgAAQAAAAoAAAABAAgAAQAAAAsAAAABAAgAAQAAAAwAAAABAAgAAQAAAA0AAAABAAgAAQAAABAAAAABAAgAAQAAABEAAAABAAgAAQAAABIAAAABAAgAAQAAABMAAAABAAgAAQA=")
+tile_set = SubResource("practice_TileSet_0eagf")
+
+[node name="Body" type="StaticBody2D" parent="GardenLayout/PracticeStream" unique_id=2085250349]
+collision_mask = 0
+
+[node name="UpperCollision" type="CollisionShape2D" parent="GardenLayout/PracticeStream/Body" unique_id=987840399]
+position = Vector2(528, 176)
+shape = SubResource("practice_RectangleShape2D_oitib")
+
+[node name="LowerCollision" type="CollisionShape2D" parent="GardenLayout/PracticeStream/Body" unique_id=1240494746]
+position = Vector2(528, 352)
+shape = SubResource("practice_RectangleShape2D_byxuh")
+
+[node name="PracticeGap" type="Node2D" parent="GardenLayout" unique_id=1676880301]
+position = Vector2(528, 304)
+metadata/grid_cell = Vector2i(16, 9)
+metadata/_edit_group_ = true
+
+[node name="WaterSurface" type="TileMapLayer" parent="GardenLayout/PracticeGap" unique_id=268968640]
+modulate = Color(0.34, 0.48, 0.56, 1)
+position = Vector2(-16, -16)
+tile_map_data = PackedByteArray("AAAAAAAAAAAFABYAAAABAAAAAAABABYAAAAAAAEAAAABABYAAAABAAEAAAABABYAAAA=")
+tile_set = ExtResource("2_xmp8o")
+
+[node name="StoneSupports" type="Sprite2D" parent="GardenLayout/PracticeGap" unique_id=539847516]
+rotation = 1.5707964
+texture = SubResource("AtlasTexture_m1pe3")
+
+[node name="WaterBlocker" type="StaticBody2D" parent="GardenLayout/PracticeGap" unique_id=574294866]
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="GardenLayout/PracticeGap/WaterBlocker" unique_id=945609634]
+shape = SubResource("RectangleShape2D_u142j")
+
+[node name="EastUpperBank" type="Sprite2D" parent="GardenLayout/PracticeGap" unique_id=180585462]
+position = Vector2(14, -8)
+rotation = 1.5707964
 texture = SubResource("AtlasTexture_4b8l0")
 
-[node name="Bank_7_2_0_-1_1" type="Sprite2D" parent="GardenLayout/BridgeGap" unique_id=1767554319]
-position = Vector2(8, -14)
+[node name="EastLowerBank" type="Sprite2D" parent="GardenLayout/PracticeGap" unique_id=770819325]
+position = Vector2(14, 8)
+rotation = 1.5707964
 texture = SubResource("AtlasTexture_2rlf5")
 
-[node name="Bank_7_2_0_1_0" type="Sprite2D" parent="GardenLayout/BridgeGap" unique_id=536068437]
-position = Vector2(-8, 14)
+[node name="WestUpperBank" type="Sprite2D" parent="GardenLayout/PracticeGap" unique_id=1120284035]
+position = Vector2(-14, -8)
+rotation = 1.5707964
 texture = SubResource("AtlasTexture_ti01w")
 
-[node name="Bank_7_2_0_1_1" type="Sprite2D" parent="GardenLayout/BridgeGap" unique_id=199673307]
-position = Vector2(8, 14)
+[node name="WestLowerBank" type="Sprite2D" parent="GardenLayout/PracticeGap" unique_id=33623937]
+position = Vector2(-14, 8)
+rotation = 1.5707964
 texture = SubResource("AtlasTexture_qa4ka")
 
 [node name="PlacementMarkers" type="Node2D" parent="GardenLayout" unique_id=1341654986]
@@ -904,8 +989,8 @@ metadata/_edit_group_ = true
 [node name="FlipBoard" parent="GardenLayout" unique_id=1868549141 instance=ExtResource("14_a8abq")]
 dimensions = Vector2i(20, 12)
 blocked_cells = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(5, 0), Vector2i(6, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(10, 2), Vector2i(0, 3), Vector2i(10, 3), Vector2i(0, 4), Vector2i(1, 4), Vector2i(2, 4), Vector2i(5, 4), Vector2i(8, 4), Vector2i(10, 4), Vector2i(0, 5), Vector2i(1, 5), Vector2i(2, 5), Vector2i(8, 5), Vector2i(10, 5), Vector2i(0, 6), Vector2i(6, 6), Vector2i(10, 6), Vector2i(0, 7), Vector2i(7, 7), Vector2i(10, 7), Vector2i(0, 8), Vector2i(1, 8), Vector2i(2, 8), Vector2i(4, 8), Vector2i(5, 8), Vector2i(6, 8), Vector2i(7, 8), Vector2i(8, 8), Vector2i(9, 8), Vector2i(10, 8), Vector2i(1, 6), Vector2i(2, 6), Vector2i(1, 7), Vector2i(2, 7), Vector2i(3, 8), Vector2i(11, 2), Vector2i(12, 2), Vector2i(13, 2), Vector2i(14, 2), Vector2i(15, 2), Vector2i(16, 2), Vector2i(17, 2), Vector2i(18, 2), Vector2i(19, 2)])
-water_cells = Array[Vector2i]([Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1), Vector2i(5, 1), Vector2i(6, 1), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2), Vector2i(5, 2), Vector2i(6, 2), Vector2i(7, 2), Vector2i(8, 2), Vector2i(9, 2), Vector2i(7, 4)])
-supported_cells = Array[Vector2i]([Vector2i(7, 4), Vector2i(7, 2)])
+water_cells = Array[Vector2i]([Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1), Vector2i(5, 1), Vector2i(6, 1), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2), Vector2i(5, 2), Vector2i(6, 2), Vector2i(7, 2), Vector2i(8, 2), Vector2i(9, 2), Vector2i(7, 4), Vector2i(16, 3), Vector2i(16, 4), Vector2i(16, 5), Vector2i(16, 6), Vector2i(16, 7), Vector2i(16, 8), Vector2i(16, 9), Vector2i(16, 10), Vector2i(16, 11)])
+supported_cells = Array[Vector2i]([Vector2i(7, 4), Vector2i(7, 2), Vector2i(16, 9)])
 
 [node name="SlabA" parent="GardenLayout/FlipBoard" unique_id=936084772 instance=ExtResource("16_py1cx")]
 position = Vector2(144, 176)
@@ -1824,8 +1909,8 @@ position = Vector2(880, 248)
 texture = SubResource("AtlasTexture_3gm7n")
 
 [node name="Farmer" type="Node2D" parent="." unique_id=1947973198]
-position = Vector2(861.00006, 501)
-scale = Vector2(1.2, 1.2)
+position = Vector2(912, 472)
+scale = Vector2(0.75, 0.75)
 script = ExtResource("21_farmer_script")
 kind = "npc"
 stable_id = "alfie"
@@ -1834,7 +1919,9 @@ description = ""
 metadata/_edit_group_ = true
 
 [node name="Sprite" type="Sprite2D" parent="Farmer" unique_id=66134855]
-position = Vector2(0, -9)
+texture_filter = 1
+position = Vector2(0, -16)
+scale = Vector2(2, 2)
 texture = ExtResource("22_farmer_texture")
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
