@@ -1801,5 +1801,45 @@ texture = ExtResource("8_gp57b")
 region_enabled = true
 region_rect = Rect2(0, 160, 16, 16)
 
-[node name="ChefStart" type="Marker2D" parent="."]
-position = Vector2(440, 688)
+[node name="ChefStart" type="Marker2D" parent="." unique_id=2059697029]
+position = Vector2(440, 570)
+
+[node name="Level3Gate" type="Node2D" parent="." unique_id=1132527763]
+position = Vector2(102, 555)
+script = ExtResource("4_0o6un")
+kind = "gate"
+stable_id = "level_3_gate"
+display_name = "Level 3"
+description = "I should collect the mushroom before leaving."
+destination = "level_3_terrain"
+requires_item = "mushroom"
+extra_reach = 6.0
+metadata/_edit_group_ = true
+
+[node name="Sprite" type="Sprite2D" parent="Level3Gate" unique_id=632520259]
+position = Vector2(0, -12)
+texture = ExtResource("6_6pnma")
+region_enabled = true
+region_rect = Rect2(136, 100, 16, 20)
+
+[node name="DamageReceiver" type="Area2D" parent="Level3Gate" unique_id=1689848226]
+position = Vector2(0, -10)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Level3Gate/DamageReceiver" unique_id=1708845422]
+shape = SubResource("hit")
+
+[node name="Destination" type="Label" parent="Level3Gate" unique_id=848866975]
+offset_left = -39.0
+offset_top = -39.0
+offset_right = 26.0
+offset_bottom = -28.0
+theme_override_colors/font_color = Color(0.9490196, 0.8745098, 0.6745098, 1)
+theme_override_colors/font_shadow_color = Color(0.1882353, 0.21960784, 0.28627452, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("7_yj7j2")
+theme_override_font_sizes/font_size = 8
+text = "Towards Forest"
+metadata/_edit_use_anchors_ = true

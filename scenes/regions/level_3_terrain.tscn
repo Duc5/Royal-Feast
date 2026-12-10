@@ -2596,6 +2596,9 @@ position = Vector2(-5, -17)
 scale = Vector2(-1, 1)
 texture = ExtResource("12_70kyj")
 
+[node name="ChefStart" type="Marker2D" parent="."]
+position = Vector2(544, 729)
+
 [connection signal="body_entered" from="Pressure plate" to="Pressure plate" method="_on_body_entered"]
 [connection signal="body_exited" from="Pressure plate" to="Pressure plate" method="_on_body_exited"]
 [connection signal="body_entered" from="Pressure plate4" to="Pressure plate4" method="_on_body_entered"]

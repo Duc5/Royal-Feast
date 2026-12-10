@@ -13,6 +13,8 @@ func _ready() -> void:
 func region(id: String) -> void:
 	if DisplayServer.get_name() == "headless": return
 	var track := "village" if id == "tutorial_farm" else id
+	if id == "level_3_terrain":
+		track = "forest"
 	music.stream = load("res://assets/game/" + track + ".ogg")
 	music.play()
 
