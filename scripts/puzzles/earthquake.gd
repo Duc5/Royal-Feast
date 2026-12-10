@@ -35,10 +35,10 @@ func start() -> void:
 		camera = chef.get_node_or_null("Camera2D") # ensures the correct camera
 		
 		
-func _exit_tree() -> void: # stops the rumble
+func _exit_tree() -> void: # stops the rumble once player leaves cave
 	rumble.stop()
 	if camera != null:
-		camera.offset = Vector2.ZERO
+		camera.offset = Vector2.ZERO # ensure correct camera
 		
 		
 		
