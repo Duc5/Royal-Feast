@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://kwiejc832a8c"]
 
-[ext_resource type="Script" path="res://scripts/puzzles/flip_board.gd" id="1_board"]
+[ext_resource type="Script" uid="uid://5ohnxensrjsb" path="res://scripts/puzzles/flip_board.gd" id="1_board"]
 
-[node name="FlipBoard" type="Node2D"]
+[node name="FlipBoard" type="Node2D" unique_id=312159154]
 script = ExtResource("1_board")
