@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://7toewnfd06bq" path="res://assets/custom/moon_spirit.png" id="7_1ogpf"]
 [ext_resource type="FontFile" uid="uid://be231qortbrmm" path="res://assets/game/font.ttf" id="8_yvalg"]
 [ext_resource type="Script" uid="uid://ccvlnlcppopmv" path="res://scripts/puzzles/earthquake.gd" id="11_nrnpb"]
+[ext_resource type="AudioStream" uid="uid://btludkaf43wvl" path="res://assets/game/rumble.wav" id="13_lbgvn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vg56g"]
 texture = ExtResource("2_qrwdb")
@@ -1824,6 +1825,9 @@ metadata/_edit_use_anchors_ = true
 [node name="Earthquake" type="Node2D" parent="." unique_id=1222239158]
 position = Vector2(809, 395)
 script = ExtResource("11_nrnpb")
+
+[node name="Rumble" type="AudioStreamPlayer" parent="Earthquake" unique_id=124549825]
+stream = ExtResource("13_lbgvn")
 
 [node name="ChefStart" type="Marker2D" parent="." unique_id=631321290]
 position = Vector2(880, 600)

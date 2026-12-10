@@ -1,11 +1,12 @@
 extends Node2D
 
 @export var ingredient_id: String = "mushroom" 
-@export var shake_time: float = 10.0
+@export var shake_time: float = 120.0
 @export var shake_strength: float = 6.0
 @export var rock_interval: float = 0.45
 @export var spawn_min_x: float = 560.0
 @export var spawn_max_x: float = 920.0
+@onready var rumble: AudioStreamPlayer = $Rumble
 
 var active: bool = false
 var shake_left: float = 0.0
@@ -28,8 +29,17 @@ func start() -> void:
 	shake_left = shake_time
 	Sound.effect("whack")
 	var chef := get_tree().get_first_node_in_group("player")
+	rumble.play()
+	Sound.region("earthquake")
 	if chef != null:
 		camera = chef.get_node_or_null("Camera2D") # ensures the correct camera
+		
+		
+func _exit_tree() -> void: # stops the rumble once player leaves cave
+	rumble.stop()
+	if camera != null:
+		camera.offset = Vector2.ZERO # ensure correct camera
+		
 		
 		
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -42,3 +52,4 @@ func _process(delta: float) -> void:
 		camera.offset = Vector2(randf_range(-amount, amount), randf_range(-amount, amount)) # what creates actual shake
 	elif camera != null:
 		camera.offset = Vector2.ZERO
+		
