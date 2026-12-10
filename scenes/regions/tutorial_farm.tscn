@@ -13,13 +13,14 @@
 [ext_resource type="Texture2D" uid="uid://cpeqv2pw0umh8" path="res://assets/game/tutorial_farm/compost_bin.png" id="11_3brbj"]
 [ext_resource type="Texture2D" uid="uid://c14kh6hfa5v0b" path="res://assets/game/tutorial_farm/supported_sockets.png" id="12_0kwll"]
 [ext_resource type="AudioStream" uid="uid://c3741rn2uyu7n" path="res://assets/game/tutorial_farm/irrigation_flow.wav" id="13_wdd43"]
-[ext_resource type="PackedScene" path="res://scenes/objects/flip_board.tscn" id="14_a8abq"]
+[ext_resource type="PackedScene" uid="uid://kwiejc832a8c" path="res://scenes/objects/flip_board.tscn" id="14_a8abq"]
 [ext_resource type="PackedScene" path="res://scenes/objects/flip_slab.tscn" id="16_py1cx"]
 [ext_resource type="Texture2D" uid="uid://is1j1hv6sgfy" path="res://assets/game/tutorial_farm/raised_vegetable_bed.png" id="18_vv6ls"]
 [ext_resource type="Texture2D" uid="uid://dt0dxh0mq201v" path="res://assets/game/nature.png" id="19_8uxed"]
 [ext_resource type="PackedScene" path="res://scenes/objects/tomato_collectable.tscn" id="20_tomato"]
 [ext_resource type="Script" uid="uid://bth0tif7ca4df" path="res://scripts/interaction/interactable.gd" id="21_farmer_script"]
 [ext_resource type="Texture2D" uid="uid://d2mjxxqq54l23" path="res://assets/game/bram.png" id="22_farmer_texture"]
+[ext_resource type="FontFile" uid="uid://be231qortbrmm" path="res://assets/game/font.ttf" id="23_exit_font"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_brhuw"]
 size = Vector2(960, 16)
@@ -301,6 +302,19 @@ texture_region_size = Vector2i(16, 4)
 [sub_resource type="TileSet" id="TileSet_bridge_links"]
 tile_size = Vector2i(4, 4)
 sources/0 = SubResource("TileSetAtlasSource_bridge_links")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_water_gate_sides"]
+texture = ExtResource("3_o400d")
+texture_region_size = Vector2i(16, 4)
+1:8/next_alternative_id = 2
+1:8/0 = 0
+1:8/1 = 1
+1:8/1/flip_h = true
+1:8/1/transpose = true
+
+[sub_resource type="TileSet" id="TileSet_water_gate_sides"]
+tile_size = Vector2i(4, 4)
+sources/0 = SubResource("TileSetAtlasSource_water_gate_sides")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u142j"]
 size = Vector2(32, 32)
@@ -596,18 +610,8 @@ region = Rect2(0, 0, 32, 48)
 atlas = ExtResource("7_8rvsd")
 region = Rect2(0, 0, 32, 48)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_water_gate_sides"]
-texture = ExtResource("3_o400d")
-texture_region_size = Vector2i(16, 4)
-1:8/next_alternative_id = 2
-1:8/0 = 0
-1:8/1 = 1
-1:8/1/flip_h = true
-1:8/1/transpose = true
-
-[sub_resource type="TileSet" id="TileSet_water_gate_sides"]
-tile_size = Vector2i(4, 4)
-sources/0 = SubResource("TileSetAtlasSource_water_gate_sides")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_farm_exit_pillar"]
+size = Vector2(11, 17)
 
 [node name="TutorialFarm" type="Node2D" unique_id=364211917]
 texture_filter = 1
@@ -901,7 +905,7 @@ position = Vector2(2, 0)
 tile_map_data = PackedByteArray("AAD9//z/AAABAAgAAAABAPz/AAABAAgAAAD9/wMAAAABAAgAAAABAAMAAAABAAgAAAA=")
 tile_set = SubResource("TileSet_bridge_links")
 
-[node name="SideBanks" type="TileMapLayer" parent="GardenLayout/WaterGate"]
+[node name="SideBanks" type="TileMapLayer" parent="GardenLayout/WaterGate" unique_id=18384524]
 z_index = 1
 position = Vector2(0, 2)
 tile_map_data = PackedByteArray("AAD8//3/AAABAAgAAQADAP3/AAABAAgAAQD8/wEAAAABAAgAAQADAAEAAAABAAgAAQA=")
@@ -1961,3 +1965,46 @@ scale = Vector2(2, 2)
 texture = ExtResource("22_farmer_texture")
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 16)
+
+[node name="ExitGate" type="Node2D" parent="." unique_id=114184314]
+position = Vector2(920, 237)
+script = ExtResource("21_farmer_script")
+kind = "gate"
+stable_id = "farm_exit"
+display_name = "The Moon Cave"
+description = "I should collect the tomatoes before leaving."
+destination = "cave_outside"
+requires_item = "tomato"
+metadata/_edit_group_ = true
+
+[node name="Sprite" type="Sprite2D" parent="ExitGate" unique_id=1672182393]
+position = Vector2(0, -12)
+texture = ExtResource("9_5vw86")
+region_enabled = true
+region_rect = Rect2(464, 320, 48, 48)
+
+[node name="LeftPillar" type="StaticBody2D" parent="ExitGate" unique_id=2019289869]
+position = Vector2(-16, -4)
+
+[node name="Collision" type="CollisionShape2D" parent="ExitGate/LeftPillar" unique_id=1852224768]
+shape = SubResource("RectangleShape2D_farm_exit_pillar")
+
+[node name="RightPillar" type="StaticBody2D" parent="ExitGate" unique_id=984736762]
+position = Vector2(16, -4)
+
+[node name="Collision" type="CollisionShape2D" parent="ExitGate/RightPillar" unique_id=559221585]
+shape = SubResource("RectangleShape2D_farm_exit_pillar")
+
+[node name="Destination" type="Label" parent="ExitGate" unique_id=1998130104]
+offset_left = -116.0
+offset_top = -52.0
+offset_right = 24.0
+offset_bottom = -37.0
+theme_override_colors/font_color = Color(1, 0.92, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.19, 0.13, 0.11, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("23_exit_font")
+theme_override_font_sizes/font_size = 10
+text = "Towards the Moon Cave"
+horizontal_alignment = 1
+vertical_alignment = 1

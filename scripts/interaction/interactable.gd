@@ -10,6 +10,7 @@ extends Node2D
 @export var description: String ="Looks like it's been here longer than the castle."
 @export var destination: String = ""
 @export var requires_flag: String = ""
+@export var requires_item: String = ""
 @export var extra_reach: float = 0.0
 var selected: bool = false
 
@@ -84,6 +85,9 @@ func interact(_actor: Node2D) -> void:
 			State.talk("letter","The Royal Invitation")
 			State.save_game()
 		"gate":
+			if requires_item != "" and requires_item not in State.inventory:
+				State.notified.emit(description)
+				return
 			State.travel_requested.emit(destination)
 		"ingredient":
 			# some ingredients are locked behind a puzzle flag. until it's
