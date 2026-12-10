@@ -10,6 +10,20 @@ var water_masks: Dictionary = {}
 var sweeps: Dictionary = {}
 var components: Dictionary = {}
 
+func slab_component(start: Vector2i) -> Dictionary:
+	var found := {start: true}
+	var queue: Array[Vector2i] = [start]
+	var index := 0
+	while index < queue.size():
+		var cell := queue[index]
+		index += 1
+		for direction: Vector2i in DIRECTIONS:
+			var next := cell + direction
+			if board.accepts_slab(next) and not found.has(next) and sweeps.get(str(cell) + str(direction), false):
+				found[next] = true
+				queue.append(next)
+	return found
+
 func overlaps(point: Vector2, centre: Vector2, half_size: Vector2) -> bool:
 	var outside := (point - centre).abs() - half_size
 	return Vector2(maxf(outside.x, 0), maxf(outside.y, 0)).length_squared() <= 25.0
@@ -80,7 +94,10 @@ func run_tests() -> void:
 	slab_a = board.get_node("SlabA")
 	slab_b = board.get_node("SlabB")
 	await frames(4)
-	var excluded: Array[RID] = [slab_a.get_rid(), slab_b.get_rid()]
+	# Treat all slabs as movable while sampling the permanent scenery.
+	var excluded: Array[RID] = []
+	for slab: StaticBody2D in board.initial_cells:
+		excluded.append(slab.get_rid())
 	for blocker: StaticBody2D in board.socket_blockers.values():
 		excluded.append(blocker.get_rid())
 	var query := PhysicsShapeQueryParameters2D.new()
@@ -114,6 +131,17 @@ func run_tests() -> void:
 				sweeps[str(cell) + str(direction)] = space.intersect_shape(query, 1).is_empty()
 	for cell: Vector2i in board.supported_cells:
 		water_masks[cell] = sample_mask(cell, Vector2(16, 16))
+	var practice: StaticBody2D = board.get_node("SlabC")
+	var practice_area := slab_component(board.initial_cells[practice])
+	var main_area := slab_component(board.initial_cells[slab_a])
+	for cell: Vector2i in practice_area:
+		expect(not main_area.has(cell), "Practice slab can connect to the main slab area at " + str(cell))
+		expect(not (cell.x < 11 and cell.y < 9), "Practice slab can enter the original puzzle at " + str(cell))
+	for cell: Vector2i in slab_component(board.initial_cells[slab_b]):
+		expect(not practice_area.has(cell), "B can escape into the practice slab area")
+	print("PASS: all three slabs checked against permanent scenery; C is isolated from A/B. Practice cells=", practice_area.size())
+	# C cannot enter the main puzzle or either socket. Omitting it below can only
+	# give the chef more walking space, so it cannot hide a shorter main solution.
 	var a: Vector2i = board.initial_cells[slab_a]
 	var b: Vector2i = board.initial_cells[slab_b]
 	var start := Vector2i(farm.chef_start.global_position / STEP)

@@ -5,6 +5,7 @@ const WATER_GATE := Vector2i(7, 4)
 
 # Whether water flows to the garden.
 var water_flowing := true
+var practice_hint_shown := false
 
 @onready var board: FlipBoard = $GardenLayout/FlipBoard
 @onready var chef_start: Marker2D = $GardenLayout/PlacementMarkers/ChefStart
@@ -12,6 +13,7 @@ var water_flowing := true
 @onready var wet_pipe: TileMapLayer = $GardenLayout/WaterSystem/HorizontalPipe/Wet
 @onready var dry_pipe: TileMapLayer = $GardenLayout/WaterSystem/HorizontalPipe/Dry
 @onready var water_animation: AnimationPlayer = $GardenLayout/WaterSystem/HorizontalPipe/AnimationPlayer
+@onready var practice_slab: StaticBody2D = $GardenLayout/FlipBoard/SlabC
 
 
 func _ready() -> void:
@@ -19,6 +21,19 @@ func _ready() -> void:
 	board.register_socket(Vector2i(7, 2), $GardenLayout/BridgeGap/WaterBlocker)
 	board.changed.connect(sync_environment)
 	sync_environment()
+
+
+func _process(_delta: float) -> void:
+	if practice_hint_shown or State.controls_locked:
+		return
+	if not State.conversations.has("alfie"):
+		return
+	var chef := get_tree().get_first_node_in_group("player") as ChefPlayer
+	if chef == null:
+		return
+	if chef.global_position.distance_to(practice_slab.global_position) <= 64:
+		State.notified.emit("Stand beside a slab and left-click to flip it. Press R to reset.")
+		practice_hint_shown = true
 
 
 func sync_environment() -> void:
