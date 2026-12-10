@@ -93,6 +93,18 @@ texture_region_size = Vector2i(16, 4)
 tile_size = Vector2i(8, 8)
 sources/0 = SubResource("north_merge_TileSetAtlasSource_ndqkf")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_terrace_step"]
+texture = ExtResource("3_o400d")
+texture_region_size = Vector2i(16, 4)
+1:8/next_alternative_id = 2
+1:8/0 = 0
+1:8/1 = 1
+1:8/1/transpose = true
+1:8/1/texture_origin = Vector2i(-8, -8)
+
+[sub_resource type="TileSet" id="TileSet_terrace_step"]
+sources/0 = SubResource("TileSetAtlasSource_terrace_step")
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_euwyt"]
 texture = ExtResource("3_o400d")
 0:0/0 = 0
@@ -281,24 +293,17 @@ region = Rect2(32, 0, 32, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rhxdy"]
 size = Vector2(32, 32)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bridge_links"]
+texture = ExtResource("3_o400d")
+texture_region_size = Vector2i(16, 4)
+1:8/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_bridge_links"]
+tile_size = Vector2i(4, 4)
+sources/0 = SubResource("TileSetAtlasSource_bridge_links")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u142j"]
 size = Vector2(32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4b8l0"]
-atlas = ExtResource("3_o400d")
-region = Rect2(16, 32, 16, 4)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2rlf5"]
-atlas = ExtResource("3_o400d")
-region = Rect2(16, 32, 16, 4)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ti01w"]
-atlas = ExtResource("3_o400d")
-region = Rect2(16, 32, 16, 4)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qa4ka"]
-atlas = ExtResource("3_o400d")
-region = Rect2(16, 32, 16, 4)
 
 [sub_resource type="TileSetAtlasSource" id="practice_TileSetAtlasSource_uqufv"]
 texture = ExtResource("3_o400d")
@@ -316,6 +321,22 @@ size = Vector2(32, 224)
 
 [sub_resource type="RectangleShape2D" id="practice_RectangleShape2D_byxuh"]
 size = Vector2(32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4b8l0"]
+atlas = ExtResource("3_o400d")
+region = Rect2(16, 32, 16, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rlf5"]
+atlas = ExtResource("3_o400d")
+region = Rect2(16, 32, 16, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ti01w"]
+atlas = ExtResource("3_o400d")
+region = Rect2(16, 32, 16, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa4ka"]
+atlas = ExtResource("3_o400d")
+region = Rect2(16, 32, 16, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4i216"]
 size = Vector2(64, 64)
@@ -575,14 +596,18 @@ region = Rect2(0, 0, 32, 48)
 atlas = ExtResource("7_8rvsd")
 region = Rect2(0, 0, 32, 48)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bridge_links"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_water_gate_sides"]
 texture = ExtResource("3_o400d")
 texture_region_size = Vector2i(16, 4)
+1:8/next_alternative_id = 2
 1:8/0 = 0
+1:8/1 = 1
+1:8/1/flip_h = true
+1:8/1/transpose = true
 
-[sub_resource type="TileSet" id="TileSet_bridge_links"]
+[sub_resource type="TileSet" id="TileSet_water_gate_sides"]
 tile_size = Vector2i(4, 4)
-sources/0 = SubResource("TileSetAtlasSource_bridge_links")
+sources/0 = SubResource("TileSetAtlasSource_water_gate_sides")
 
 [node name="TutorialFarm" type="Node2D" unique_id=364211917]
 texture_filter = 1
@@ -706,12 +731,12 @@ shape = SubResource("RectangleShape2D_m1k65")
 [node name="StoneBanks" type="Node2D" parent="GardenLayout/Pond" unique_id=666654347]
 
 [node name="SouthBankWestOfBridge" type="TileMapLayer" parent="GardenLayout/Pond/StoneBanks" unique_id=1515052033]
-position = Vector2(-304, 86)
+position = Vector2(-304, 90)
 tile_map_data = PackedByteArray("AAAAAAAAAAABAAgAAAABAAAAAAABAAgAAAACAAAAAAABAAgAAAADAAAAAAABAAgAAAAEAAAAAAABAAgAAAAFAAAAAAABAAgAAAAGAAAAAAABAAgAAAAHAAAAAAABAAgAAAAIAAAAAAABAAgAAAAJAAAAAAABAAgAAAAKAAAAAAABAAgAAAALAAAAAAABAAgAAAAMAAAAAAABAAgAAAANAAAAAAABAAgAAAAOAAAAAAABAAgAAAAPAAAAAAABAAgAAAAQAAAAAAABAAgAAAARAAAAAAABAAgAAAASAAAAAAABAAgAAAATAAAAAAABAAgAAAAUAAAAAAABAAgAAAAVAAAAAAABAAgAAAAWAAAAAAABAAgAAAAXAAAAAAABAAgAAAAYAAAAAAABAAgAAAAZAAAAAAABAAgAAAAaAAAAAAABAAgAAAAbAAAAAAABAAgAAAAcAAAAAAABAAgAAAAdAAAAAAABAAgAAAAeAAAAAAABAAgAAAAfAAAAAAABAAgAAAAgAAAAAAABAAgAAAA=")
 tile_set = SubResource("bank_refactor_TileSet_xyiqp")
 
 [node name="SouthBankEastOfBridge" type="TileMapLayer" parent="GardenLayout/Pond/StoneBanks" unique_id=563801269]
-position = Vector2(256, 86)
+position = Vector2(256, 89)
 tile_map_data = PackedByteArray("AAAAAAAAAAABAAgAAAABAAAAAAABAAgAAAACAAAAAAABAAgAAAADAAAAAAABAAgAAAAEAAAAAAABAAgAAAAFAAAAAAABAAgAAAAGAAAAAAABAAgAAAAHAAAAAAABAAgAAAAIAAAAAAABAAgAAAAJAAAAAAABAAgAAAAKAAAAAAABAAgAAAALAAAAAAABAAgAAAAMAAAAAAABAAgAAAANAAAAAAABAAgAAAAOAAAAAAABAAgAAAAPAAAAAAABAAgAAAASAAAAAAABAAgAAAATAAAAAAABAAgAAAAUAAAAAAABAAgAAAAVAAAAAAABAAgAAAAWAAAAAAABAAgAAAAXAAAAAAABAAgAAAAYAAAAAAABAAgAAAA=")
 tile_set = SubResource("bank_refactor_TileSet_xyiqp")
 
@@ -728,8 +753,8 @@ tile_set = SubResource("bank_refactor_TileSet_xyiqp")
 
 [node name="TomatoTerraceSouthBank" type="TileMapLayer" parent="GardenLayout/Pond/StoneBanks" unique_id=1287215725]
 position = Vector2(320, 40)
-tile_map_data = PackedByteArray("AAAAAAAAAAABAAgAAAABAAAAAAABAAgAAAACAAAAAAABAAgAAAADAAAAAAABAAgAAAAEAAAAAAABAAgAAAAFAAAAAAABAAgAAAAGAAAAAAABAAgAAAAHAAAAAAABAAgAAAAIAAAAAAABAAgAAAAJAAAAAAABAAgAAAAKAAAAAAABAAgAAAALAAAAAAABAAgAAAAMAAAAAAABAAgAAAANAAAAAAABAAgAAAAOAAAAAAABAAgAAAAPAAAAAAABAAgAAAAQAAAAAAABAAgAAAARAAAAAAABAAgAAAASAAAAAAABAAgAAAATAAAAAAABAAgAAAAUAAAAAAABAAgAAAA=")
-tile_set = SubResource("bank_refactor_TileSet_xyiqp")
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAgAAAABAAAAAAABAAgAAAACAAAAAAABAAgAAAADAAAAAAABAAgAAAAEAAAAAAABAAgAAAAFAAAAAAABAAgAAAAGAAAAAAABAAgAAAAHAAAAAAABAAgAAAAIAAAAAAABAAgAAAAJAAAAAAABAAgAAAAKAAAAAAABAAgAAAALAAAAAAABAAgAAAAMAAAAAAABAAgAAAANAAAAAAABAAgAAAAOAAAAAAABAAgAAAAPAAAAAAABAAgAAAAQAAAAAAABAAgAAAARAAAAAAABAAgAAAASAAAAAAABAAgAAAATAAAAAAABAAgAAAAUAAAAAAABAAgAAAD8/wEAAAABAAgAAAD9/wEAAAABAAgAAAD+/wEAAAABAAgAAAD//wEAAAABAAgAAAD//wAAAAABAAgAAQA=")
+tile_set = SubResource("TileSet_terrace_step")
 
 [node name="WaterSystem" type="TileMapLayer" parent="GardenLayout" unique_id=833944789]
 tile_set = ExtResource("2_xmp8o")
@@ -871,6 +896,17 @@ volume_db = -23.0
 max_distance = 480.0
 attenuation = 1.2
 
+[node name="EdgeLinks" type="TileMapLayer" parent="GardenLayout/WaterGate" unique_id=767074399]
+position = Vector2(2, 0)
+tile_map_data = PackedByteArray("AAD9//z/AAABAAgAAAABAPz/AAABAAgAAAD9/wMAAAABAAgAAAABAAMAAAABAAgAAAA=")
+tile_set = SubResource("TileSet_bridge_links")
+
+[node name="SideBanks" type="TileMapLayer" parent="GardenLayout/WaterGate"]
+z_index = 1
+position = Vector2(0, 2)
+tile_map_data = PackedByteArray("AAD8//3/AAABAAgAAQADAP3/AAABAAgAAQD8/wEAAAABAAgAAQADAAEAAAABAAgAAQA=")
+tile_set = SubResource("TileSet_water_gate_sides")
+
 [node name="BridgeGap" type="Node2D" parent="GardenLayout" unique_id=727830818]
 position = Vector2(240, 80)
 metadata/grid_cell = Vector2i(7, 2)
@@ -891,7 +927,7 @@ collision_mask = 0
 [node name="Collision" type="CollisionShape2D" parent="GardenLayout/BridgeGap/WaterBlocker" unique_id=634179107]
 shape = SubResource("RectangleShape2D_u142j")
 
-[node name="EdgeLinks" type="TileMapLayer" parent="GardenLayout/BridgeGap"]
+[node name="EdgeLinks" type="TileMapLayer" parent="GardenLayout/BridgeGap" unique_id=2110458034]
 position = Vector2(2, 0)
 tile_map_data = PackedByteArray("AAD9//z/AAABAAgAAAABAPz/AAABAAgAAAD9/wMAAAABAAgAAAABAAMAAAABAAgAAAA=")
 tile_set = SubResource("TileSet_bridge_links")
