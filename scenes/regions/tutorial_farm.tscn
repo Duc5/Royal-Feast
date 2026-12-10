@@ -1354,6 +1354,20 @@ shape = SubResource("RectangleShape2D_mkrly")
 position = Vector2(0, -6)
 texture = SubResource("AtlasTexture_0rggk")
 
+[node name="Barrel2" type="Node2D" parent="StorageCompound" unique_id=1322038375]
+position = Vector2(1408, 704)
+metadata/_edit_group_ = true
+
+[node name="Body" type="StaticBody2D" parent="StorageCompound/Barrel2" unique_id=452920260]
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="StorageCompound/Barrel2/Body" unique_id=607635882]
+shape = SubResource("RectangleShape2D_mkrly")
+
+[node name="Sprite" type="Sprite2D" parent="StorageCompound/Barrel2" unique_id=1173017159]
+position = Vector2(0, -6)
+texture = SubResource("AtlasTexture_0rggk")
+
 [node name="Barrel1" type="Node2D" parent="StorageCompound" unique_id=107945470]
 position = Vector2(728, 352)
 metadata/_edit_group_ = true
