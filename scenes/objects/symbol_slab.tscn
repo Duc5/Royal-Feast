@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cid5brugf507s"]
+
+[ext_resource type="Texture2D" uid="uid://dejjxlhpw8idh" path="res://assets/custom/symbol_slab_sun.png" id="1_rlusc"]
+[ext_resource type="Script" uid="uid://prgg40cvsh0o" path="res://scripts/puzzles/symbol_slab.gd" id="1_yt47j"]
+[ext_resource type="Texture2D" uid="uid://c2jyuuookvlon" path="res://assets/custom/symbol_slab_moon.png" id="2_yt47j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h062a"]
+size = Vector2(28, 28)
+
+[node name="SymbolSlab" type="StaticBody2D" unique_id=260025522]
+collision_layer = 3
+script = ExtResource("1_yt47j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=93818321]
+shape = SubResource("RectangleShape2D_h062a")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1921023077]
+
+[node name="MoonSlab" type="Sprite2D" parent="Visual" unique_id=116079363]
+texture = ExtResource("2_yt47j")
+
+[node name="SunSlab" type="Sprite2D" parent="Visual" unique_id=852181764]
+texture = ExtResource("1_rlusc")
+
+[node name="DamageReceiver" type="Area2D" parent="." unique_id=60043924]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageReceiver" unique_id=1514771742]
+shape = SubResource("RectangleShape2D_h062a")

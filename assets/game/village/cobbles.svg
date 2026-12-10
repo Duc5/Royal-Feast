@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="16" viewBox="0 0 48 16" shape-rendering="crispEdges">
+  <defs>
+    <g id="stones">
+      <path fill="#87775e" d="M2 1h5l1 1v4H1V3zm9 0h4v5H9V3zm-9 7h3l1 1v5H0v-4zm7 0h5l2 2v3l-2 1H8l-1-2V9z"/>
+      <path fill="#bcad8b" d="M2 1h5l1 1v3H1V3zm9 0h4v4H9V3zm-9 7h3l1 1v4H0v-3zm7 0h5l2 2v2l-2 1H8l-1-2V9z"/>
+      <path fill="#c8b996" d="M2 2h4v1H2zm9 0h3v1h-4zM2 9h3v1H1zm7 0h4l1 1H8z"/>
+    </g>
+  </defs>
+  <path fill="#a28d6e" d="M0 0h48v16H0z"/>
+  <use href="#stones"/>
+  <use href="#stones" transform="translate(32 16) rotate(180)"/>
+  <use href="#stones" transform="translate(32)"/>
+  <path fill="#a8987b" d="M4 4h3v1H4zm22 6h4v1h-4zm16-7h4v2h-4zm-4 8h2v1h-2z"/>
+</svg>

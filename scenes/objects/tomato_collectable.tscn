@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/game/tutorial_farm/raised_vegetable_bed.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_planter"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 64, 64)
+
+[node name="TomatoCollectable" type="Node2D"]
+script = ExtResource("1")
+kind = "ingredient"
+stable_id = "tomato"
+display_name = "Tomatoes"
+description = "Fresh tomatoes for the royal feast."
+extra_reach = 8.0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_planter")

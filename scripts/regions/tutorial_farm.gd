@@ -1,70 +1,93 @@
 extends Node2D
-## Socket platforms and irrigation follow landed slab occupancy.
+## Platforms and water flow follow landed slab positions.
 
-const CHAMBER_CELL := Vector2i(7, 4)
-const DRY_CHANNEL_OFFSET := Vector2(0, 32)
+const WATER_GATE := Vector2i(7, 4)
+const PRACTICE_GAP := Vector2i(16, 9)
 
-var irrigation_flowing := true
-var wet_channel_regions: Dictionary = {}
+# Whether water flows to the garden.
+var water_flowing := true
+var practice_hint_shown := false
 
 @onready var board: FlipBoard = $GardenLayout/FlipBoard
 @onready var chef_start: Marker2D = $GardenLayout/PlacementMarkers/ChefStart
-@onready var downstream: Node2D = $GardenLayout/IrrigationVisuals/DownstreamCulvert
-@onready var flow_sound: AudioStreamPlayer2D = $GardenLayout/SluiceChamber/WaterFlow
-@onready var flow_sprites: Array[Node] = downstream.find_children("*", "AnimatedSprite2D", true, false)
+@onready var water_sound: AudioStreamPlayer2D = $GardenLayout/WaterGate/WaterFlow
+@onready var wet_pipe: TileMapLayer = $GardenLayout/WaterSystem/HorizontalPipe/Wet
+@onready var dry_pipe: TileMapLayer = $GardenLayout/WaterSystem/HorizontalPipe/Dry
+@onready var water_animation: AnimationPlayer = $GardenLayout/WaterSystem/HorizontalPipe/AnimationPlayer
+@onready var practice_slab: StaticBody2D = $GardenLayout/FlipBoard/SlabC
 
 
 func _ready() -> void:
-	board.register_socket(Vector2i(7, 4), $GardenLayout/SluiceChamber/WaterBlocker)
-	board.register_socket(Vector2i(7, 2), $GardenLayout/BrokenBridgeSocket/WaterBlocker)
-	# Keep the approved atlas crops, including any edits made in the scene.
-	# Each instance needs its own textures so one garden cannot dry another.
-	for child in downstream.get_children():
-		if child is Sprite2D:
-			child.texture = child.texture.duplicate()
-			wet_channel_regions[child] = child.texture.region
+	board.register_socket(WATER_GATE, $GardenLayout/WaterGate/WaterBlocker)
+	board.register_socket(Vector2i(7, 2), $GardenLayout/BridgeGap/WaterBlocker)
+	board.register_socket(PRACTICE_GAP, $GardenLayout/PracticeGap/WaterBlocker)
 	board.changed.connect(sync_environment)
 	sync_environment()
+
+
+func _process(_delta: float) -> void:
+	if practice_hint_shown or State.controls_locked:
+		return
+	if not State.conversations.has("alfie"):
+		return
+	var chef := get_tree().get_first_node_in_group("player") as ChefPlayer
+	if chef == null:
+		return
+	if chef.global_position.distance_to(practice_slab.global_position) <= 64:
+		State.notified.emit("Stand beside a slab and left-click to flip it. Press R to reset.")
+		practice_hint_shown = true
 
 
 func sync_environment() -> void:
 	# The board emits changed on landing and reset, never at take-off.
 	sync_platforms()
-	irrigation_flowing = not board.occupants.has(CHAMBER_CELL)
-	for channel: Sprite2D in wet_channel_regions:
-		var region: Rect2 = wet_channel_regions[channel]
-		if not irrigation_flowing:
-			region.position += DRY_CHANNEL_OFFSET
-		channel.texture.region = region
-	for ripple: AnimatedSprite2D in flow_sprites:
-		ripple.visible = irrigation_flowing
-		if irrigation_flowing:
-			if not ripple.is_playing():
-				ripple.play(&"flow")
-		else:
-			ripple.stop()
-	if irrigation_flowing:
-		if not flow_sound.playing:
-			flow_sound.play()
+	
+#	whether slab is on the water gate
+	water_flowing = not board.occupants.has(WATER_GATE)
+	
+	wet_pipe.visible = water_flowing
+	dry_pipe.visible = not water_flowing
+	if water_flowing:
+		if not water_animation.is_playing():
+			water_animation.play(&"flow")
 	else:
-		flow_sound.stop()
+		water_animation.stop()
+	if water_flowing:
+		if not water_sound.playing:
+			water_sound.play()
+	else:
+		water_sound.stop()
 
-
+#Make certain cells walkable on conidtion
 func sync_platforms() -> void:
-	for slab: StaticBody2D in board.initial_cells:
-		slab.set_platform_mode(board.get_slab_cell(slab) in board.supported_cells)
+	
+#	disable collision of slab when it is in position
+	for slab: StaticBody2D in board.initial_cells: 
+		var current_cell = board.get_slab_cell(slab)
+#		#if slab's current position is in the list of change-into-walkable cekks
+		var is_supported = current_cell in board.supported_cells
+		slab.set_platform_mode(is_supported)
+
+#	disable collision of water cell if needed
 	for cell: Vector2i in board.socket_blockers:
 		var blocker: StaticBody2D = board.socket_blockers[cell]
-		blocker.get_node("Collision").set_deferred("disabled", board.occupants.has(cell))
+		var has_slab = board.occupants.has(cell)
+		var water_collision = blocker.get_node("Collision")
+		
+ #		change collision of water cell depending on if slab on it 
+		water_collision.set_deferred("disabled", has_slab)
 
-
+#Detece R key to reset puzzle
 func _unhandled_key_input(event: InputEvent) -> void:
+	
+#	When key is pressed and not when released
 	if event is InputEventKey and event.pressed and not event.echo:
+#		if key is R then reset puzzle
 		if event.physical_keycode == KEY_R and not State.controls_locked:
 			get_viewport().set_input_as_handled()
 			reset_puzzle.call_deferred()
 
-
+#Reset all configurations to redo the puzzle
 func reset_puzzle() -> void:
 	board.reset_puzzle()
 	var chef := get_tree().get_first_node_in_group("player") as ChefPlayer

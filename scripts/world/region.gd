@@ -4,14 +4,8 @@ const WindRules = preload("res://scripts/puzzles/wind_course.gd")
 @export var region_id: String = "village"
 var clock: float = 0.0
 var spout_clock: float = 1.0
-var puzzle_hint_index: int = 0
 var bridge_x: float = 480
 var pigeon_arrival_active: bool = false
-
-const HINTS: Dictionary = {
-	"forest":["Maybe something near the river could help.","The tree by the water might be as tall as the river's width.","Hit the tree trunk 3 times to make a bridge over the river"],
-	"mountains":["The valley may contain some hidden gusts ","Throw loose stones into the gap. Some may rise, revealing hidden air currents.","Right click the stones and use it to find the air current, jump between air currents to reach the other side."],
-	"volcano":["The dark furnace may react to fire.","Reflect the fireballs to hit the three furnaces to open the vault hiding the pepper."]}
 
 #Initialise all the positions of the puzzles
 func _ready() -> void:
@@ -33,7 +27,8 @@ func _ready() -> void:
 	if region_id == "mountains":
 		for i: int in range(3):
 			get_node("Wind%d"%i).position = WindRules.PATTERNS[State.seed_value%3][i]
-			
+		
+
 			
 	if region_id == "volcano":
 		var patterns: Array = [
@@ -61,6 +56,12 @@ func sync() -> void:
 		$GreenhouseBarrier/Collision.set_deferred("disabled",solved)
 		$GreenhouseBarrier/ForgeDoor.visible = not solved
 		$Spout/WarningRing.visible = spout_clock < 0.65
+	
+	if region_id == "cave":	
+		var solved: bool = State.flags.get("cave_bridge", false)
+		$ChasmMiddle/Collision.set_deferred("disabled", solved)   # chasm becomes walkable
+		$Bridge.visible = solved                          # bridge appears
+		
 		
 #	Allow displaying ingredients on table once they are all collected
 	if region_id == "kitchen" and State.flags.get("presented",false) and not has_node("IngredientDisplay"):
@@ -114,11 +115,4 @@ func _physics_process(delta: float) -> void:
 			add_child(projectile)
 		$Spout/WarningRing.visible = spout_clock < 0.65
 	
-#	Check for hint key pressed near puzzle region
-	if Input.is_action_just_pressed("hint") and HINTS.has(region_id):
-		if chef.position.y < 520 and chef.position.y > 200:
-			State.dialogue_requested.emit("Optional hint %d / 3" % (mini(puzzle_hint_index,2)+1),[HINTS[region_id][mini(puzzle_hint_index,2)]])
-			puzzle_hint_index += 1
-		else:
-			State.notified.emit("Hints are available near the region's main puzzle.")
 	queue_redraw()

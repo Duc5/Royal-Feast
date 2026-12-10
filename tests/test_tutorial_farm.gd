@@ -11,8 +11,8 @@ var slab_b: StaticBody2D
 var state: Node
 var failed := false
 var environment_changes := 0
-var reservoir_tiles: PackedByteArray
-var reservoir_tint: Color
+var pond_tiles: Dictionary
+var pond_tint: Color
 
 
 func _initialize() -> void:
@@ -32,12 +32,18 @@ func frames(count: int = 1) -> void:
 		await process_frame
 
 
-func reset() -> void:
+func reset(cross_practice: bool = true) -> void:
 	for action in ["left", "right", "up", "down", "attack", "jump", "dodge"]:
 		Input.action_release(action)
 	state.controls_locked = false
 	farm.reset_puzzle()
 	await frames(4)
+	if cross_practice:
+		await walk_to(Vector2i(18, 9))
+		await start_swing(Vector2i.LEFT)
+		expect(board.active_slab == board.get_node("SlabC"), "Practice flip did not start")
+		await finish_flip()
+		await walk_to(Vector2i(15, 9))
 
 
 func place_chef(cell: Vector2i, offset := Vector2.ZERO) -> void:
@@ -70,37 +76,6 @@ func finish_flip() -> void:
 	await frames(2)
 
 
-func walkable(cell: Vector2i) -> bool:
-	if not board.contains_cell(cell) or cell in board.blocked_cells:
-		return false
-	if cell in board.water_cells:
-		return cell in board.supported_cells and board.occupants.has(cell)
-	return not board.occupants.has(cell)
-
-
-func route_to(target: Vector2i) -> Array[Vector2i]:
-	var start := board.world_to_cell(chef.global_position)
-	var queue: Array[Vector2i] = [start]
-	var previous := {start: start}
-	var index := 0
-	while index < queue.size() and not previous.has(target):
-		var cell := queue[index]
-		index += 1
-		for direction: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			var next := cell + direction
-			if walkable(next) and not previous.has(next):
-				previous[next] = cell
-				queue.append(next)
-	var route: Array[Vector2i] = []
-	if not previous.has(target):
-		return route
-	var cell := target
-	while cell != start:
-		route.push_front(cell)
-		cell = previous[cell]
-	return route
-
-
 func walk_to_point(destination: Vector2) -> void:
 	for axis in range(2):
 		var offset := destination - chef.global_position
@@ -123,14 +98,42 @@ func walk_to_point(destination: Vector2) -> void:
 		"Chef blocked while walking to " + str(destination))
 
 
+func physical_walk(destination: Vector2) -> void:
+	var start := Vector2i((chef.global_position / 8.0).round())
+	var goal := Vector2i(destination / 8.0)
+	var query := PhysicsShapeQueryParameters2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = 5.0
+	query.shape = circle
+	query.collision_mask = 1
+	query.margin = 0
+	var space := chef.get_world_2d().direct_space_state
+	var previous := {start: start}
+	var queue: Array[Vector2i] = [start]
+	var index := 0
+	while index < queue.size() and not previous.has(goal):
+		var current := queue[index]
+		index += 1
+		for direction in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var next: Vector2i = current + direction
+			if next.x < 3 or next.y < 7 or next.x > 117 or next.y > 73 or previous.has(next):
+				continue
+			query.transform = Transform2D(0, Vector2(next * 8))
+			if space.intersect_shape(query, 1).is_empty():
+				previous[next] = current
+				queue.append(next)
+	expect(previous.has(goal), "No physical walking route to " + str(destination))
+	if not previous.has(goal): return
+	var route: Array[Vector2i] = []
+	var point := goal
+	while point != start:
+		route.push_front(point)
+		point = previous[point]
+	for sample in route:
+		await walk_to_point(Vector2(sample * 8))
+
 func walk_to(target: Vector2i) -> void:
-	# Recent barrier tests may leave the chef near the edge of a cell.
-	await walk_to_point(board.cell_to_world(board.world_to_cell(chef.global_position)))
-	var route := route_to(target)
-	expect(not route.is_empty() or board.world_to_cell(chef.global_position) == target,
-		"No walking route to " + str(target))
-	for cell in route:
-		await walk_to_point(board.cell_to_world(cell))
+	await physical_walk(board.cell_to_world(target))
 
 
 func test_cardinal_flips() -> void:
@@ -212,9 +215,12 @@ func arrange_slabs(a_cell: Vector2i, b_cell: Vector2i) -> void:
 	# Arrange isolated destination cases; resets still use the scene's initial cells.
 	slab_a.reset_motion(board.cell_to_world(a_cell))
 	slab_b.reset_motion(board.cell_to_world(b_cell))
+	var practice: StaticBody2D = board.get_node("SlabC")
+	var practice_cell := board.get_slab_cell(practice)
 	board.occupants.clear()
 	board.occupants[a_cell] = slab_a
 	board.occupants[b_cell] = slab_b
+	board.occupants[practice_cell] = practice
 	farm.sync_environment()
 	await frames(3)
 
@@ -231,7 +237,8 @@ func test_destinations() -> void:
 		[Vector2i(5, 5), Vector2i(6, 3), Vector2i.UP], # Stone trough.
 		[Vector2i(6, 5), Vector2i(6, 3), Vector2i.DOWN], # Raised planter X.
 		[Vector2i(5, 5), Vector2i(6, 5), Vector2i.RIGHT], # Other slab.
-		[Vector2i(3, 8), Vector2i(6, 3), Vector2i.DOWN] # Board boundary.
+		[Vector2i(3, 7), Vector2i(6, 3), Vector2i.DOWN], # Slab-only entrance restriction.
+		[Vector2i(19, 11), Vector2i(6, 3), Vector2i.DOWN] # Expanded board boundary.
 	]:
 		await arrange_slabs(data[0], data[1])
 		var direction: Vector2i = data[2]
@@ -292,7 +299,7 @@ func test_concurrency_pause_and_reset() -> void:
 	key.pressed = false
 	fixture.get_viewport().push_input(key, true)
 	expect(board.get_slab_cell(slab_a) == Vector2i(4, 5), "R did not reset the local puzzle")
-	expect(board.world_to_cell(chef.global_position) == Vector2i(3, 6), "Reset did not restore chef spawn")
+	expect(board.world_to_cell(chef.global_position) == Vector2i(19, 8), "Reset did not restore chef spawn")
 	print("PASS: serialized flips, pause, reset during animation and the R key.")
 
 
@@ -355,12 +362,12 @@ func test_water_barriers_and_platform_removal() -> void:
 	expect(not slab_a.get_node("Collision").disabled, "Moving platform failed to reserve its sweep")
 	await finish_flip()
 	expect(not slab_a.is_platform, "Slab stayed a platform on ordinary ground")
-	expect(not farm.get_node("GardenLayout/SluiceChamber/WaterBlocker/Collision").disabled,
+	expect(not farm.get_node("GardenLayout/WaterGate/WaterBlocker/Collision").disabled,
 		"Empty chamber did not block walking again")
 	await walk_to(Vector2i(7, 2))
 	farm.reset_puzzle()
 	await frames(4)
-	expect(board.world_to_cell(chef.global_position) == Vector2i(3, 6), "Reset stranded chef on a socket")
+	expect(board.world_to_cell(chef.global_position) == Vector2i(19, 8), "Reset stranded chef on a socket")
 	expect(not slab_b.is_platform, "Reset left B as a platform")
 	print("PASS: water blocks walking/jumping/dodging; platform removal and reset restore collisions.")
 
@@ -372,23 +379,48 @@ func world_blocks(cell: Vector2i) -> bool:
 	return not chef.get_world_2d().direct_space_state.intersect_point(query).is_empty()
 
 
-func expect_irrigation(flowing: bool) -> void:
-	expect(farm.irrigation_flowing == flowing, "Irrigation disagrees with chamber occupancy")
-	expect(farm.flow_sound.playing == flowing, "Water sound disagrees with irrigation")
-	for channel: Sprite2D in farm.wet_channel_regions:
-		var expected: Rect2 = farm.wet_channel_regions[channel]
-		if not flowing:
-			expected.position += Vector2(0, 32)
-		expect(channel.texture.region == expected, "Channel uses the wrong wet/dry crop")
-	for ripple: AnimatedSprite2D in farm.flow_sprites:
-		expect(ripple.visible == flowing and ripple.is_playing() == flowing,
-			"Ripple visibility or animation disagrees with irrigation")
-		expect(ripple.get_parent() is Sprite2D, "Flow sprite is detached from its channel")
-	var reservoir: TileMapLayer = farm.get_node("GardenLayout/DeepPond/PondSurface")
-	expect(reservoir.get("tile_map_data") == reservoir_tiles and reservoir.modulate == reservoir_tint,
+func snapshot_pond(layer: TileMapLayer) -> Dictionary:
+	# Compare painted cells, not Godot's internal serialisation order.
+	var result := {}
+	for coordinate in layer.get_used_cells():
+		result[coordinate] = [layer.get_cell_source_id(coordinate),
+			layer.get_cell_atlas_coords(coordinate), layer.get_cell_alternative_tile(coordinate)]
+	return result
+
+
+func expect_water_flow(flowing: bool) -> void:
+	expect(farm.water_flowing == flowing, "Irrigation disagrees with chamber occupancy")
+	expect(farm.water_sound.playing == flowing, "Water sound disagrees with irrigation")
+	expect(farm.wet_pipe.visible == flowing and farm.dry_pipe.visible == not flowing,
+		"Combined pipe appearance disagrees with water flow")
+	expect(farm.wet_pipe.transform == farm.dry_pipe.transform, "Wet and dry pipe layers are misaligned")
+	expect(farm.water_animation.is_playing() == flowing, "Combined water animation playback disagrees with water flow")
+	var water_layer: TileMapLayer = farm.wet_pipe.get_node("WaterAnimation")
+	expect(water_layer.is_visible_in_tree() == flowing, "Combined water animation visibility disagrees with water flow")
+	var wet_cells: Array[Vector2i] = farm.wet_pipe.get_used_cells()
+	expect(wet_cells.size() > 70 and farm.dry_pipe.get_used_cells().size() == wet_cells.size(),
+		"Field network lost a wet/dry branch")
+	for coordinate in wet_cells:
+		var source: int = farm.wet_pipe.get_cell_source_id(coordinate)
+		var wet_atlas: Vector2i = farm.wet_pipe.get_cell_atlas_coords(coordinate)
+		if source == 0:
+			expect(farm.dry_pipe.get_cell_source_id(coordinate) == 0
+				and farm.dry_pipe.get_cell_atlas_coords(coordinate) == wet_atlas + Vector2i(0, 2),
+				"Field channel lost its matching dry texture")
+		else:
+			expect(farm.dry_pipe.get_cell_source_id(coordinate) == source + 1,
+				"Short connector lost its matching dry texture")
+		expect(farm.wet_pipe.get_cell_alternative_tile(coordinate) == farm.dry_pipe.get_cell_alternative_tile(coordinate),
+			"Wet and dry channel rotations differ")
+	expect(water_layer.get_used_cells().size() > 70, "Water animation does not cover the field network")
+	var reservoir: TileMapLayer = farm.get_node("GardenLayout/Pond/PondSurface")
+	expect(snapshot_pond(reservoir) == pond_tiles and reservoir.modulate == pond_tint,
 		"Irrigation changed the reservoir surface")
-	for inlet in farm.get_node("GardenLayout/IrrigationVisuals/ReservoirCulvert").get_children():
-		expect(inlet.texture.region.position.y == 16, "Blocking irrigation dried the upstream inlet")
+	var vertical: TileMapLayer = farm.get_node("GardenLayout/WaterSystem/VerticalPipe")
+	expect(vertical.get_used_cells().size() == 2 and vertical.is_visible_in_tree(), "Vertical pipe lost a section")
+	for cell in vertical.get_used_cells():
+		expect(vertical.get_cell_atlas_coords(cell) == Vector2i(7, 1), "Blocking water dried the vertical pipe")
+
 
 
 func finish_environment_flip(slab: StaticBody2D, flowing_before: bool, flowing_after: bool) -> void:
@@ -401,12 +433,12 @@ func finish_environment_flip(slab: StaticBody2D, flowing_before: bool, flowing_a
 		expect(board.get_slab_cell(slab) == source and board.pending_destination == destination,
 			"Occupancy or reservation changed during a flip")
 		expect(environment_changes == changes_before, "Environmental landing signal fired early")
-		expect_irrigation(flowing_before)
+		expect_water_flow(flowing_before)
 		expect(world_blocks(source) and world_blocks(destination), "Flip exposed its reserved movement strip")
 		await frames()
 	expect(not board.is_busy() and board.get_slab_cell(slab) == destination, "Environmental flip did not land")
 	expect(environment_changes == changes_before + 1, "Landing did not publish exactly one change")
-	expect_irrigation(flowing_after)
+	expect_water_flow(flowing_after)
 	for cell: Vector2i in board.supported_cells:
 		var occupied := board.occupants.has(cell)
 		expect(board.socket_blockers[cell].get_node("Collision").disabled == occupied,
@@ -419,9 +451,9 @@ func finish_environment_flip(slab: StaticBody2D, flowing_before: bool, flowing_a
 
 
 func test_irrigation_and_socket_identities() -> void:
-	expect(farm.flow_sound.stream is AudioStreamWAV, "Water loop is not an imported audio asset")
-	expect(farm.flow_sound.stream.loop_mode == AudioStreamWAV.LOOP_FORWARD, "Water audio does not loop")
-	expect(farm.flow_sound.stream.get_length() > 2.0, "Water recording is unexpectedly short")
+	expect(farm.water_sound.stream is AudioStreamWAV, "Water loop is not an imported audio asset")
+	expect(farm.water_sound.stream.loop_mode == AudioStreamWAV.LOOP_FORWARD, "Water audio does not loop")
+	expect(farm.water_sound.stream.get_length() > 2.0, "Water recording is unexpectedly short")
 	for chamber_slab in [slab_a, slab_b]:
 		var bridge_slab: StaticBody2D = slab_b if chamber_slab == slab_a else slab_a
 		# Isolated identity cases start beside the chamber. The separate eight-flip
@@ -431,7 +463,7 @@ func test_irrigation_and_socket_identities() -> void:
 		else:
 			await arrange_slabs(Vector2i(6, 3), Vector2i(7, 5))
 		await place_chef(Vector2i(7, 6))
-		expect_irrigation(true)
+		expect_water_flow(true)
 		await start_swing(Vector2i.UP)
 		expect(board.active_slab == chamber_slab, "Either-identity chamber flip failed")
 		await finish_environment_flip(chamber_slab, true, false)
@@ -454,29 +486,31 @@ func test_irrigation_and_socket_identities() -> void:
 		# Reset from the bridge with the chamber empty, then from both occupied.
 		await walk_to(Vector2i(7, 2))
 		await reset()
-		expect_irrigation(true)
+		expect_water_flow(true)
 		expect(world_blocks(Vector2i(7, 4)) and world_blocks(Vector2i(7, 2)), "Reset left a socket open")
 		await arrange_slabs(Vector2i(7, 4), Vector2i(7, 2))
 		await place_chef(Vector2i(7, 2))
-		expect_irrigation(false)
-		await reset()
-		expect_irrigation(true)
-		expect(board.world_to_cell(chef.global_position) == Vector2i(3, 6), "Reset stranded chef on water")
+		expect_water_flow(false)
+		await reset(false)
+		expect_water_flow(true)
+		expect(board.world_to_cell(chef.global_position) == Vector2i(19, 8), "Reset stranded chef on water")
 	print("PASS: both identities support chamber/bridge walking; landing stops flow and removal resumes it; reservoir stays full.")
 
 
 func test_flow_animation() -> void:
 	await reset()
-	var ripple: AnimatedSprite2D = farm.flow_sprites[0]
-	var first_frame := ripple.frame
+	var layer: TileMapLayer = farm.wet_pipe.get_node("WaterAnimation")
+	var first_frame := layer.tile_set
 	await frames(15)
-	expect(ripple.frame != first_frame, "Flow animation did not advance its imported sprite frames")
+	expect(layer.tile_set != first_frame, "Combined water animation did not advance its imported frames")
 	await arrange_slabs(Vector2i(7, 4), Vector2i(6, 3))
-	var stopped_frame := ripple.frame
+	var stopped_frame := layer.tile_set
 	await frames(15)
-	expect(not ripple.visible and ripple.frame == stopped_frame, "Blocked channel kept animating")
+	expect(not layer.is_visible_in_tree() and layer.tile_set == stopped_frame,
+		"Blocked pipe kept animating")
 	await reset()
-	print("PASS: imported water frames animate while flowing and stop while blocked.")
+	print("PASS: combined imported water animation plays while flowing and stops while blocked.")
+
 
 
 func test_irrigation_reset_during_flight() -> void:
@@ -485,10 +519,10 @@ func test_irrigation_reset_during_flight() -> void:
 		await place_chef(Vector2i(7, 3) if removing else Vector2i(7, 6))
 		await start_swing(Vector2i.DOWN if removing else Vector2i.UP)
 		expect(board.active_slab == slab_a, "Reset test did not start a socket flip")
-		expect_irrigation(not removing)
+		expect_water_flow(not removing)
 		await reset()
 		await frames(30)
-		expect_irrigation(true)
+		expect_water_flow(true)
 		expect(not board.is_busy() and board.get_slab_cell(slab_a) == Vector2i(4, 5), "Reset left a stale socket landing")
 		expect(world_blocks(Vector2i(7, 4)) and world_blocks(Vector2i(7, 2)), "Cancelled flip left water traversable")
 	print("PASS: resetting incoming and outgoing socket flips restores water, audio, platforms and collisions.")
@@ -496,141 +530,322 @@ func test_irrigation_reset_during_flight() -> void:
 
 func test_independent_irrigation_instances() -> void:
 	await arrange_slabs(Vector2i(7, 4), Vector2i(6, 3))
-	expect_irrigation(false)
+	expect_water_flow(false)
 	var second := load("res://scenes/regions/tutorial_farm.tscn").instantiate() as Node2D
 	second.position = Vector2(1200, 0)
 	fixture.add_child(second)
 	await frames(3)
-	expect(second.irrigation_flowing and second.flow_sound.playing, "Second garden inherited blocked flow")
-	for channel: Sprite2D in second.wet_channel_regions:
-		expect(channel.texture.region.position.y == 16, "Second garden inherited dry textures")
-	expect_irrigation(false)
+	expect(second.water_flowing and second.water_sound.playing, "Second garden inherited blocked flow")
+	expect(second.wet_pipe.visible and not second.dry_pipe.visible,
+		"Second garden inherited dry pipe visibility")
+	expect(second.water_animation.is_playing(), "Second garden inherited stopped animation")
+	expect_water_flow(false)
 	second.queue_free()
 	await frames(2)
 	await reset()
-	print("PASS: garden instances keep their own wet/dry atlas state.")
+	print("PASS: garden instances keep their own wet/dry pipe visibility.")
 
 
-func model_reachable(a: Vector2i, b: Vector2i, start: Vector2i) -> Dictionary:
-	var found := {start: true}
-	var queue: Array[Vector2i] = [start]
-	var index := 0
-	while index < queue.size():
-		var cell := queue[index]
-		index += 1
-		for direction: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			var next := cell + direction
-			if not board.accepts_slab(next) or found.has(next):
-				continue
-			var occupied := next == a or next == b
-			if next in board.water_cells and not occupied:
-				continue
-			if occupied and next not in board.supported_cells:
-				continue
-			found[next] = true
-			queue.append(next)
-	return found
-
-
-func model_key(a: Vector2i, b: Vector2i, component: Dictionary) -> String:
-	var representative := Vector2i(99, 99)
-	for cell: Vector2i in component:
-		if cell.y * 11 + cell.x < representative.y * 11 + representative.x:
-			representative = cell
-	return str(a) + str(b) + str(representative)
-
-
-func test_shortest_solution() -> void:
-	# Read the configured board, including X, instead of maintaining a second map.
-	var initial := {
-		"a": board.initial_cells[slab_a], "b": board.initial_cells[slab_b],
-		"chef": board.world_to_cell(farm.chef_start.global_position), "depth": 0, "ways": 1
-	}
-	var queue := [initial]
-	var initial_component := model_reachable(initial.a, initial.b, initial.chef)
-	var known := {model_key(initial.a, initial.b, initial_component): initial}
-	var index := 0
-	var minimum := -1
-	var solutions := 0
-	while index < queue.size():
-		var entry: Dictionary = queue[index]
-		index += 1
-		var a: Vector2i = entry.a
-		var b: Vector2i = entry.b
-		var depth: int = entry.depth
-		if minimum >= 0 and depth > minimum:
-			break
-		var reachable := model_reachable(a, b, entry.chef)
-		if reachable.has(Vector2i(7, 1)):
-			minimum = depth
-			solutions += entry.ways
-			continue
-		for slab in range(2):
-			var source := a if slab == 0 else b
-			for direction: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-				var destination := source + direction
-				var standing := source - direction
-				if not reachable.has(standing) or not board.accepts_slab(destination) or destination in [a, b]:
-					continue
-				var next_a := destination if slab == 0 else a
-				var next_b := destination if slab == 1 else b
-				var component := model_reachable(next_a, next_b, standing)
-				var key := model_key(next_a, next_b, component)
-				if not known.has(key):
-					var next := {"a": next_a, "b": next_b, "chef": standing, "depth": depth + 1, "ways": entry.ways}
-					known[key] = next
-					queue.append(next)
-				elif known[key].depth == depth + 1:
-					known[key].ways += entry.ways
-	expect(minimum == 8 and solutions == 1, "Shortest solution changed: " + str([minimum, solutions]))
-	print("PASS: configured discrete board has exactly one shortest eight-flip solution.")
-
-
-func test_village_regression() -> void:
+func test_village_handoff() -> void:
 	var viewport := fixture.get_viewport()
 	fixture.queue_free()
 	await frames(2)
-	fixture = Node2D.new()
-	viewport.add_child(fixture)
-	state.region_id = "village"
-	var village := load("res://scenes/regions/village.tscn").instantiate() as Node2D
-	fixture.add_child(village)
-	chef = load("res://scenes/player/player.tscn").instantiate()
-	fixture.add_child(chef)
-	chef.get_node("Camera2D").position_smoothing_enabled = false
-	board = village.get_node("FlipBoard")
-	slab_a = board.get_child(0)
+	var game: Node2D = load("res://scenes/main.tscn").instantiate()
+	viewport.add_child(game)
+	game.hud.perform("new")
+	chef = game.chef
 	await frames(3)
-	expect(board.occupants.size() == 1 and board.supported_cells.is_empty(), "Village board defaults changed")
-	var source := board.get_slab_cell(slab_a)
-	var exercised := false
-	for direction: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-		if not board.accepts_slab(source + direction):
-			continue
-		await place_chef(source - direction)
-		var shape := CircleShape2D.new()
-		shape.radius = 5.0
-		var query := PhysicsShapeQueryParameters2D.new()
-		query.shape = shape
-		query.transform = Transform2D(0.0, chef.global_position)
-		query.collision_mask = 1
-		if not chef.get_world_2d().direct_space_state.intersect_shape(query).is_empty():
-			continue
-		if not board.is_movement_space_clear(slab_a, source, direction, Vector2(28, 28)):
-			continue
-		await start_swing(direction)
-		expect(board.active_slab == slab_a, "Village spatula flip regressed")
-		await finish_flip()
-		expect(board.get_slab_cell(slab_a) == source + direction, "Village slab landed incorrectly")
-		expect(not slab_a.get_node("Collision").disabled, "Village slab became traversable")
-		exercised = true
-		break
-	expect(exercised, "No legal village regression flip found")
-	print("PASS: existing village board still flips with the existing Chef and stays solid on ground.")
+	var village: Node2D = game.region
+	expect(chef.global_position == village.get_node("HomeStart").global_position, "New game starts away from the cottage")
+	expect(chef.interaction.target == village.get_node("Letter"), "Invitation is out of reach at the cottage")
+	expect(not village.has_node("FlipBoard"), "The village still contains the old tutorial board")
+	var gates := get_nodes_in_group("interactable").filter(func(node): return node.kind == "gate")
+	expect(gates.size() == 1, "The village should have exactly one exit")
+
+	var exit: Node2D = village.get_node("FarmExit")
+	chef.global_position = exit.global_position + Vector2(0, 28)
+	await frames(2)
+	expect(chef.interaction.target == exit, "The farm exit is out of reach on the lane")
+	chef.interaction.activate(chef)
+	expect(state.region_id == "tutorial_farm", "The village exit did not load the tomato garden")
+	if state.region_id == "tutorial_farm":
+		var farm_start: Marker2D = game.region.get_node("GardenLayout/PlacementMarkers/ChefStart")
+		expect(chef.global_position == farm_start.global_position, "The tomato garden did not use its start marker")
+		var hud: Control = game.hud
+		var notices: Array[String] = []
+		var on_notice := func(message: String): notices.append(message)
+		state.notified.connect(on_notice)
+		await frames(3)
+		expect(chef.interaction.target == game.region.get_node("Farmer"), "Farmer is out of reach at the new spawn")
+		expect(not game.region.practice_hint_shown, "Practice hint appeared before talking to Alfie")
+		await press_gather()
+		expect(hud.mode == "dialogue" and hud.lines == state.story.alfie, "Initial farmer dialogue did not open")
+		expect(state.controls_locked and not game.region.practice_hint_shown, "Practice hint interrupted the conversation")
+		for i in range(5):
+			hud.advance()
+		await frames(4)
+		expect(hud.mode == "none" and not state.controls_locked, "Closing farmer dialogue did not restore controls")
+		expect(game.region.practice_hint_shown and notices.count("Stand beside a slab and left-click to flip it. Press R to reset.") == 1,
+			"Contextual practice instruction should appear once after dialogue")
+		await press_gather()
+		expect(hud.mode == "dialogue" and hud.lines == state.story.alfie_repeat, "Repeat farmer dialogue did not open")
+		for i in range(3):
+			hud.advance()
+		await frames(4)
+		expect(notices.count("Stand beside a slab and left-click to flip it. Press R to reset.") == 1, "Practice instruction repeated")
+		state.notified.disconnect(on_notice)
+		var icons: HBoxContainer = hud.get_node("HUDOverlay/TopBar/Content/Ingredients")
+		expect(icons.get_child_count() == 4 and hud.get_node("TitleScreen/Panel/Content/Ingredients").get_child_count() == 4,
+			"Both HUD ingredient rows need four slots")
+		expect(hud.get_node("HUDOverlay/Hearts").get_child_count() == 3, "Ingredient count changed the heart count")
+		expect(hud.get_node("HUDOverlay/TopBar/Content/Count").text == "INGREDIENTS   0 / 4", "HUD has an outdated ingredient total")
+		chef.global_position = game.region.get_node("TomatoGarden/TomatoBed1/Planter0_0").global_position + Vector2(-40, 0)
+		await frames(3)
+		expect(hud.get_node("HUDOverlay/Prompt").visible, "Main-game gathering prompt is hidden")
+		await press_gather()
+		expect(icons.get_child(0).modulate == Color.WHITE, "Tomato icon did not illuminate")
+		expect(hud.get_node("HUDOverlay/TopBar/Content/Count").text == "INGREDIENTS   1 / 4", "HUD did not update after gathering")
+		expect(hud.toast == "Obtained — Tomatoes", "Main-game collection notification is missing")
+		expect(icons.get_child(0).texture.resource_path == "res://assets/custom/tomato.svg", "HUD displays the wrong first ingredient")
+	game.queue_free()
+	await frames(2)
+
+
+func test_farm_layout() -> void:
+	# Atlas sources belong to one TileSet; sharing them can silently erase a bank.
+	for bank: TileMapLayer in farm.get_node("GardenLayout/Pond/StoneBanks").get_children():
+		for cell: Vector2i in bank.get_used_cells():
+			expect(bank.tile_set.has_source(bank.get_cell_source_id(cell)), "Coast bank lost its atlas source: " + str(bank.name))
+	var fields := farm.get_node("VegetableFields")
+	for row in range(3):
+		for column in range(5):
+			var bed: Node2D = fields.get_node("Bed_%d_%d" % [column + 1, row + 1])
+			expect(bed.global_position == Vector2(80 + column * 72, 384 + row * 80),
+				"Vegetable beds are not a uniform five-by-three grid")
+	expect(farm.get_meta("room_size") == Vector2i(960, 608), "Field network needs its bottom margin")
+	expect(chef.get_node("Camera2D").limit_bottom == 608, "Tutorial camera does not match the room")
+	expect(farm.get_node_or_null("Perimeter") == null and farm.get_node_or_null("Surroundings/EasternOrchard") == null,
+		"Old fenced scenery or bottom-right orchard remained")
+	expect(farm.get_node("TomatoGarden").find_children("Vine*", "Sprite2D", true, false).size() == 24,
+		"Expanded tomato artwork was lost while grouping its beds")
+	expect(farm.get_node("GardenLayout/WaterSystem/HorizontalPipe/TrenchCollisions").get_child_count() == 4,
+		"Irrigation trench collisions are detached from the pipe")
+	expect(farm.get_node("GardenLayout/Pond/Body").get_child_count() == 13,
+		"Expanded pond lost part of its physical barrier")
+	expect(not world_blocks(Vector2i(3, 5)), "Covered feed blocks the first standing cell")
+	print("PASS: uniform five-by-three beds, field margin and local camera configuration.")
+
+
+func test_outer_barriers() -> void:
+	await reset()
+	await walk_to(Vector2i(3, 7))
+	# Walk out through the southern opening, then around the outside of the sheds.
+	for y in [496, 528, 560, 584]:
+		await walk_to_point(Vector2(416, y))
+	for x in range(448, 793, 32):
+		await walk_to_point(Vector2(x, 584))
+	await walk_to_point(Vector2(792, 584))
+	for y in [552, 520, 488, 456, 424, 392, 360, 328]:
+		await walk_to_point(Vector2(792, y))
+	for action in ["", "jump", "dodge"]:
+		chef.global_position = Vector2(704, 328)
+		chef.velocity = Vector2.ZERO
+		chef.height = 0
+		chef.vertical_speed = 0
+		chef.dodge_time = 0
+		await frames(3)
+		Input.action_press("left")
+		if action != "":
+			Input.action_press(action)
+		await frames()
+		if action != "":
+			Input.action_release(action)
+		await frames(100)
+		Input.action_release("left")
+		expect(chef.global_position.x >= 660.9, "Outside route entered the puzzle through the sheds using " + action)
+	chef.global_position = Vector2(704, 344)
+	await frames(3)
+	Input.action_press("up")
+	await frames(60)
+	Input.action_release("up")
+	expect(chef.global_position.y >= 324.9, "Outside route crossed the eastern pond bank")
+	await reset()
+	print("PASS: outside farm access cannot bypass the sheds or the pond, including jump/dodge attempts.")
+
+
+func test_expanded_destination() -> void:
+	# Continue from the completed eight flips into all three tomato rows.
+	for y in [240, 208, 176, 144, 112, 80, 72]:
+		await walk_to_point(Vector2(544, y))
+	for x in range(576, 897, 32):
+		await walk_to_point(Vector2(x, 72))
+	await walk_to_point(Vector2(904, 72))
+	expect(chef.global_position.x > 896, "Expanded tomato garden has no usable access path")
+	await place_chef(Vector2i(7, 1))
+	print("PASS: the solved bridge leads to the full tomato garden through a clear walking path.")
+
+
+func press_gather() -> void:
+	Input.action_press("interact")
+	await frames(2)
+	Input.action_release("interact")
+	await frames(2)
+
+
+func test_tomato_collection() -> void:
+	var overlays := farm.get_node("TomatoGarden").find_children("TomatoCollectable", "Node2D", true, false)
+	expect(overlays.size() == 9, "Each tomato planter needs one collectable overlay")
+	var notices: Array[String] = []
+	var on_notice := func(message: String): notices.append(message)
+	state.notified.connect(on_notice)
+	var sounds: Array[Node] = []
+	var on_sound := func(node: Node):
+		if node is AudioStreamPlayer and node.stream != null and node.stream.resource_path.ends_with("/collect.wav"):
+			sounds.append(node)
+	root.get_node("Sound").child_entered_tree.connect(on_sound)
+
+	# Start at the solved bridge. Walk through the terrace lanes to every bed,
+	# testing each as the first collection point in a fresh ingredient state.
+	for column in range(3):
+		if column == 0:
+			await walk_to_point(Vector2(544, 272))
+			for y in [240, 208, 176, 144, 112, 80, 72]:
+				await walk_to_point(Vector2(544, y))
+		var standing_x := 600 + column * 112
+		while chef.global_position.x < standing_x - 2:
+			await walk_to_point(Vector2(minf(standing_x, chef.global_position.x + 32), 72))
+		for row in range(3):
+			state.reset()
+			state.region_id = "tutorial_farm"
+			var target := overlays[column * 3 + row] as Node2D
+			var standing_y := 112 + row * 64
+			while chef.global_position.y < standing_y - 2:
+				await walk_to_point(Vector2(standing_x, minf(standing_y, chef.global_position.y + 32)))
+			await frames(3)
+			expect(chef.interaction.target == target, "Bed is not reachable for gathering: " + str(target.get_path()))
+			expect(target.prompt() == "E  Gather · Tomatoes", "Wrong tomato gathering prompt")
+			var sound_count := sounds.size()
+			var notice_count := notices.size()
+			await press_gather()
+			expect(state.inventory == ["tomato"], "E did not collect exactly one tomato ingredient")
+			expect(notices.size() == notice_count + 1 and notices.back() == "Obtained — Tomatoes", "Wrong collection notification")
+			if DisplayServer.get_name() != "headless":
+				expect(sounds.size() == sound_count + 1, "Collection should play one collect sound")
+			for overlay in overlays:
+				expect(not overlay.visible, "Another bed still offers tomatoes after collection")
+				expect(overlay.get_parent().get_node("Vegetables").visible, "Collection hid original planter artwork")
+				expect(not overlay.get_parent().get_node("Body/Collision").disabled, "Collection removed planter collision")
+			await press_gather()
+			expect(not state.collect("tomato"), "Duplicate tomato ingredient was accepted")
+			expect(notices.size() == notice_count + 1, "Duplicate collection produced a notification")
+			if DisplayServer.get_name() != "headless":
+				expect(sounds.size() == sound_count + 1, "Duplicate collection played a sound")
+		for y in [208, 176, 144, 112, 80, 72]:
+			await walk_to_point(Vector2(standing_x, y))
+
+	# Use an isolated save path; never write the player's real save during tests.
+	state.save_enabled = true
+	var save_path := "res://.godot/tomato_test_save.json"
+	expect(state.save_game(save_path), "Could not save tomato progress")
+	state.save_enabled = false
+	state.reset()
+	expect(overlays.all(func(node): return node.visible), "New game did not restore tomato overlays")
+	expect(state.load_game(save_path), "Could not load tomato progress")
+	expect("tomato" in state.inventory and overlays.all(func(node): return not node.visible), "Loaded tomato progress was not restored")
+	DirAccess.remove_absolute(save_path)
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_R
+	key.pressed = true
+	fixture.get_viewport().push_input(key, true)
+	await frames(4)
+	key.pressed = false
+	fixture.get_viewport().push_input(key, true)
+	expect("tomato" in state.inventory and overlays.all(func(node): return not node.visible), "R reset removed collected tomatoes")
+	state.notified.disconnect(on_notice)
+	root.get_node("Sound").child_entered_tree.disconnect(on_sound)
+	state.reset()
+	state.region_id = "tutorial_farm"
+	print("PASS: all nine tomato beds reached on foot and gathered with E; overlays, duplicates, reset and isolated save/load.")
+
+
+func test_tomatoes_before_bridge() -> void:
+	# The closest dry bank is still farther than the 42-pixel interaction reach.
+	for column in range(3):
+		chef.global_position = Vector2(640 + column * 112, 328)
+		await frames(3)
+		expect(chef.interaction.target == null, "Tomatoes can be gathered across the pond")
+		await press_gather()
+		expect(state.inventory.is_empty(), "Tomatoes collected before crossing the bridge")
+	await reset()
+
+
+func test_practice_slab() -> void:
+	var practice: StaticBody2D = board.get_node("SlabC")
+	var gap := Vector2i(16, 9)
+	expect(board.initial_cells.size() == 3 and board.initial_cells[practice] == Vector2i(17, 9), "Practice slab did not register")
+	expect(farm.chef_start.global_position == Vector2(912, 504), "Wrong farmyard spawn")
+	expect(farm.get_node("Farmer").global_position == Vector2(912, 472), "Farmer obstructs the practice approach")
+	for y in range(3, 12):
+		var cell := Vector2i(16, y)
+		expect(cell in board.water_cells, "Stream cell is missing its water restriction")
+		expect(board.accepts_slab(cell) == (cell == gap), "Unsupported stream water accepts a slab")
+	# Try the crossing and both ends of the stream, with every movement ability.
+	for y in [328, 440, 528, 584]:
+		for action in ["", "jump", "dodge"]:
+			await reset(false)
+			chef.global_position = Vector2(896, y)
+			chef.velocity = Vector2.ZERO
+			await frames(3)
+			Input.action_press("left")
+			if action != "": Input.action_press(action)
+			await frames()
+			if action != "": Input.action_release(action)
+			await frames(60)
+			Input.action_release("left")
+			expect(chef.global_position.x >= 852.9, "Stream bypass using " + action + " at y=" + str(y) + " position=" + str(chef.global_position))
+	await reset(false)
+	await walk_to(Vector2i(18, 9))
+	await start_swing(Vector2i.LEFT)
+	expect(board.active_slab == practice and board.get_slab_cell(practice) == Vector2i(17, 9), "Practice occupancy changed before landing")
+	expect(world_blocks(gap), "Practice gap opened before the slab landed")
+	await finish_flip()
+	expect(board.get_slab_cell(practice) == gap and practice.is_platform, "Practice slab did not become a platform")
+	expect(not world_blocks(gap), "Filled practice gap remains blocked")
+	await walk_to(Vector2i(15, 9))
+	expect(chef.global_position.x < 816, "Chef could not walk over C into the farm")
+	expect_water_flow(true)
+	# Removing C legitimately closes the crossing again.
+	await place_chef(Vector2i(17, 9))
+	await start_swing(Vector2i.LEFT)
+	expect(board.active_slab == practice, "Practice platform cannot be removed")
+	await finish_flip()
+	expect(board.get_slab_cell(practice) == Vector2i(15, 9) and world_blocks(gap), "Removing C did not close the gap")
+	await reset(false)
+	await walk_to(Vector2i(18, 9))
+	await start_swing(Vector2i.LEFT)
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_R
+	key.pressed = true
+	fixture.get_viewport().push_input(key, true)
+	await frames(4)
+	key.pressed = false
+	fixture.get_viewport().push_input(key, true)
+	await frames(30)
+	for slab: StaticBody2D in board.initial_cells:
+		expect(board.get_slab_cell(slab) == board.initial_cells[slab] and not slab.moving, "R did not reset every slab")
+	expect(chef.global_position == farm.chef_start.global_position and world_blocks(gap), "R did not restore the enclosed start and empty gap")
+	expect_water_flow(true)
+	await reset()
+	await physical_walk(Vector2(416, 528))
+	await walk_to(Vector2i(3, 7))
+	expect(chef.global_position.y < 480, "Chef cannot reach the original puzzle after crossing C")
+	print("PASS: stream blocks walking, jumping and dodging; C opens on landing, closes on removal, and resets safely.")
 
 
 func run_tests() -> void:
 	state = root.get_node("State")
+	state.save_enabled = false
+	state.reset()
 	# A separate viewport accepts virtual mouse input without moving the OS cursor.
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(640, 360)
@@ -644,18 +859,18 @@ func run_tests() -> void:
 	slab_a = board.get_node("SlabA")
 	slab_b = board.get_node("SlabB")
 	board.changed.connect(func(): environment_changes += 1)
-	var reservoir: TileMapLayer = farm.get_node("GardenLayout/DeepPond/PondSurface")
-	reservoir_tiles = reservoir.get("tile_map_data")
-	reservoir_tint = reservoir.modulate
+	var reservoir: TileMapLayer = farm.get_node("GardenLayout/Pond/PondSurface")
+	pond_tiles = snapshot_pond(reservoir)
+	pond_tint = reservoir.modulate
 	chef.get_node("Camera2D").position_smoothing_enabled = false
 	await frames(4)
-	expect(board.dimensions == Vector2i(11, 9) and board.cell_size == 32, "Wrong board dimensions")
+	expect(board.dimensions == Vector2i(20, 12) and board.cell_size == 32, "Wrong board dimensions")
 	expect(board.get_slab_cell(slab_a) == Vector2i(4, 5), "Wrong A start")
 	expect(board.get_slab_cell(slab_b) == Vector2i(6, 3), "Wrong B start")
-	expect(board.world_to_cell(chef.global_position) == Vector2i(3, 6), "Wrong chef spawn")
+	expect(board.world_to_cell(chef.global_position) == Vector2i(19, 8), "Wrong chef spawn")
 	expect(Vector2i(6, 6) in board.blocked_cells, "Raised planter X missing")
-	expect(board.supported_cells.size() == 2 and Vector2i(7, 4) in board.supported_cells
-		and Vector2i(7, 2) in board.supported_cells, "Wrong supported sockets")
+	expect(board.supported_cells.size() == 3 and Vector2i(7, 4) in board.supported_cells
+		and Vector2i(7, 2) in board.supported_cells and Vector2i(16, 9) in board.supported_cells, "Wrong supported sockets")
 	for collision in farm.find_children("*", "CollisionShape2D", true, false):
 		var ancestor := collision.get_parent()
 		var grouped := false
@@ -663,18 +878,25 @@ func run_tests() -> void:
 			grouped = grouped or ancestor.get_meta("_edit_group_", false)
 			ancestor = ancestor.get_parent()
 		expect(grouped, "Collision lost its scenery group: " + str(collision.get_path()))
+	test_farm_layout()
+	await test_practice_slab()
 	await test_cardinal_flips()
 	await test_flips_while_touching_slab()
 	await test_standing_rules()
 	await test_destinations()
 	await test_concurrency_pause_and_reset()
+	await test_outer_barriers()
+	await test_tomatoes_before_bridge()
+	await test_eight_flip_path()
+	await test_expanded_destination()
+	await test_tomato_collection()
+	# Collection tests exercise R; restore the solved sockets for removal tests.
 	await test_eight_flip_path()
 	await test_water_barriers_and_platform_removal()
 	await test_irrigation_and_socket_identities()
 	await test_flow_animation()
 	await test_irrigation_reset_during_flight()
 	await test_independent_irrigation_instances()
-	test_shortest_solution()
-	await test_village_regression()
+	await test_village_handoff()
 	print("Farm tests finished.")
 	quit(1 if failed else 0)

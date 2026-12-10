@@ -1,6 +1,5 @@
 extends Area2D
 
-#@onready var player:ChefPlayer = $"../../Chef"
 #gets walls
 @onready var seaweed045:Sprite2D = $"../Seaweed045/Sprite"
 @onready var seaweed046:Sprite2D = $"../Seaweed046/Sprite"

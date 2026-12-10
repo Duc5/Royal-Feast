@@ -1,9 +1,21 @@
 {
+  "alfie": [
+	"Looking for tomatoes? You've come to the right place. I grow the best ones around here!",
+	"I'd gladly give you some, but the flood last week washed away part of my bridge. Haven't been able to reach them since.",
+	"I've got some spare stone slabs lying around for the repairs, but they're too heavy for me to move.",
+	"That's quite a spatula you've got there. Think you could move this one? Give it a try.",
+    "If you can find a way across the pond, help yourself to as many tomatoes as you need."
+  ],
+  "alfie_repeat": [
+	"Give that stone slab a swing with your spatula!",
+	"Mind where you're standing. You'll want the slab to land in the right place.",
+    "Remember, you can press R to put the slabs back where they started."
+  ],
   "rowan": [
-	"Elder Rowan: The ingredients you seek are no ordinary harvest. Each belongs to a journey",
+	"Off to cook for the King, are you? Start at the tomato garden. Follow the lane north through the stone arch.",
   ],
   "rowan_repeat": [
-    "Elder Rowan: Good luck young man."
+    "The tomato garden is just beyond the stone arch, up the north lane."
   ],
   "bram": [
 	"Bram: When the forest won't give you a path, ask the trees.",
@@ -31,13 +43,26 @@
   ],
   "letter": [
 	"To the Esteemed Chef,",
-	"You have been selected to prepare the King's birthday feast but our pantry is terribly unprepared.",
-	"Find three extraordinary treasures. The Dewcrown Mushroom, the Skyfeather Egg, and the Cinderheart Pepper.",
-	"Return to the Royal Kitchen with all three ingredients.",
+	"The King requests a birthday feast, and he has asked for you by name.",
+	"Start at the tomato garden north of Bramblewick. Bring your spatula. The garden could use a chef's touch.",
   ],
   "ending": [
 	"The chef places the three legendary ingredients on the grand kitchen counter.",
 	"Steward Quill: What will you cook now?",
     "Chef: ...I probably should have thought about that."
-  ]
+  ],
+"spirit": [
+	"The Moon Spirit: What a hot day! I see you have also taken refuge in this cave.",
+	"The Moon Spirit: You wish to traverse the chasm? I want to help, but these sun stones burn too bright for my magic..."
+],
+"spirit_repeat": [
+	"The Moon Spirit: Turn these stones to moon. Only then will my magic answer."
+],
+"fisherman": [
+	"Fisherman: Hello there traveller what brings you to these parts",
+	"Chef: Hello! I am here in search of [ingredient]",
+	"Fisherman: The item you seek can be found in the lake, but first you will need to cross the river",
+	"Fisherman: You must be careful though, there are rumors of a dangerous force thats destroying the lands",
+]
+	
 }
