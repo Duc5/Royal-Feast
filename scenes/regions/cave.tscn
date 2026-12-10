@@ -1744,7 +1744,8 @@ position = Vector2(21, 566)
 script = ExtResource("6_lbgvn")
 kind = "ingredient"
 stable_id = "mushroom"
-display_name = "Ingredient"
+display_name = "Dewcrown Mushroom"
+description = "I need to solve the moonstone puzzle first"
 requires_flag = "cave_bridge"
 
 [node name="Sprite" type="Sprite2D" parent="Ingredient" unique_id=663835300]
