@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dbe87fvmtmpnk"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="chef"]
+[ext_resource type="PackedScene" path="res://scenes/regions/tutorial_farm.tscn" id="farm"]
+[ext_resource type="Script" uid="uid://s1ddiakubn1j" path="res://scripts/tests/tutorial_farm_test.gd" id="test"]
+
+[node name="TutorialFarmTest" type="Node2D" unique_id=1234261987]
+script = ExtResource("test")
+
+[node name="TutorialFarm" parent="." unique_id=910971536 instance=ExtResource("farm")]
+
+[node name="Chef" parent="." unique_id=1742996136 instance=ExtResource("chef")]
+z_index = 5
+position = Vector2(416, 464)

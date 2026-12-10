@@ -8,6 +8,7 @@ extends StaticBody2D
 var board: FlipBoard
 var moving: bool = false
 var elapsed: float = 0.0
+var is_platform: bool = false
 
 # World positions used to reserve the route and place the body at landing.
 var flip_start: Vector2
@@ -59,7 +60,7 @@ func receive_hit(
 		return
 
 	# For this first version the chef must be on the ground.
-	if chef.height > 0:
+	if chef.height > 0 or chef.dodge_time > 0:
 		return
 
 	if aim.is_zero_approx():
@@ -71,18 +72,16 @@ func receive_hit(
 	# The attack hitbox already provides the main range check.
 	# This extra check makes the receiver's own rules explicit.
 	if towards_slab.length() > 50.0:
+#		Too far
 		return
 
 	# Example: an eastward flip requires the chef to be west
 	# of the slab. Aiming east from its north side is rejected.
-	if cardinal_direction(towards_slab) != direction:
+	if not board.valid_standing_position(chef.global_position, self, direction):
 		return
-
-	if not board.request_flip(
-		self,
-		direction,
-		resting_body_size
-	):
+		
+#	Check if flip is illegal (obstructed, out of board,etc.)
+	if not board.request_flip(	self,direction,resting_body_size):
 		return
 
 	start_flip(direction)
@@ -106,8 +105,9 @@ func start_flip(direction: Vector2i) -> void:
 	sprite.animation = animation_for_direction(direction)
 	sprite.frame = 0
 
+#	Start and end global position
 	flip_start = global_position
-	flip_end = board.cell_to_world(board.get_slab_cell(self))
+	flip_end = board.cell_to_world(board.pending_destination)
 
 	var movement := flip_end - flip_start
 
@@ -117,6 +117,8 @@ func start_flip(direction: Vector2i) -> void:
 	var rectangle := collision.shape as RectangleShape2D
 	rectangle.size = resting_body_size + movement.abs()
 	collision.position = movement * 0.5
+	# Even a traversable platform reserves its whole swept area while tipping.
+	collision.set_deferred("disabled", false)
 
 #return the corresponding flip direction asset depending on the animation
 func animation_for_direction(direction: Vector2i) -> StringName:
@@ -141,13 +143,13 @@ func _physics_process(delta: float) -> void:
 	if State.controls_locked:
 		return
 
+	
 	elapsed = minf(elapsed + delta, flip_duration)
 	var progress := elapsed / flip_duration
 
-	# The existing movement timer also selects the sprite frame, so
-	# pauses and duration changes affect the whole flip together.
-	# Do not translate Visual as well: travel is baked into the frames.
+
 	var frame_count := sprite.sprite_frames.get_frame_count(sprite.animation)
+#	choose displaying frame depending on progress of flip
 	sprite.frame = mini(int(progress * frame_count), frame_count - 1)
 
 	if progress >= 1.0:
@@ -170,3 +172,27 @@ func finish_flip() -> void:
 	sprite.animation = &"idle"
 	sprite.frame = 0
 	moving = false
+	board.finish_flip(self)
+	collision.set_deferred("disabled", is_platform)
+
+
+func set_platform_mode(enabled: bool) -> void:
+	is_platform = enabled
+	if not moving: #only disable collision if not flipping
+		collision.set_deferred("disabled", enabled) #disable collision
+
+
+func reset_motion(world_position: Vector2) -> void:
+	moving = false
+	elapsed = 0.0
+	is_platform = false
+	global_position = world_position
+	flip_start = world_position
+	flip_end = world_position
+	var rectangle := collision.shape as RectangleShape2D
+	rectangle.size = resting_body_size
+	collision.position = Vector2.ZERO
+	collision.set_deferred("disabled", false)
+	visual.position = Vector2.ZERO
+	sprite.animation = &"idle"
+	sprite.frame = 0

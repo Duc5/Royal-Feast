@@ -10,14 +10,20 @@ signal travel_requested(region_id: String)
 signal ending_requested
 
 const SAVE_PATH: String = "user://royal_feast.json"
-const ITEMS: Array[String] = ["mushroom", "egg", "pepper"]
+const SAVE_VERSION := 2
+const ITEMS: Array[String] = ["tomato", "mushroom", "egg", "pepper"]
+
+#Store dimension of different regions
+const REGION_SIZES := {
+	"village": Vector2i(640, 512),
+	"tutorial_farm": Vector2i(960, 608),
+}
 var inventory: Array[String] = []
 var flags: Dictionary = {}
-var discovered: Dictionary = {}
 var conversations: Dictionary = {}
 var seed_value: int = 0
 var region_id: String = "village"
-var chef_position: Vector2 = Vector2(280, 500)
+var chef_position: Vector2 = Vector2.ZERO
 var controls_locked: bool = true
 var input_grace_frames: int = 0
 var has_rock: bool = false
@@ -31,7 +37,7 @@ func _ready() -> void:
 
 #Setting up input mapping each key to each action
 func setup_input() -> void:
-	var actions: Dictionary = {"left": KEY_A, "right": KEY_D, "up": KEY_W, "down": KEY_S, "interact": KEY_E, "dodge": KEY_SHIFT, "jump": KEY_SPACE, "hint": KEY_H, "map": KEY_M, "pause": KEY_ESCAPE}
+	var actions: Dictionary = {"left": KEY_A, "right": KEY_D, "up": KEY_W, "down": KEY_S, "interact": KEY_E, "dodge": KEY_SHIFT, "jump": KEY_SPACE, "pause": KEY_ESCAPE}
 #	Keyboard actions
 	for action: String in actions:
 		if not InputMap.has_action(action):
@@ -51,11 +57,10 @@ func setup_input() -> void:
 func reset() -> void:
 	inventory.clear()
 	flags.clear()
-	discovered.clear()
 	conversations.clear()
 	seed_value = int(Time.get_unix_time_from_system()) % 100000
 	region_id = "village"
-	chef_position = Vector2(280, 500)
+	chef_position = Vector2.ZERO
 	has_rock = false
 	changed.emit()
 
@@ -70,7 +75,13 @@ func collect(id: String) -> bool:
 	inventory.append(id)
 	changed.emit()
 	Sound.effect("collect")
-	notified.emit("Obtained — " + {"mushroom":"Dewcrown Mushroom", "egg":"Skyfeather Egg", "pepper":"Cinderheart Pepper"}[id])
+	var ingredient_names := {
+		"tomato": "Tomatoes",
+		"mushroom": "Dewcrown Mushroom",
+		"egg": "Skyfeather Egg",
+		"pepper": "Cinderheart Pepper"
+	}
+	notified.emit("Obtained — " + ingredient_names[id])
 	save_game()
 	return true
 
@@ -88,18 +99,9 @@ func talk(key: String, title: String) -> void:
 	dialogue_requested.emit(title, lines)
 	Sound.effect("talk")
 
-#Reveal region in minimap in a circle
-func reveal(pos: Vector2) -> void:
-	if not discovered.has(region_id):
-		discovered[region_id] = {}
-	var cell := Vector2i(pos / 16.0)
-	for y: int in range(-6, 7):
-		for x: int in range(-6, 7):
-			if x*x+y*y <= 36:
-				var c: Vector2i = cell + Vector2i(x,y)
-				if c.x >= 0 and c.y >= 0 and c.x < 60 and c.y < 48:
-					discovered[region_id][str(c.x)+","+str(c.y)] = true
-					
+#get region_size of current region
+func region_size() -> Vector2i:
+	return REGION_SIZES.get(region_id, Vector2i(960, 768))
 
 #Save game to local disk
 func save_game(path: String = SAVE_PATH) -> bool:
@@ -110,8 +112,8 @@ func save_game(path: String = SAVE_PATH) -> bool:
 	if region_id == "mountains" and safe_position.y > WindRules.CHASM_TOP and safe_position.y < WindRules.CHASM_BOTTOM:
 		safe_position = WindRules.CHECKPOINT
 		
-	var data: Dictionary = {"version":1, "inventory":inventory, 
-	"flags":flags, "discovered":discovered, 
+	var data: Dictionary = {"version": SAVE_VERSION, "inventory": inventory,
+	"flags":flags,
 	"conversations":conversations,
 	 "seed":seed_value, 
 	"region":region_id, 
@@ -131,7 +133,10 @@ func load_game(path: String = SAVE_PATH) -> bool:
 	if not FileAccess.file_exists(path):
 		return false
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not data is Dictionary or data.get("version",0) != 1:
+	if not data is Dictionary:
+		return false
+	var version: float = data.get("version", 0)
+	if version != 1 and version != SAVE_VERSION:
 		return false
 	inventory.clear()
 	
@@ -140,14 +145,16 @@ func load_game(path: String = SAVE_PATH) -> bool:
 		if str(id) in ITEMS and str(id) not in inventory:
 			inventory.append(str(id))
 	flags = data.get("flags",{})
-	discovered = data.get("discovered",{})
 	conversations = data.get("conversations",{})
 	seed_value = int(data.get("seed",0))
 	region_id = str(data.get("region","village"))
-	if region_id not in ["village","forest","mountains","volcano","kitchen"]:
+	if region_id not in ["village","tutorial_farm","forest","mountains","volcano","kitchen","cave","cave_outside","level_3_terrain"]:
 		region_id = "village"
-	var pos: Array = data.get("position",[280,500])
+	var pos: Array = data.get("position", [0, 0])
 	chef_position = Vector2(float(pos[0]), float(pos[1]))
+	# Old village coordinates refer to the previous layout.
+	if version == 1 and region_id == "village":
+		chef_position = Vector2.INF
 	if region_id == "mountains" and chef_position.y > WindRules.CHASM_TOP and chef_position.y < WindRules.CHASM_BOTTOM:
 		chef_position = WindRules.CHECKPOINT
 	has_rock = false

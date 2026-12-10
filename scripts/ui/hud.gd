@@ -2,7 +2,7 @@ extends Control
 
 signal new_game_requested
 signal continue_requested
-const REGION_NAMES: Dictionary = {"village":"Bramblewick Village","forest":"Riverwood Forest","mountains":"Whispering Peaks","volcano":"Emberfall Forge","kitchen":"The Royal Kitchen"}
+const REGION_NAMES: Dictionary = {"village":"Bramblewick Village","tutorial_farm":"Tomato Garden","forest":"Riverwood Forest","mountains":"Whispering Peaks","volcano":"Emberfall Forge","kitchen":"The Royal Kitchen","cave":"The Moon Cave","cave_outside":"Outside The Moon Cave","level_3_terrain":"Level 3"}
 var mode: String = "title":
 	set(value):
 		if mode != "none" and value == "none":
@@ -25,7 +25,6 @@ var quests: Array[IngredientData] = []
 @onready var screens: Dictionary = {
 	"title": $TitleScreen,
 	"dialogue": $DialogueScreen,
-	"map": $MapScreen,
 	"pause": $PauseScreen,
 	"ending": $EndingScreen
 }
@@ -86,8 +85,6 @@ func show_mode() -> void:
 		"title":
 			$TitleScreen/Panel/Content/Continue.visible = FileAccess.file_exists(State.SAVE_PATH)
 			$TitleScreen/Panel/Content/New.grab_focus()
-		"map":
-			$MapScreen/Panel/Content/Close.grab_focus()
 		"pause":
 			$PauseScreen/Panel/Content/Resume.grab_focus()
 		"ending":
@@ -135,16 +132,13 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("pause"):
 		if mode == "none": set_mode("pause")
-		elif mode in ["pause","map"]:
+		elif mode == "pause":
 			set_mode("none")
 		elif mode == "dialogue": 
 			advance()
 		get_viewport().set_input_as_handled()
 	elif mode == "dialogue" and (event.is_action_pressed("interact") or event.is_action_pressed("jump") or event.is_action_pressed("ui_accept")):
 		advance()
-		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("map") and mode in ["none","map"]:
-		set_mode("none" if mode == "map" else "map")
 		get_viewport().set_input_as_handled()
 	elif mode == "ending" and event.is_action_pressed("ui_accept"):
 		if ending_clock > 2: set_mode("title")
@@ -158,19 +152,17 @@ func perform(action: String) -> void:
 		"resume": set_mode("none")
 		"title": State.save_game(); set_mode("title")
 		"quit": State.save_game(); get_tree().quit()
-		"close": set_mode("none")
 
 
 func refresh_content() -> void:
 	var player: ChefPlayer = chef()
 	$HUDOverlay/TopBar/Content/Location/Region.text = REGION_NAMES[State.region_id]
-	$HUDOverlay/TopBar/Content/Count.text = "INGREDIENTS   %d / 3" % State.inventory.size()
-	$MapScreen/Panel/Content/Title.text = REGION_NAMES[State.region_id].to_upper()
+	$HUDOverlay/TopBar/Content/Count.text = "INGREDIENTS   %d / %d" % [State.inventory.size(), State.ITEMS.size()]
 	for i: int in range(3):
 		if player != null:
 			var heart := $HUDOverlay/Hearts.get_child(i) as TextureRect
 			heart.texture = full_heart if i < player.health.current else empty_heart
-		if i >= quests.size(): continue
+	for i: int in range(quests.size()):
 		var q: IngredientData = quests[i]
 		var icon := $HUDOverlay/TopBar/Content/Ingredients.get_child(i) as TextureRect
 		icon.texture = q.icon

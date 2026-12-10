@@ -1,0 +1,217 @@
+[gd_scene format=3 uid="uid://dre8iqcxri33m"]
+
+[ext_resource type="Script" uid="uid://bknkrslyeb7we" path="res://scripts/world/river_ripples.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ds6hvygwg186y" path="res://assets/game/environment/water_ripples.png" id="2"]
+[ext_resource type="Shader" uid="uid://bxlql1n5dwbq6" path="res://assets/game/environment/ripple_mask.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="RippleMask"]
+shader = ExtResource("3")
+
+[node name="RiverRipples2" type="Node2D" unique_id=367265034]
+modulate = Color(1, 1, 1, 0.35)
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Ripple00" type="Sprite2D" parent="." unique_id=1751328930]
+material = SubResource("RippleMask")
+position = Vector2(304, 531)
+texture = ExtResource("2")
+hframes = 4
+
+[node name="Ripple01" type="Sprite2D" parent="." unique_id=2097885342]
+material = SubResource("RippleMask")
+position = Vector2(65, 492)
+texture = ExtResource("2")
+hframes = 4
+frame = 1
+
+[node name="Ripple02" type="Sprite2D" parent="." unique_id=1390937485]
+material = SubResource("RippleMask")
+position = Vector2(148, 579)
+texture = ExtResource("2")
+hframes = 4
+frame = 2
+
+[node name="Ripple03" type="Sprite2D" parent="." unique_id=1327163159]
+material = SubResource("RippleMask")
+position = Vector2(298, 595)
+texture = ExtResource("2")
+hframes = 4
+frame = 3
+
+[node name="Ripple04" type="Sprite2D" parent="." unique_id=2004013512]
+material = SubResource("RippleMask")
+position = Vector2(209, 612)
+texture = ExtResource("2")
+hframes = 4
+
+[node name="Ripple05" type="Sprite2D" parent="." unique_id=691260903]
+material = SubResource("RippleMask")
+position = Vector2(52, 644)
+texture = ExtResource("2")
+hframes = 4
+frame = 1
+
+[node name="Ripple06" type="Sprite2D" parent="." unique_id=2032719307]
+material = SubResource("RippleMask")
+position = Vector2(372, 614)
+texture = ExtResource("2")
+hframes = 4
+frame = 2
+
+[node name="Ripple07" type="Sprite2D" parent="." unique_id=732532715]
+material = SubResource("RippleMask")
+position = Vector2(409, 570)
+texture = ExtResource("2")
+hframes = 4
+frame = 3
+
+[node name="Ripple08" type="Sprite2D" parent="." unique_id=1561891740]
+material = SubResource("RippleMask")
+position = Vector2(451, 496)
+texture = ExtResource("2")
+hframes = 4
+
+[node name="Ripple09" type="Sprite2D" parent="." unique_id=1629548302]
+material = SubResource("RippleMask")
+position = Vector2(490, 542)
+texture = ExtResource("2")
+hframes = 4
+frame = 1
+
+[node name="Ripple10" type="Sprite2D" parent="." unique_id=680630778]
+material = SubResource("RippleMask")
+position = Vector2(578, 569)
+texture = ExtResource("2")
+hframes = 4
+frame = 2
+
+[node name="Ripple11" type="Sprite2D" parent="." unique_id=571674836]
+material = SubResource("RippleMask")
+position = Vector2(534, 585)
+texture = ExtResource("2")
+hframes = 4
+frame = 3
+
+[node name="Ripple12" type="Sprite2D" parent="." unique_id=290731955]
+material = SubResource("RippleMask")
+position = Vector2(547, 497)
+texture = ExtResource("2")
+hframes = 4
+
+[node name="Ripple13" type="Sprite2D" parent="." unique_id=1375698327]
+material = SubResource("RippleMask")
+position = Vector2(591, 478)
+texture = ExtResource("2")
+hframes = 4
+frame = 1
+
+[node name="Ripple14" type="Sprite2D" parent="." unique_id=806665964]
+material = SubResource("RippleMask")
+position = Vector2(622, 530)
+texture = ExtResource("2")
+hframes = 4
+frame = 2
+
+[node name="Ripple15" type="Sprite2D" parent="." unique_id=436727088]
+material = SubResource("RippleMask")
+position = Vector2(691, 548)
+texture = ExtResource("2")
+hframes = 4
+frame = 3
+
+[node name="Ripple16" type="Sprite2D" parent="." unique_id=1174131547]
+material = SubResource("RippleMask")
+position = Vector2(653, 613)
+texture = ExtResource("2")
+hframes = 4
+
+[node name="Ripple17" type="Sprite2D" parent="." unique_id=63584492]
+material = SubResource("RippleMask")
+position = Vector2(657, 478)
+texture = ExtResource("2")
+hframes = 4
+frame = 1
+
+[node name="Ripple18" type="Sprite2D" parent="." unique_id=1324519265]
+material = SubResource("RippleMask")
+position = Vector2(743, 587)
+texture = ExtResource("2")
+hframes = 4
+frame = 2
+
+[node name="Ripple19" type="Sprite2D" parent="." unique_id=1960746915]
+material = SubResource("RippleMask")
+position = Vector2(735, 500)
+texture = ExtResource("2")
+hframes = 4
+frame = 3
+
+[node name="Ripple20" type="Sprite2D" parent="." unique_id=316224241]
+material = SubResource("RippleMask")
+position = Vector2(798, 495)
+texture = ExtResource("2")
+hframes = 4
+
+[node name="Ripple21" type="Sprite2D" parent="." unique_id=156480918]
+material = SubResource("RippleMask")
+position = Vector2(844, 550)
+texture = ExtResource("2")
+hframes = 4
+frame = 1
+
+[node name="Ripple22" type="Sprite2D" parent="." unique_id=378952116]
+material = SubResource("RippleMask")
+position = Vector2(864, 596)
+texture = ExtResource("2")
+hframes = 4
+frame = 2
+
+[node name="Ripple23" type="Sprite2D" parent="." unique_id=1833189030]
+material = SubResource("RippleMask")
+position = Vector2(872, 489)
+texture = ExtResource("2")
+hframes = 4
+frame = 3
+
+[node name="Ripple24" type="Sprite2D" parent="." unique_id=357078115]
+material = SubResource("RippleMask")
+position = Vector2(954, 464)
+scale = Vector2(0.74999845, 0.875)
+texture = ExtResource("2")
+hframes = 4
+
+[node name="Ripple25" type="Sprite2D" parent="." unique_id=422875047]
+material = SubResource("RippleMask")
+position = Vector2(929, 629)
+texture = ExtResource("2")
+hframes = 4
+frame = 1
+
+[node name="Ripple26" type="Sprite2D" parent="." unique_id=255267401]
+material = SubResource("RippleMask")
+position = Vector2(185, 543)
+texture = ExtResource("2")
+hframes = 4
+frame = 2
+
+[node name="Ripple27" type="Sprite2D" parent="." unique_id=2066105282]
+material = SubResource("RippleMask")
+position = Vector2(102, 543)
+texture = ExtResource("2")
+hframes = 4
+frame = 3
+
+[node name="Ripple28" type="Sprite2D" parent="." unique_id=351866584]
+material = SubResource("RippleMask")
+position = Vector2(359, 498)
+texture = ExtResource("2")
+hframes = 4
+
+[node name="Ripple29" type="Sprite2D" parent="." unique_id=1067784375]
+material = SubResource("RippleMask")
+position = Vector2(196, 479)
+scale = Vector2(0.74999964, 1)
+texture = ExtResource("2")
+hframes = 4
+frame = 1

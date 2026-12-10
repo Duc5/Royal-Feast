@@ -1,0 +1,97 @@
+Royal Feast - Irrigation Garden Graphics
+
+REUSED ARTWORK
+Ninja Adventure by Pixel-boy and AAA.
+Pack: https://pixel-boy.itch.io/ninja-adventure-asset-pack
+Licence: CC0 1.0 Universal.
+Original licence: assets/source/ninja_adventure/LICENSE.txt
+Original credits: assets/source/ninja_adventure/README.md
+
+Unmodified imported textures used by the garden graphics resources:
+- assets/game/floor.png: paths, cultivated soil, grass, stone banks and water.
+- assets/game/house.png: timber fences, entrance posts/sign and hut artwork.
+- assets/game/nature.png: leafy hedge sections.
+assets/game/environment/water_ripples.png supplies four imported frames for
+the combined horizontal water animation. An editor-configured AnimationPlayer
+cycles four tile sets on one TileMapLayer, using the original frame crops.
+The garden does not use the river-specific animation controller.
+The preview includes the existing slab for scale only; its source texture,
+SpriteFrames and scripts are unchanged.
+
+GARDEN-SPECIFIC RASTER ARTWORK
+The following images were prepared for this project. They are not part of
+Ninja Adventure and are not represented as covered by that pack's CC0 licence.
+Native output uses hard alpha, nearest-neighbour sizing and colours sampled
+from the existing environment textures. No runtime drawing is required.
+
+raised_vegetable_bed.png - 64 x 64. One timber-edged cultivated bed; four
+16px tiles wide and high, matching the two-by-two logical-cell crop beds.
+tomato_vines.png - 96 x 48. Three 32 x 48 frames, left to right: ripe,
+picked, immature. Align the bottom of each frame with its planting position.
+raised_herb_planter.png - 32 x 32. Heavy raised stone planter for X at (6,6).
+compost_bin.png - 32 x 32. Solid timber compost bin.
+supported_sockets.png - 64 x 32. Two 32 x 32 frames: irrigation chamber,
+then broken bridge socket. Neither includes a slab or a traversable cover.
+stone_trough.png - 64 x 32. Two 32 x 32 frames: filled, then empty.
+irrigation_channels.png - 128 x 64. Eight columns and four rows of 16px
+tiles. Rows 0-1 are wet; rows 2-3 are corresponding dry variants.
+Column order within each pair of rows:
+  Row 0: NS, EW, NE, NW, SE, SW, NES, NEW.
+  Row 1: NSW, ESW, NESW, N end, E end, S end, W end, NS culvert.
+Directions describe open connections. Dry counterparts use the same order.
+
+GRAPHICS RESOURCES
+terrain.tres: named 16px ground, bank, reservoir and channel atlas entries.
+props.tres: named multi-tile prop entries and reused fence/hedge/hut art.
+The TileSet custom field asset_name is an editor label, not a gameplay rule.
+No physics, navigation, puzzle state or scene behaviour is supplied here.
+The hut texture includes its roof silhouette. Its visible outline must not
+be treated as the logical collision footprint when building the region.
+
+asset_preview.png is a labelled viewing sheet, not gameplay scenery.
+It shows enlarged native sprites and representative unmodified pack art.
+
+IMPORT AND USE
+Keep lossless texture import, no mipmaps, and nearest texture filtering.
+Environment tiles remain 16px; puzzle cells remain 32px.
+Use ordinary Sprite2D / TileMapLayer art in the later region scene.
+pipe_tiles.tres configures the connected water network from the existing sheet.
+Its 4px placement grid supports full 16px tiles and 8px connector crops without
+resizing the source artwork. Source 0 contains the full tiles; sources 1/2 are
+wet/dry short horizontal connectors, 3/4 covered vertical connectors and 5/6
+open vertical connectors. Full-tile dry counterparts are two atlas rows lower.
+The puzzle still uses 32px cells.
+
+VerticalPipe is one TileMapLayer and stays wet. HorizontalPipe contains matched
+Wet and Dry layers, one WaterAnimation layer and one AnimationPlayer. The feed
+runs west from the gate past the trough, down beside the fields, then into a
+left-hand spine with three crop-row branches. Every branch switches wet/dry
+and animation playback together; no runtime texture cropping is required.
+TrenchCollisions belongs to HorizontalPipe so the artwork and collision move
+together. Crop-row trenches retain their banks/collision when dry. The covered
+feed beside the required standing cells stays walkable.
+
+WORKING FARM LAYOUT
+Room: 960 x 608, with a 32px bottom extension for the final row channel.
+VegetableFields: 5 columns x 3 rows of existing 64px raised beds. Centres begin
+at (80,384), with spacing (72,80): 8px between columns and 16px between rows.
+The existing puzzle crop bed is the top-right bed, at its original (368,384).
+The row channels are centred at Y=424,504,584; the left feed is at X=40.
+The pond replaces the northern fence and extends to both room edges. Its
+collision excludes the existing bridge gap, which retains its own blocker.
+Three grouped tomato beds expand the destination. Five former terrace-boundary
+cells are opened for the destination; four newly planted cells are blocked.
+StorageCompound replaces the right fence with buildings and grouped produce
+stacks. StartingArea contains small beds and props around the open approach.
+There are no bottom-right orchard trees. Existing native-size source textures
+are reused; no new PNG artwork is introduced by this redesign.
+
+IRRIGATION AUDIO
+irrigation_flow.wav: Waterflow Sound by TyberiusGames, CC0 1.0 Universal.
+Source: https://opengameart.org/content/waterflow-sound
+Original recording: https://opengameart.org/sites/default/files/waterflow.mp3
+Licence: https://creativecommons.org/publicdomain/zero/1.0/
+Prepared as mono 44.1 kHz, 16-bit PCM. Trimmed 0.15 seconds from each end,
+removed DC offset, normalised peak to 0.8 and crossfaded 0.3 seconds at the
+loop seam. Resulting loop is approximately 5.069 seconds, played quietly
+from the chamber. This is a recorded water effect, not part of Ninja Adventure.
