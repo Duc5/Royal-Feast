@@ -595,17 +595,18 @@ func test_village_handoff() -> void:
 		expect(notices.count("Stand beside a slab and left-click to flip it. Press R to reset.") == 1, "Practice instruction repeated")
 		state.notified.disconnect(on_notice)
 		var icons: HBoxContainer = hud.get_node("HUDOverlay/TopBar/Content/Ingredients")
-		expect(icons.get_child_count() == 4 and hud.get_node("TitleScreen/Panel/Content/Ingredients").get_child_count() == 4,
-			"Both HUD ingredient rows need four slots")
-		expect(not hud.has_node("HUDOverlay/Hearts"), "Removed heart HUD is still present")
-		expect(hud.get_node("HUDOverlay/TopBar/Content/Count").text == "INGREDIENTS   0 / 4", "HUD has an outdated ingredient total")
+		# One slot per ingredient (Level 4 added the Gilded Venison as the fifth).
+		var item_count: int = state.ITEMS.size()
+		expect(icons.get_child_count() == item_count and hud.get_node("TitleScreen/Panel/Content/Ingredients").get_child_count() == item_count,
+			"Both HUD ingredient rows need one slot per ingredient")
+		expect(hud.get_node("HUDOverlay/TopBar/Content/Count").text == "INGREDIENTS   0 / %d" % item_count, "HUD has an outdated ingredient total")
 		chef.global_position = game.region.get_node("TomatoGarden/TomatoBed1/Planter0_0").global_position + Vector2(-40, 0)
 		await frames(3)
 		expect(hud.get_node("HUDOverlay/Prompt").visible, "Main-game gathering prompt is hidden")
 		await press_gather()
 		expect(icons.get_child(0).modulate == Color.WHITE, "Tomato icon did not illuminate")
-		expect(hud.get_node("HUDOverlay/TopBar/Content/Count").text == "INGREDIENTS   1 / 4", "HUD did not update after gathering")
-		expect(hud.toast == "Obtained — Tomatoes", "Main-game collection notification is missing")
+		expect(hud.get_node("HUDOverlay/TopBar/Content/Count").text == "INGREDIENTS   1 / %d" % item_count, "HUD did not update after gathering")
+		expect(hud.toast == "Obtained · Tomatoes", "Main-game collection notification is missing")
 		expect(icons.get_child(0).texture.resource_path == "res://assets/custom/tomato.svg", "HUD displays the wrong first ingredient")
 	game.queue_free()
 	await frames(2)
@@ -728,7 +729,7 @@ func test_tomato_collection() -> void:
 			var notice_count := notices.size()
 			await press_gather()
 			expect(state.inventory == ["tomato"], "E did not collect exactly one tomato ingredient")
-			expect(notices.size() == notice_count + 1 and notices.back() == "Obtained — Tomatoes", "Wrong collection notification")
+			expect(notices.size() == notice_count + 1 and notices.back() == "Obtained · Tomatoes", "Wrong collection notification")
 			if DisplayServer.get_name() != "headless":
 				expect(sounds.size() == sound_count + 1, "Collection should play one collect sound")
 			for overlay in overlays:

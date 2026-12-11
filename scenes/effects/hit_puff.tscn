@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/hit_puff.gd" id="1"]
+
+[sub_resource type="Gradient" id="dust"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.95, 0.88, 0.72, 0.9, 0.78, 0.68, 0.52, 0.6, 0.6, 0.52, 0.4, 0)
+
+[node name="HitPuff" type="CPUParticles2D"]
+z_index = 20
+emitting = false
+amount = 10
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 3.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 55.0
+damping_min = 80.0
+damping_max = 120.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color_ramp = SubResource("dust")
+script = ExtResource("1")

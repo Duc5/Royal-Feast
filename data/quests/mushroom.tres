@@ -8,5 +8,5 @@ script = ExtResource("1")
 stable_id = "mushroom"
 display_name = "Dewcrown Mushroom"
 region_id = "cave"
-clue = "\"The Moon Spirit's magic can restore the bridge across the chasm.\""
+clue = "Ask the Moon Spirit in the cave how to bridge the chasm."
 icon = ExtResource("2")

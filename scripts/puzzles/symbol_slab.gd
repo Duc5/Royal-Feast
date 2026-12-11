@@ -8,12 +8,15 @@ var is_sun: bool = true # track the state of our slab
 @onready var sun_slab: Sprite2D = $Visual/SunSlab
 @onready var moon_slab: Sprite2D = $Visual/MoonSlab
 
-var manager: Slab_Manager # import puzzle logic manager
+# whatever parent runs the puzzle. the cave uses Slab_Manager, the volcano uses
+# MoonStoneChain, both just need an each_flip(index) function
+var manager: Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	is_sun = starts_sun
-	manager = get_parent() as Slab_Manager
+	if get_parent().has_method("each_flip"):
+		manager = get_parent()
 	update_face()
 
 

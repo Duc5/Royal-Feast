@@ -78,13 +78,34 @@ func receive_hit(
 	# Example: an eastward flip requires the chef to be west
 	# of the slab. Aiming east from its north side is rejected.
 	if not board.valid_standing_position(chef.global_position, self, direction):
+		# playtesters kept swinging from the side and thinking the slab was
+		# stuck, so say what's wrong instead of doing nothing. the swing hits
+		# every slab nearby, so only the one you're actually aiming at says it
+		if cardinal_direction(towards_slab) == direction:
+			refuse("Stand right behind it to push it that way.")
 		return
 		
 #	Check if flip is illegal (obstructed, out of board,etc.)
 	if not board.request_flip(	self,direction,resting_body_size):
+		refuse("It won't budge that way, something's in the way.")
 		return
 
 	start_flip(direction)
+
+
+# a little wiggle and a hint when a hit doesn't move the slab. the hint only
+# shows every couple of seconds so mashing the spatula doesn't spam it
+static var last_hint_time := -10.0
+
+func refuse(hint: String) -> void:
+	var wiggle := create_tween()
+	wiggle.tween_property(visual, "position:x", 2.0, 0.04)
+	wiggle.tween_property(visual, "position:x", -2.0, 0.08)
+	wiggle.tween_property(visual, "position:x", 0.0, 0.04)
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - last_hint_time > 2.0:
+		last_hint_time = now
+		State.notified.emit(hint)
 
 
 func cardinal_direction(vector: Vector2) -> Vector2i:

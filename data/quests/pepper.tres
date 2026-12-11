@@ -6,5 +6,5 @@ script = ExtResource("1")
 stable_id = "pepper"
 display_name = "Cinderheart Pepper"
 region_id = "volcano"
-clue = "Flint says the forge wakes when fire is returned."
+clue = "Cross the lava and wake the forge to reach the Cinderheart Pepper."
 icon = ExtResource("2")

@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/mirror_stone.tscn" id="1_mirror"]
+[ext_resource type="Script" path="res://scripts/puzzles/forge_stone.gd" id="2_forge"]
+
+; Vik's MirrorStone with the forge script on top (different save flag and tint).
+[node name="ForgeStone" instance=ExtResource("1_mirror")]
+script = ExtResource("2_forge")

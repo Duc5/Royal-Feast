@@ -11,6 +11,9 @@ extends Node2D
 @export var destination: String = ""
 @export var requires_flag: String = ""
 @export var requires_item: String = ""
+# lets a gate open without its item if this flag is set instead, so sparing
+# the stag still lets you through to the forge even with no venison
+@export var or_flag: String = ""
 @export var extra_reach: float = 0.0
 var selected: bool = false
 
@@ -45,7 +48,6 @@ func prompt() -> String:
 	if kind == "npc": return "E  Talk · " + display_name
 	if kind == "gate": return "E  Travel · " + display_name
 	if kind == "ingredient": return "E  Gather · " + display_name
-	if kind == "rock": return "E  Pick up a stone"
 	if kind == "counter": return "E  Present ingredients"
 	return "E  " + display_name
 
@@ -60,24 +62,9 @@ func highlight(value: bool) -> void:
 func interact(_actor: Node2D) -> void:
 	match kind:
 		"npc":
-			# each of these three villagers sends you after one ingredient,
-			# so once you've got theirs they say something different
-			var item: String = {"bram":"mushroom","mira":"egg","flint":"pepper"}.get(stable_id,"")
-			if item in State.inventory:
-				var after: String = {
-					"bram": "Bram: That's the Dewcrown! Keep it somewhere dry. And if the forestry guild asks about that tree, you never saw me.",
-					"mira": "Mira: A Skyfeather Egg, and not a single crack in it. So the wind really did carry you over the chasm? I've never been brave enough to try.",
-					"flint": "Flint: IS THAT THE CINDERHEART PEPPER?! Careful, don't squeeze it. Tell the King I've got ideas for a new royal weapon.",
-				}[stable_id]
-				State.dialogue_requested.emit(display_name,[after])
-			# rowan and quill get special lines once the chef has everything,
-			# nudging them back towards the castle kitchen
-			elif stable_id == "rowan" and State.all_collected():
-				State.dialogue_requested.emit(display_name, ["All three? I haven't seen a haul like that since the Great Turnip Expedition. Don't ask about the turnips. Go on, the kitchen's waiting!"])
-			elif stable_id == "quill" and State.all_collected():
-				State.dialogue_requested.emit(display_name, ["By the King's golden cutlery, you actually did it! Put all three on the preparation counter."])
-			else:
-				State.talk(stable_id,display_name)
+			# the old prototype villagers (bram, mira, quill) had extra lines
+			# once you'd got their ingredient, they went with the cut regions
+			State.talk(stable_id,display_name)
 		"letter":
 			# reading the royal invitation is what kicks the quest off,
 			# so we save straight away
@@ -85,7 +72,7 @@ func interact(_actor: Node2D) -> void:
 			State.talk("letter","The Royal Invitation")
 			State.save_game()
 		"gate":
-			if requires_item != "" and requires_item not in State.inventory:
+			if requires_item != "" and requires_item not in State.inventory and not State.flags.get(or_flag, false):
 				State.notified.emit(description)
 				return
 			State.travel_requested.emit(destination)
@@ -96,8 +83,6 @@ func interact(_actor: Node2D) -> void:
 				State.dialogue_requested.emit(display_name,[description])
 			else:
 				State.collect(stable_id)
-		"rock":
-			State.has_rock = true
 		"counter":
 			if State.all_collected():
 				State.ending_requested.emit()

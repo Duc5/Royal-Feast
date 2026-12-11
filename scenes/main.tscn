@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ov8p8hwu17y7"]
 
 [ext_resource type="Script" uid="uid://ddai6b7l7bgcf" path="res://scripts/world/main.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://bcucil8a51vxr" path="res://scenes/player/player.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://wt7hijqs3t1c" path="res://scenes/ui/hud.tscn" id="3"]
 
 [node name="RoyalFeast" type="Node2D" unique_id=1908455419]
