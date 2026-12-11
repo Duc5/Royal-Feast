@@ -17,45 +17,58 @@
   "rowan_repeat": [
     "The tomato garden is just beyond the stone arch, up the north lane."
   ],
-  "bram": [
-	"Bram: When the forest won't give you a path, ask the trees.",
-  ],
-  "bram_repeat": [
-	"Bram: That tree by the river has seen better days.",
-  ],
-  "mira": [
-	"Mira: Bring something you can throw. It's better to lose a stone than find out what happens when you jump.",
-  ],
-  "mira_repeat": [
-    "Mira: The mountains leave clues for those patient enough."
-  ],
-  "flint": [
-	"Flint: The furnace doors only opened when the ancient switches were fed the flame they once released.",
-  ],
-  "flint_repeat": [
-    "Flint: Good luck."
-  ],
-  "quill": [
-	"Steward Quill: The royal pantry is still missing its most important ingredients.",
-  ],
-  "quill_repeat": [
-	"Steward Quill: Let me see... Your list is not quite complete.",
-  ],
   "letter": [
 	"To the Esteemed Chef,",
 	"The King requests a birthday feast, and he has asked for you by name.",
 	"Start at the tomato garden north of Bramblewick. Bring your spatula. The garden could use a chef's touch.",
   ],
   "ending": [
-	"The chef places the three legendary ingredients on the grand kitchen counter.",
+	"The chef places the legendary ingredients on the grand kitchen counter.",
 	"Steward Quill: What will you cook now?",
     "Chef: ...I probably should have thought about that."
   ],
 "spirit": [
 	"The Moon Spirit: What a hot day! I see you have also taken refuge in this cave.",
-	"The Moon Spirit: You wish to traverse the chasm? I want to help, but these sun stones burn too bright for my magic..."
+	"The Moon Spirit: You wish to traverse the chasm? I want to help, but these sun stones burn too bright for my magic...",
+	"The Moon Spirit: Each stone is bound to others. Strike one and watch where its light leaps, those turn with it. (R sets them back.)"
 ],
 "spirit_repeat": [
-	"The Moon Spirit: Turn these stones to moon. Only then will my magic answer."
+	"The Moon Spirit: Turn these stones to moon. Only then will my magic answer.",
+	"The Moon Spirit: Strike one and watch where its light leaps. Those stones are bound to it. (R sets them back.)"
+],
+"wren": ["Wren: Shh. You're on Keeper ground, chef.", "Wren: We hang those lanterns so the Gilded Stag can find his way home.", "Wren: Pale stones bend the light one way, dark stones the other.", "Wren: Wherever stray light lands, the forest withers. Walk softly."],
+"wren_repeat": ["Wren: Pale stones bend the light one way, dark stones the other. Look at the tile before you roll."],
+"wren_hint_1": ["Wren: Start from the well, not the lantern. Which way must the light come in?", "Wren: Not every stone is there to bend the light. One of them is just in its way.", "Wren: And the long ones can't all go home in one go. Bring them back a step at a time."],
+"wren_hint_2": ["Wren: The stone by my tree moves last. Move it early and the light goes astray."],
+"wren_after_kill": ["Wren: The lanterns won't light any more."],
+"spirit_forest": ["The Moon Spirit: Chef! You turned my stones to moon in the cave. I haven't forgotten.", "The Moon Spirit: You saw my light leap between those stones. Here it travels further.", "The Moon Spirit: These crystals roll like the slabs in the garden, and like my stones each one shows a face. The face is what turns the light.", "The Moon Spirit: The stag that drinks from this well is older than your King's crown.", "The Moon Spirit: Light his way and he will come to you. He trusts the light."],
+"spirit_forest_repeat": ["The Moon Spirit: Light his way and he will come to you. He trusts the light."],
+"spirit_solved_clean": ["The Moon Spirit: You lit his way home, chef, and not one leaf was burned. He trusts you."],
+"spirit_solved_scarred": ["The Moon Spirit: You lit his way home, chef... and {groves} paid for it.", "The Moon Spirit: He trusts you anyway. He trusts the light."],
+"spirit_after_kill": ["The Moon Spirit: ...Go, chef. Your King is waiting for his feast."],
+"chef_kill": ["Chef: ...The King did ask for something legendary."],
+"chef_spare": ["Chef: Not today.", "The Moon Spirit: Then he will remember you, chef."],
+"flint_volcano": ["Flint: Chef! Didn't think you'd make it up here. That pepper's in the forge vault, past the lava.", "Flint: Everything you picked up on the way here, you'll need all at once. Slabs, sun and moon stones, light. Up here they all push on each other.", "Flint: All that lava's coming from somewhere. Find where it starts."],
+"flint_repeat": ["Flint: Lava cools when its source is blocked."],
+"flint_hint_2": ["Flint: The crust won't last once that slab comes out. The moon stones hold the cold, get all four showing the moon."],
+"flint_hint_3": ["Flint: Hit A first, then look at what is left."],
+"flint_plate": ["Flint: Stones are cold, so the crust will hold without anything plugging it.", "Flint: Old smiths never put locks on their forges. Just something too heavy for one person to work."],
+"flint_forge": ["Flint: The furnace wants the lantern's fire. Same trick as the moon tiles in the forest: pale tiles bend it one way, dark the other."],
+"flint_hint_4": ["Flint: Start from the furnace on the east wall and work back. Get the top stone ready before the fire climbs, and leave the stone by the lantern for last, or you'll burn the place down."],
+"flint_done": ["Flint: Furnace is roaring. Grab that pepper and let's get out of here, the mountain's been grumbling all day."],
+"eruption_cutscene": ["The pepper came loose, and the mountain woke up.", "Fire poured down the slopes, and Bramblewick was buried under the ash."],
+"eruption_cutscene_killed": ["The Moon Spirit watched from the dark forest and did nothing. You had taken its stag."],
+"eruption_cutscene_spared": ["The Moon Spirit led the villagers up into the hills before the ash came down. It remembered the stag you spared."],
+"eruption_cutscene_marks": ["The {marks} you left on the way up were buried along with everything else."],
+"eruption_cutscene_clean": ["You had left the forest and the forge just as you found them. The mountain didn't care."],
+"eruption_cutscene_end": ["Far away in the castle, the King still had his feast.", "He said it was the finest pepper he had ever tasted.", "The End"],
+"fisherman": [
+	"Fisherman: Hello there, traveller. What brings you to these parts?",
+	"Chef: Hello! I am looking for ingredients for the King's feast.",
+	"Fisherman: The item you seek can be found in the lake, but first you will need to cross the river.",
+	"Fisherman: You must be careful though, there are rumours of a dangerous force that's destroying the land.",
+	"Fisherman: See those old stone slabs? Give one a whack with that spatula and it'll flip over.",
+	"Fisherman: Flip a slab onto one of the round orange plates and the weed nearby sinks out of your way. Take it off and the weed comes back.",
+	"Fisherman: If a slab gets wedged in a corner, press R. The slabs wash back to where they started, and so do you. Once you're over the river, R only resets the maze. Z takes back your last flip."
 ]
 }

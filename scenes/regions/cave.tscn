@@ -13,6 +13,7 @@
 [ext_resource type="FontFile" uid="uid://be231qortbrmm" path="res://assets/game/font.ttf" id="8_yvalg"]
 [ext_resource type="Script" uid="uid://ccvlnlcppopmv" path="res://scripts/puzzles/earthquake.gd" id="11_nrnpb"]
 [ext_resource type="AudioStream" uid="uid://btludkaf43wvl" path="res://assets/game/rumble.wav" id="13_lbgvn"]
+[ext_resource type="Script" path="res://scripts/puzzles/guess_cost.gd" id="s_guess_cost"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vg56g"]
 texture = ExtResource("2_qrwdb")
@@ -1762,6 +1763,12 @@ monitoring = false
 [node name="Shape" type="CollisionShape2D" parent="Ingredient/DamageReceiver" unique_id=324700638]
 shape = SubResource("hit")
 
+; last playtest: hits past the first 10 crack the stone you hit, so guessing
+; costs a mark like level 4's scars
+[node name="GuessCost" type="Node" parent="." node_paths=PackedStringArray("puzzle")]
+script = ExtResource("s_guess_cost")
+puzzle = NodePath("../SlabManager")
+
 [node name="SlabManager" type="Node2D" parent="." unique_id=1355406253]
 position = Vector2(289, -24)
 script = ExtResource("3_4rfkg")
@@ -1784,6 +1791,71 @@ index = 3
 [node name="Slab5" parent="SlabManager" unique_id=1438395474 instance=ExtResource("4_nrnpb")]
 position = Vector2(622, 272)
 index = 4
+
+[node name="Number1" type="Label" parent="SlabManager"]
+offset_left = 404.0
+offset_top = 240.0
+offset_right = 416.0
+offset_bottom = 250.0
+theme_override_colors/font_color = Color(0.9490196, 0.8745098, 0.6745098, 1)
+theme_override_colors/font_shadow_color = Color(0.1882353, 0.21960784, 0.28627452, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("8_yvalg")
+theme_override_font_sizes/font_size = 8
+text = "1"
+horizontal_alignment = 1
+
+[node name="Number2" type="Label" parent="SlabManager"]
+offset_left = 454.0
+offset_top = 287.0
+offset_right = 466.0
+offset_bottom = 297.0
+theme_override_colors/font_color = Color(0.9490196, 0.8745098, 0.6745098, 1)
+theme_override_colors/font_shadow_color = Color(0.1882353, 0.21960784, 0.28627452, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("8_yvalg")
+theme_override_font_sizes/font_size = 8
+text = "2"
+horizontal_alignment = 1
+
+[node name="Number3" type="Label" parent="SlabManager"]
+offset_left = 512.0
+offset_top = 241.0
+offset_right = 524.0
+offset_bottom = 251.0
+theme_override_colors/font_color = Color(0.9490196, 0.8745098, 0.6745098, 1)
+theme_override_colors/font_shadow_color = Color(0.1882353, 0.21960784, 0.28627452, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("8_yvalg")
+theme_override_font_sizes/font_size = 8
+text = "3"
+horizontal_alignment = 1
+
+[node name="Number4" type="Label" parent="SlabManager"]
+offset_left = 564.0
+offset_top = 288.0
+offset_right = 576.0
+offset_bottom = 298.0
+theme_override_colors/font_color = Color(0.9490196, 0.8745098, 0.6745098, 1)
+theme_override_colors/font_shadow_color = Color(0.1882353, 0.21960784, 0.28627452, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("8_yvalg")
+theme_override_font_sizes/font_size = 8
+text = "4"
+horizontal_alignment = 1
+
+[node name="Number5" type="Label" parent="SlabManager"]
+offset_left = 616.0
+offset_top = 242.0
+offset_right = 628.0
+offset_bottom = 252.0
+theme_override_colors/font_color = Color(0.9490196, 0.8745098, 0.6745098, 1)
+theme_override_colors/font_shadow_color = Color(0.1882353, 0.21960784, 0.28627452, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("8_yvalg")
+theme_override_font_sizes/font_size = 8
+text = "5"
+horizontal_alignment = 1
 
 [node name="MoonSpirit" type="Node2D" parent="." unique_id=215910288]
 position = Vector2(694, 518)
@@ -1809,17 +1881,17 @@ monitoring = false
 shape = SubResource("CircleShape2D_p822y")
 
 [node name="_Label_297" type="Label" parent="MoonSpirit" unique_id=1344377680]
-offset_left = -34.0
+offset_left = -50.0
 offset_top = -36.0
-offset_right = 35.0
+offset_right = 50.0
 offset_bottom = -11.0
 theme_override_colors/font_color = Color(0.9490196, 0.8745098, 0.6745098, 1)
 theme_override_colors/font_shadow_color = Color(0.1882353, 0.21960784, 0.28627452, 1)
 theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("8_yvalg")
 theme_override_font_sizes/font_size = 8
-text = "The Moon Spirit
-"
+text = "The  Moon  Spirit"
+horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Earthquake" type="Node2D" parent="." unique_id=1222239158]
@@ -1837,7 +1909,7 @@ position = Vector2(926, 562)
 script = ExtResource("6_lbgvn")
 kind = "gate"
 stable_id = "gate"
-display_name = "Cabe Exterior  v"
+display_name = "Cave Exterior (south)"
 destination = "cave_outside"
 extra_reach = 6.0
 

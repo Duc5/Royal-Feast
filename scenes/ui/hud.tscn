@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://wt7hijqs3t1c"]
 
 [ext_resource type="Script" uid="uid://cxekd3tyye8a8" path="res://scripts/ui/hud.gd" id="hud"]
-[ext_resource type="Texture2D" uid="uid://yhcf6xe1y60x" path="res://assets/custom/rock.svg" id="stone"]
 [ext_resource type="Theme" uid="uid://ddffo522eiqi" path="res://assets/game/ui/royal_feast_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/ui/guide.gd" id="guide"]
+[ext_resource type="Shader" path="res://assets/game/ui/colour_filter.gdshader" id="colour_shader"]
 
 [sub_resource type="Animation" id="reveal"]
 resource_name = "reveal"
@@ -19,6 +20,39 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(0.025, 0.04, 0.07, 0), Color(0.025, 0.04, 0.07, 1)]
 }
+
+; last playtest: popups covered too much of the map. the toast, the prompt
+; and the dialogue box use this thinner, see-through panel instead of the
+; theme's solid one
+[sub_resource type="ShaderMaterial" id="colour_material"]
+shader = ExtResource("colour_shader")
+shader_parameter/mode = 0
+
+[sub_resource type="StyleBoxFlat" id="light_panel"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.11, 0.18, 0.21, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7, 0.58, 0.37, 0.7)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="dialogue_panel"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11, 0.18, 0.21, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7, 0.58, 0.37, 1)
+anti_aliasing = false
 
 [sub_resource type="AnimationLibrary" id="ending_library"]
 _data = {
@@ -80,7 +114,7 @@ text = "Bramblewick Village"
 [node name="Count" type="Label" parent="Canvas/HUDOverlay/TopBar/Content" unique_id=906493973]
 layout_mode = 2
 theme_override_font_sizes/font_size = 8
-text = "ROYAL INGREDIENTS   0 / 3"
+text = "ROYAL INGREDIENTS   0 / 5"
 vertical_alignment = 1
 
 [node name="Ingredients" type="HBoxContainer" parent="Canvas/HUDOverlay/TopBar/Content" unique_id=1715568504]
@@ -116,6 +150,40 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Item4" type="TextureRect" parent="Canvas/HUDOverlay/TopBar/Content/Ingredients"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+; z_index so the arrow draws over the toast, it used to sit right under the
+; "Arrived" popup when it pointed up (level 2's moon stones)
+[node name="Guide" type="Control" parent="Canvas/HUDOverlay"]
+z_index = 5
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("guide")
+
+; simulated playtest: at size 7 with only a shadow the objective got lost
+; over busy art (the farm's pipes ran straight through it). it sits on the
+; same see-through panel as the popups now, sized to the text, where the
+; hearts used to be (they went with the cut enemies)
+[node name="Objective" type="Label" parent="Canvas/HUDOverlay/Guide"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 46.0
+offset_right = 14.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("light_panel")
+
 [node name="BottomBar" type="PanelContainer" parent="Canvas/HUDOverlay" unique_id=1195934102]
 layout_mode = 0
 offset_left = 6.0
@@ -127,41 +195,21 @@ mouse_filter = 2
 [node name="Text" type="Label" parent="Canvas/HUDOverlay/BottomBar" unique_id=829594600]
 layout_mode = 2
 theme_override_font_sizes/font_size = 7
-text = "WASD Move  Left Click Whack  Shift Dodge  Space Jump  E Use  Esc Pause"
+text = "WASD Move  Left Click Whack  E Use  Esc Pause"
 horizontal_alignment = 1
-
-[node name="Stone" type="HBoxContainer" parent="Canvas/HUDOverlay" unique_id=1377470905]
-layout_mode = 0
-offset_left = 14.0
-offset_top = 64.0
-offset_right = 254.0
-offset_bottom = 84.0
-mouse_filter = 2
-
-[node name="Icon" type="TextureRect" parent="Canvas/HUDOverlay/Stone" unique_id=697233532]
-custom_minimum_size = Vector2(16, 16)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("stone")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Text" type="Label" parent="Canvas/HUDOverlay/Stone" unique_id=1265608925]
-layout_mode = 2
-theme_override_font_sizes/font_size = 8
-text = "STONE READY  |  RMB Throw"
 
 [node name="Prompt" type="PanelContainer" parent="Canvas/HUDOverlay" unique_id=254064507]
 layout_mode = 0
-offset_left = 150.0
-offset_top = 302.0
-offset_right = 490.0
+offset_left = 200.0
+offset_top = 312.0
+offset_right = 440.0
 offset_bottom = 328.0
 mouse_filter = 2
+theme_override_styles/panel = SubResource("light_panel")
 
 [node name="Text" type="Label" parent="Canvas/HUDOverlay/Prompt" unique_id=389327488]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 7
 horizontal_alignment = 1
 
 [node name="TitleScreen" type="Control" parent="Canvas" unique_id=2076104971]
@@ -198,7 +246,7 @@ mouse_filter = 2
 [node name="Eyebrow" type="Label" parent="Canvas/TitleScreen/Panel/Content" unique_id=1885650815]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "CHEF GAME"
+text = "A PUZZLE ADVENTURE"
 horizontal_alignment = 1
 
 [node name="Title" type="Label" parent="Canvas/TitleScreen/Panel/Content" unique_id=49699839]
@@ -210,7 +258,7 @@ horizontal_alignment = 1
 [node name="Subtitle" type="Label" parent="Canvas/TitleScreen/Panel/Content" unique_id=279216774]
 layout_mode = 2
 theme_override_font_sizes/font_size = 8
-text = "An invitation. Three ingredients. One enormous spatula."
+text = "An invitation. A hungry King. One enormous spatula."
 horizontal_alignment = 1
 
 [node name="Ingredients" type="HBoxContainer" parent="Canvas/TitleScreen/Panel/Content" unique_id=1780093233]
@@ -248,6 +296,13 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Item4" type="TextureRect" parent="Canvas/TitleScreen/Panel/Content/Ingredients"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="New" type="Button" parent="Canvas/TitleScreen/Panel/Content" unique_id=1130981175]
 custom_minimum_size = Vector2(226, 27)
 layout_mode = 2
@@ -261,6 +316,29 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Continue your journey"
 metadata/action = "continue"
+
+[node name="More" type="HBoxContainer" parent="Canvas/TitleScreen/Panel/Content"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 6
+
+[node name="Settings" type="Button" parent="Canvas/TitleScreen/Panel/Content/More"]
+custom_minimum_size = Vector2(72, 24)
+layout_mode = 2
+text = "Settings"
+metadata/action = "settings"
+
+[node name="Credits" type="Button" parent="Canvas/TitleScreen/Panel/Content/More"]
+custom_minimum_size = Vector2(72, 24)
+layout_mode = 2
+text = "Credits"
+metadata/action = "credits"
+
+[node name="Quit" type="Button" parent="Canvas/TitleScreen/Panel/Content/More"]
+custom_minimum_size = Vector2(72, 24)
+layout_mode = 2
+text = "Quit"
+metadata/action = "exit"
 
 [node name="Motto" type="Label" parent="Canvas/TitleScreen/Panel/Content" unique_id=822381556]
 layout_mode = 2
@@ -286,11 +364,12 @@ grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Canvas/DialogueScreen" unique_id=286328606]
 layout_mode = 0
-offset_left = 64.0
-offset_top = 204.0
-offset_right = 576.0
-offset_bottom = 328.0
+offset_left = 96.0
+offset_top = 256.0
+offset_right = 544.0
+offset_bottom = 330.0
 mouse_filter = 1
+theme_override_styles/panel = SubResource("dialogue_panel")
 
 [node name="Content" type="VBoxContainer" parent="Canvas/DialogueScreen/Panel" unique_id=1985440863]
 layout_mode = 2
@@ -298,13 +377,13 @@ mouse_filter = 2
 
 [node name="Speaker" type="Label" parent="Canvas/DialogueScreen/Panel/Content" unique_id=1463266032]
 layout_mode = 2
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 8
 
 [node name="Body" type="RichTextLabel" parent="Canvas/DialogueScreen/Panel/Content" unique_id=66397010]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
-theme_override_font_sizes/normal_font_size = 9
+theme_override_font_sizes/normal_font_size = 8
 
 [node name="Footer" type="HBoxContainer" parent="Canvas/DialogueScreen/Panel/Content" unique_id=1378317469]
 layout_mode = 2
@@ -342,10 +421,10 @@ color = Color(0.025, 0.04, 0.07, 0.74)
 
 [node name="Panel" type="PanelContainer" parent="Canvas/PauseScreen" unique_id=83461349]
 layout_mode = 0
-offset_left = 184.0
-offset_top = 79.0
-offset_right = 456.0
-offset_bottom = 239.0
+offset_left = 160.0
+offset_top = 30.0
+offset_right = 480.0
+offset_bottom = 330.0
 mouse_filter = 1
 
 [node name="Content" type="VBoxContainer" parent="Canvas/PauseScreen/Panel" unique_id=978763551]
@@ -357,6 +436,26 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "A MOMENT'S REST"
 horizontal_alignment = 1
+
+; what you were doing and how to do it, so coming back from a break you
+; don't have to restart to find your feet. hud.gd fills both in
+[node name="Objective" type="Label" parent="Canvas/PauseScreen/Panel/Content"]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Now: "
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Controls" type="Label" parent="Canvas/PauseScreen/Panel/Content"]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.84, 0.88, 1)
+theme_override_font_sizes/font_size = 7
+text = "Controls"
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Resume" type="Button" parent="Canvas/PauseScreen/Panel/Content" unique_id=750478052]
 custom_minimum_size = Vector2(0, 26)
@@ -370,6 +469,12 @@ layout_mode = 2
 text = "Return to title"
 metadata/action = "title"
 
+[node name="SettingsButton" type="Button" parent="Canvas/PauseScreen/Panel/Content"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+text = "Settings"
+metadata/action = "settings"
+
 [node name="Quit" type="Button" parent="Canvas/PauseScreen/Panel/Content" unique_id=336851209]
 custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
@@ -381,6 +486,324 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 7
 text = "Your progress is saved automatically."
 horizontal_alignment = 1
+
+[node name="CreditsScreen" type="Control" parent="Canvas"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="Canvas/CreditsScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.04, 0.07, 0.86)
+
+[node name="Panel" type="PanelContainer" parent="Canvas/CreditsScreen"]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 30.0
+offset_right = 516.0
+offset_bottom = 330.0
+mouse_filter = 1
+
+[node name="Content" type="VBoxContainer" parent="Canvas/CreditsScreen/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Title" type="Label" parent="Canvas/CreditsScreen/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="Made" type="Label" parent="Canvas/CreditsScreen/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "A Royal Feast was made for CS276 by"
+horizontal_alignment = 1
+
+[node name="Team" type="Label" parent="Canvas/CreditsScreen/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Duc  -  Level 1, the Tomato Garden\nAri  -  Level 2, the Moon Cave\nYash  -  Level 3, the River Crossing\nVik  -  Level 4, the Dark Forest\nSheli  -  Level 5, Emberfall Forge"
+horizontal_alignment = 1
+
+[node name="Art" type="Label" parent="Canvas/CreditsScreen/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Artwork, pixel font, music and sounds:\nNinja Adventure by Pixel-boy & AAA\nEruption backdrops: Pyroclast by Firepious\nVolcano music and hit sound: made by the team"
+horizontal_alignment = 1
+
+[node name="Engine" type="Label" parent="Canvas/CreditsScreen/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "Made with Godot 4.7"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="Canvas/CreditsScreen/Panel/Content"]
+custom_minimum_size = Vector2(150, 26)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "Back"
+metadata/action = "back"
+
+[node name="SettingsScreen" type="Control" parent="Canvas"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="Canvas/SettingsScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.04, 0.07, 0.86)
+
+[node name="Panel" type="PanelContainer" parent="Canvas/SettingsScreen"]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 22.0
+offset_right = 466.0
+offset_bottom = 338.0
+mouse_filter = 1
+
+[node name="Content" type="VBoxContainer" parent="Canvas/SettingsScreen/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="Canvas/SettingsScreen/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="VolumeLabel" type="Label" parent="Canvas/SettingsScreen/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Volume"
+horizontal_alignment = 1
+
+[node name="Volume" type="HSlider" parent="Canvas/SettingsScreen/Panel/Content"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Mute" type="CheckButton" parent="Canvas/SettingsScreen/Panel/Content"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+text = "Mute all sound"
+metadata/action = "mute"
+
+[node name="Shake" type="CheckButton" parent="Canvas/SettingsScreen/Panel/Content"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+text = "Screen shake and hit freeze"
+metadata/action = "shake"
+
+[node name="Flash" type="CheckButton" parent="Canvas/SettingsScreen/Panel/Content"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+text = "Reduced flashing"
+metadata/action = "flash"
+
+[node name="Guide" type="CheckButton" parent="Canvas/SettingsScreen/Panel/Content"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+text = "Show the way (guide arrow)"
+metadata/action = "guide"
+
+; accessibility, last playtest round: bigger text, a colour-blind filter and
+; rebindable keys. the two cycling buttons show their current value
+[node name="TextSize" type="Button" parent="Canvas/SettingsScreen/Panel/Content"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+text = "Text size: Normal"
+metadata/action = "text_size"
+
+[node name="Colour" type="Button" parent="Canvas/SettingsScreen/Panel/Content"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+text = "Colour-blind mode: Off"
+metadata/action = "colour"
+
+[node name="Controls" type="Button" parent="Canvas/SettingsScreen/Panel/Content"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+text = "Change controls"
+metadata/action = "controls"
+
+[node name="Back" type="Button" parent="Canvas/SettingsScreen/Panel/Content"]
+custom_minimum_size = Vector2(150, 26)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "Back"
+metadata/action = "back"
+
+; click a key, then press the new one. escape cancels. the R, Z and F puzzle
+; keys aren't on here on purpose, they're shown on screen in each level
+[node name="ControlsScreen" type="Control" parent="Canvas"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="Canvas/ControlsScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.04, 0.07, 0.86)
+
+; shorter now dodge and jump aren't on it, so there's no big gap above Back
+[node name="Panel" type="PanelContainer" parent="Canvas/ControlsScreen"]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 50.0
+offset_right = 466.0
+offset_bottom = 304.0
+mouse_filter = 1
+
+[node name="Content" type="VBoxContainer" parent="Canvas/ControlsScreen/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="Canvas/ControlsScreen/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "CONTROLS"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Canvas/ControlsScreen/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "Click a key, then press the new one. Controllers work too."
+horizontal_alignment = 1
+
+[node name="Up" type="HBoxContainer" parent="Canvas/ControlsScreen/Panel/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Canvas/ControlsScreen/Panel/Content/Up"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "Move up"
+
+[node name="Key" type="Button" parent="Canvas/ControlsScreen/Panel/Content/Up"]
+custom_minimum_size = Vector2(96, 20)
+layout_mode = 2
+text = "W"
+metadata/action = "key:up"
+
+[node name="Down" type="HBoxContainer" parent="Canvas/ControlsScreen/Panel/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Canvas/ControlsScreen/Panel/Content/Down"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "Move down"
+
+[node name="Key" type="Button" parent="Canvas/ControlsScreen/Panel/Content/Down"]
+custom_minimum_size = Vector2(96, 20)
+layout_mode = 2
+text = "W"
+metadata/action = "key:down"
+
+[node name="Left" type="HBoxContainer" parent="Canvas/ControlsScreen/Panel/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Canvas/ControlsScreen/Panel/Content/Left"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "Move left"
+
+[node name="Key" type="Button" parent="Canvas/ControlsScreen/Panel/Content/Left"]
+custom_minimum_size = Vector2(96, 20)
+layout_mode = 2
+text = "W"
+metadata/action = "key:left"
+
+[node name="Right" type="HBoxContainer" parent="Canvas/ControlsScreen/Panel/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Canvas/ControlsScreen/Panel/Content/Right"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "Move right"
+
+[node name="Key" type="Button" parent="Canvas/ControlsScreen/Panel/Content/Right"]
+custom_minimum_size = Vector2(96, 20)
+layout_mode = 2
+text = "W"
+metadata/action = "key:right"
+
+[node name="Interact" type="HBoxContainer" parent="Canvas/ControlsScreen/Panel/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Canvas/ControlsScreen/Panel/Content/Interact"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "Interact / talk"
+
+[node name="Key" type="Button" parent="Canvas/ControlsScreen/Panel/Content/Interact"]
+custom_minimum_size = Vector2(96, 20)
+layout_mode = 2
+text = "W"
+metadata/action = "key:interact"
+
+[node name="Fixed" type="Label" parent="Canvas/ControlsScreen/Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.84, 0.88, 1)
+theme_override_font_sizes/font_size = 7
+text = "Swing: left click or X / RT.  Aim: mouse or right stick.  Puzzles: R or Y resets, Z or LB undoes.  Pause: Esc or Start."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ResetKeys" type="Button" parent="Canvas/ControlsScreen/Panel/Content"]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Reset to default"
+metadata/action = "keys_reset"
+
+[node name="Back" type="Button" parent="Canvas/ControlsScreen/Panel/Content"]
+custom_minimum_size = Vector2(150, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "Back"
+metadata/action = "controls_back"
 
 [node name="EndingScreen" type="Control" parent="Canvas" unique_id=1148463266]
 visible = false
@@ -404,11 +827,11 @@ color = Color(0.025, 0.04, 0.07, 0)
 [node name="Content" type="VBoxContainer" parent="Canvas/EndingScreen" unique_id=673346774]
 layout_mode = 0
 offset_left = 40.0
-offset_top = 117.0
+offset_top = 84.0
 offset_right = 600.0
-offset_bottom = 297.0
+offset_bottom = 320.0
 mouse_filter = 2
-theme_override_constants/separation = 22
+theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="Canvas/EndingScreen/Content" unique_id=1566852461]
 layout_mode = 2
@@ -422,10 +845,20 @@ theme_override_font_sizes/font_size = 9
 text = "The real cooking adventure is only beginning..."
 horizontal_alignment = 1
 
+; what the trip cost: the stag, every mark left behind, and the time taken.
+; the choices along the way finally get added up in one place, and it gives
+; a reason to go again for a cleaner run. hud.gd fills it in
+[node name="Ledger" type="Label" parent="Canvas/EndingScreen/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.6, 1)
+theme_override_font_sizes/font_size = 8
+text = ""
+horizontal_alignment = 1
+
 [node name="Thanks" type="Label" parent="Canvas/EndingScreen/Content" unique_id=449110355]
 layout_mode = 2
 theme_override_font_sizes/font_size = 9
-text = "Prototype complete - thank you for playing!"
+text = "Thank you for playing!"
 horizontal_alignment = 1
 
 [node name="Return" type="Button" parent="Canvas/EndingScreen/Content" unique_id=225255145]
@@ -438,16 +871,32 @@ metadata/action = "title"
 [node name="Fade" type="AnimationPlayer" parent="Canvas/EndingScreen" unique_id=511546919]
 libraries/ = SubResource("ending_library")
 
+; tucked under the ingredients on the right, it used to sit in the middle of
+; the screen over the objective and the guide arrow
 [node name="Toast" type="PanelContainer" parent="Canvas" unique_id=315331954]
 layout_mode = 0
-offset_left = 108.0
-offset_top = 65.0
-offset_right = 512.0
-offset_bottom = 103.0
+offset_left = 394.0
+offset_top = 44.0
+offset_right = 634.0
+offset_bottom = 60.0
 mouse_filter = 2
+theme_override_styles/panel = SubResource("light_panel")
 
 [node name="Text" type="Label" parent="Canvas/Toast" unique_id=1514429393]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 7
 horizontal_alignment = 1
 autowrap_mode = 3
+
+; colour-blind mode. its own layer above everything, the cutscene included,
+; so the whole picture gets the filter. hud.gd sets the mode
+[node name="ColourFilter" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="Filter" type="ColorRect" parent="ColourFilter"]
+visible = false
+material = SubResource("colour_material")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

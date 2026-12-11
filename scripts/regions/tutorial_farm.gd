@@ -78,14 +78,20 @@ func sync_platforms() -> void:
 		water_collision.set_deferred("disabled", has_slab)
 
 #Detece R key to reset puzzle
-func _unhandled_key_input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	
 #	When key is pressed and not when released
-	if event is InputEventKey and event.pressed and not event.echo:
-#		if key is R then reset puzzle
-		if event.is_action_pressed("restart") and not State.controls_locked:
+	if not event.is_echo():
+#		if key is R then reset puzzle (the "reset" action, Y on a controller too)
+		if event.is_action_pressed("reset") and not State.controls_locked:
 			get_viewport().set_input_as_handled()
 			reset_puzzle.call_deferred()
+#		Z takes back just the last flip (flip_board.gd keeps the history)
+		elif event.is_action_pressed("undo") and not State.controls_locked:
+			get_viewport().set_input_as_handled()
+			var chef := get_tree().get_first_node_in_group("player") as Node2D
+			if not board.undo_flip(chef.global_position):
+				State.notified.emit("Nothing to undo." if board.history.is_empty() else "Step out of the slab's way to undo.")
 
 #Reset all configurations to redo the puzzle
 func reset_puzzle() -> void:
@@ -98,8 +104,6 @@ func reset_puzzle() -> void:
 	chef.velocity = Vector2.ZERO
 	chef.height = 0.0
 	chef.vertical_speed = 0.0
-	chef.hovering = false
-	chef.launch_wind = null
 	chef.attack_time = 0.0
 	chef.attack_cooldown = 0.0
 	chef.dodge_time = 0.0

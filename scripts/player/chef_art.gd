@@ -15,7 +15,5 @@ func _process(_delta: float) -> void:
  slash.frame = clampi(int((1.0-actor.attack_time/0.18)*6),0,5)
  $DodgeRing.visible = actor.dodge_time > 0
  $DodgeRing.position.y = -actor.height+bob
- $HeldRock.visible = State.has_rock
- $HeldRock.position.y = -36-actor.height
  # Put the tool behind the body when aiming away from the camera.
  spatula.z_index = -1 if actor.aim.y < -0.25 else 1

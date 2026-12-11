@@ -224,7 +224,7 @@ position = Vector2(473, 556)
 script = ExtResource("4_0o6un")
 kind = "gate"
 stable_id = "village"
-display_name = "TheMoonCave"
+display_name = "The Moon Cave"
 destination = "cave"
 extra_reach = 6.0
 
@@ -1809,7 +1809,7 @@ position = Vector2(102, 555)
 script = ExtResource("4_0o6un")
 kind = "gate"
 stable_id = "level_3_gate"
-display_name = "Level 3"
+display_name = "The River Crossing"
 description = "I should collect the mushroom before leaving."
 destination = "level_3_terrain"
 requires_item = "mushroom"

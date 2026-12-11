@@ -40,6 +40,10 @@ var socket_blockers: Dictionary = {}
 var active_slab: StaticBody2D
 var pending_source := Vector2i.ZERO
 var pending_destination := Vector2i.ZERO
+# undo history, one entry per finished flip: the slab and the cell it left.
+# simulated playtest: level 3's maze is 23 hits and one slip meant pressing R
+# and doing the lot again, so Z takes back just the last flip
+var history: Array[Dictionary] = []
 
 
 func contains_cell(cell: Vector2i) -> bool:
@@ -101,7 +105,14 @@ func valid_standing_position(world_position: Vector2, slab: StaticBody2D, direct
 #	Cell player need to stand on to flip slab on the direction passed in
 	var standing_cell := get_slab_cell(slab) - direction
 	#check if player's position is valid
-	return world_to_cell(world_position) == standing_cell
+	if world_to_cell(world_position) == standing_cell:
+		return true
+	# bushes cover half of some cells in level 3, so the exact cell can be hard
+	# to get into. being lined up right behind the slab and close to it counts too
+	var offset := cell_to_world(get_slab_cell(slab)) - world_position
+	var along := offset.dot(Vector2(direction))
+	var across := absf(offset.dot(Vector2(direction.y, -direction.x)))
+	return along > 0.0 and along <= cell_size * 1.4 and across < cell_size * 0.45
 
 #A socket is a water cell that can become walkable when slab is flipped on
 #Registers the socket cells at runtime
@@ -113,14 +124,35 @@ func register_socket(cell: Vector2i, blocker: StaticBody2D) -> void:
 func finish_flip(slab: StaticBody2D) -> void:
 	if slab != active_slab:
 		return
+	history.append({"slab": slab, "from": pending_source})
 	occupants.erase(pending_source)
 	occupants[pending_destination] = slab
 	active_slab = null
 	changed.emit()
 
 
+## takes back the last flip. says no while a slab is mid-flip, or if the chef
+## (or anything else) is in the cell the slab would go back to, so undo can
+## never drop a slab on top of you
+func undo_flip(chef_position: Vector2) -> bool:
+	if is_busy() or history.is_empty():
+		return false
+	var last: Dictionary = history.back()
+	var slab: StaticBody2D = last["slab"]
+	var from: Vector2i = last["from"]
+	if occupants.has(from) or chef_position.distance_to(cell_to_world(from)) < cell_size * 0.8:
+		return false
+	history.pop_back()
+	occupants.erase(get_slab_cell(slab))
+	occupants[from] = slab
+	slab.reset_motion(cell_to_world(from))
+	changed.emit()
+	return true
+
+
 func reset_puzzle() -> void:
 	active_slab = null
+	history.clear()
 	occupants.clear()
 	for slab: StaticBody2D in initial_cells:
 #		Get initial cell coordinate of this slab

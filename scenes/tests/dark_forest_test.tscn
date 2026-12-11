@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="chef"]
+[ext_resource type="PackedScene" path="res://scenes/regions/dark_forest.tscn" id="forest"]
+[ext_resource type="Script" path="res://scripts/tests/dark_forest_test.gd" id="test"]
+
+[node name="DarkForestTest" type="Node2D"]
+script = ExtResource("test")
+
+[node name="DarkForest" parent="." instance=ExtResource("forest")]
+
+[node name="Chef" parent="." instance=ExtResource("chef")]
+z_index = 5
+position = Vector2(208, 688)

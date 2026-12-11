@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscenes/volcano_eruption.gd" id="s_script"]
+[ext_resource type="FontFile" path="res://assets/game/font.ttf" id="f_font"]
+[ext_resource type="Theme" path="res://assets/game/ui/royal_feast_theme.tres" id="th"]
+[ext_resource type="Texture2D" path="res://assets/level5/cutscene/pyroclast/01_the_waking.png" id="t_01_the_waking"]
+[ext_resource type="Texture2D" path="res://assets/level5/cutscene/pyroclast/02_the_fury.png" id="t_02_the_fury"]
+[ext_resource type="Texture2D" path="res://assets/level5/cutscene/pyroclast/03_the_fall.png" id="t_03_the_fall"]
+[ext_resource type="Texture2D" path="res://assets/level5/cutscene/pyroclast/04_the_cooling.png" id="t_04_the_cooling"]
+
+[sub_resource type="Animation" id="Animation_card"]
+resource_name = "card_in"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Card:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_card"]
+_data = {
+&"card_in": SubResource("Animation_card")
+}
+
+[node name="VolcanoEruption" type="CanvasLayer"]
+layer = 20
+script = ExtResource("s_script")
+backdrops = Array[Texture2D]([ExtResource("t_01_the_waking"), ExtResource("t_02_the_fury"), ExtResource("t_03_the_fall"), ExtResource("t_04_the_cooling")])
+
+[node name="Back" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+
+; the story, one card at a time over the volcano pictures
+[node name="Card" type="Control" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Black" type="ColorRect" parent="Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.05, 0.04, 0.06, 1)
+
+; the Pyroclast backgrounds (Firepious, see pyroclast/LICENSE.md) at 3x so the
+; pixels stay even. 256x144 x3 is a bit bigger than the screen, the edges crop
+[node name="Backdrop" type="Sprite2D" parent="Card"]
+visible = false
+texture_filter = 1
+position = Vector2(320, 180)
+scale = Vector2(3, 3)
+
+[node name="Band" type="ColorRect" parent="Card"]
+visible = false
+layout_mode = 0
+offset_top = 262.0
+offset_right = 640.0
+offset_bottom = 338.0
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.05, 0.62)
+
+[node name="Text" type="Label" parent="Card"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -40.0
+offset_right = 240.0
+offset_bottom = 40.0
+theme = ExtResource("th")
+theme_override_colors/font_color = Color(0.9490196, 0.8745098, 0.6745098, 1)
+theme_override_colors/font_shadow_color = Color(0.1882353, 0.21960784, 0.28627452, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SkipHint" type="Label" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = -20.0
+offset_right = -8.0
+offset_bottom = -8.0
+theme_override_colors/font_color = Color(0.9490196, 0.8745098, 0.6745098, 1)
+theme_override_colors/font_shadow_color = Color(0.1882353, 0.21960784, 0.28627452, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("f_font")
+theme_override_font_sizes/font_size = 8
+text = "Space  Skip"
+horizontal_alignment = 2
+
+[node name="CardPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_card")

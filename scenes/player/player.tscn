@@ -2,12 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bmh8oiks6u2py" path="res://scripts/player/player.gd" id="1"]
 [ext_resource type="Script" uid="uid://bd4mqcx7mmxhu" path="res://scripts/player/chef_art.gd" id="2"]
-[ext_resource type="Script" uid="uid://chuqwv1qibrj8" path="res://scripts/combat/health.gd" id="3"]
 [ext_resource type="Script" uid="uid://bb6dm586tqyub" path="res://scripts/interaction/interaction.gd" id="4"]
 [ext_resource type="SpriteFrames" uid="uid://cuvdx4hub61p5" path="res://assets/game/chef/chef_frames.tres" id="5"]
 [ext_resource type="Texture2D" uid="uid://bltjix6up1ji3" path="res://assets/game/chef/spatula.png" id="6"]
 [ext_resource type="Texture2D" uid="uid://780v43b0l685" path="res://assets/game/effects/shadow.png" id="7"]
-[ext_resource type="Texture2D" uid="uid://boxp1rseusfww" path="res://assets/game/effects/thrown_rock.png" id="8"]
 [ext_resource type="Texture2D" uid="uid://8haog6rpaeja" path="res://assets/game/chef/slash.png" id="9"]
 [ext_resource type="Texture2D" uid="uid://uxmf6lyjfpvg" path="res://assets/game/effects/wind_ring.png" id="10"]
 
@@ -65,15 +63,6 @@ texture_filter = 1
 texture = ExtResource("10")
 hframes = 4
 frame = 2
-
-[node name="HeldRock" type="Sprite2D" parent="Costume" unique_id=2143389104]
-visible = false
-texture_filter = 1
-position = Vector2(0, -36)
-texture = ExtResource("8")
-
-[node name="Health" type="Node" parent="." unique_id=115524350]
-script = ExtResource("3")
 
 [node name="Interaction" type="Node" parent="." unique_id=641535722]
 script = ExtResource("4")

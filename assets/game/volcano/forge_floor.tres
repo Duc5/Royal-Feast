@@ -1,0 +1,22 @@
+[gd_resource type="TileSet" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/level4/tile_pale.png" id="1_pale"]
+[ext_resource type="Texture2D" path="res://assets/level4/tile_dark.png" id="2_dark"]
+
+; Vik's moon tiles from the Dark Forest, as a 32px tile set so the forge floor
+; can be painted in the editor. Pale tiles are "/" and dark tiles are "\",
+; same rule as MoonBoard.face_of: pale when (x + y) is even.
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pale"]
+texture = ExtResource("1_pale")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dark"]
+texture = ExtResource("2_dark")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_pale")
+sources/1 = SubResource("TileSetAtlasSource_dark")

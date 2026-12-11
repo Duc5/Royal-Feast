@@ -2008,3 +2008,7 @@ theme_override_font_sizes/font_size = 10
 text = "Towards the Moon Cave"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AfterTomatoes" type="Marker2D" parent="."]
+position = Vector2(920, 184)
+
