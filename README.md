@@ -80,7 +80,7 @@ Puzzle Solutions
 
 Level 1: Tomato Garden
 
-Label the lower-left slab A and the upper slab B.
+Aside from the tutorial slab C with one flip to reach the main part of the puzzle, Label the puzzle's lower-left slab A and the upper (near the river) slab B.
 
 1. Push B left.
 2. Push A right three times.
@@ -88,7 +88,7 @@ Label the lower-left slab A and the upper slab B.
 4. Push B right twice.
 5. Push B up.
 
-The slabs will block the stream and form a bridge to the tomatoes.
+Slab B will form a bridge to the tomatoes.
 
 Level 2: The Moon Cave
 
@@ -98,15 +98,22 @@ Level 3: The River Crossing
 
 River section:
 
-Push the southern slab up twice, then push the remaining slabs north in this order: left, right, right, up, left.
-
+River crossing
+Treat the crossing as a grid. The bottom-left slab is (1, 1). Columns count to the right and rows count north, including empty cells. The coordinates below refer to where each slab starts.
+1. Slab (4, 1) flip up twice.
+2. Slab (3, 2) flip left once.
+3. Slab (3, 4) flip right once.
+4. Slab (4, 5) flip right once.
+5. Slab (4, 7) flip up once to stop the water.
+6. Slab (3, 7) flip left once.
+Once the water has stopped, follow the crossing north to the maze checkpoint.
 Maze section:
 
-Label the west slab A, the middle slab C and the north slab B.
+Label the first seen slab A, the second seen slab B, and the uppermost slab C.
 
 1. A: Up twice, then left three times.
-2. C: Left three times, then up twice.
-3. B: Up once, then right four times.
+2. B: Left three times, then up twice.
+3. C: Up once, then right four times.
 4. A: Right eight times.
 
 The weed should sink, opening the way to the Goldencrest wheat.
@@ -121,13 +128,13 @@ Glade:
 
 To complete the puzzle without leaving any scars, follow this sequence:
 
-1. Low stone west twice.
-2. Ledge stone east once.
-3. Corner stone west twice.
-4. Tall stone north once.
-5. Low stone west once.
-6. Tall stone north twice.
-7. Lantern stone north once.
+1. A, the stone just north of the entrance, goes left twice.
+2. B, the stone two tiles directly above the moonwell, goes right once.
+3. C, the stone in the top row, goes left twice.
+4. D, the stone immediately left of the moonwell, goes up once.
+5. Go back to A and flip it left once more.
+6. Go back to D and flip it up twice more.
+7. E, the stone directly below the lantern, goes up once. Move this stone last to light the moonwell without adding scars.
 
 The light will reach the moonwell and reveal the Gilded Stag. Players can then choose to swing the spatula and collect the Gilded venison or lower it and spare the stag.
 
@@ -137,7 +144,15 @@ Level 5: Emberfall Forge
 2. Cross the cooled lava and hit moon stones A and C once each.
 3. Return to the slab and push it south three times onto the lever to open the forge door.
 
-Inside the forge, hit the high stone left twice, the far stone right twice and the near stone down once. This will light the furnace and allow players to collect the Cinderheart pepper.
+Inside the forge, Label the slabs like so:
+1. Slab A: Slab nearest to the top right corner
+2. Slab B: Slab Beam is shining onto at the start
+3. sSlab C: Direclty diagonal down right of slab B 
+
+Solution:
+1. Flip A left twice
+2. Flip C right twice
+3. Flip B down once
 
 Clone and Open
 

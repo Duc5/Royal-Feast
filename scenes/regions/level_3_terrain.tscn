@@ -705,6 +705,9 @@ size = Vector2(20, 56)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ohvqr"]
 size = Vector2(20, 39)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drain_stop"]
+size = Vector2(4, 6)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qhp63"]
 size = Vector2(60.25, 6.5)
 
@@ -3314,6 +3317,12 @@ shape = SubResource("RectangleShape2D_qhp63")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StopSlabs2" unique_id=425598946]
 position = Vector2(616, 429.5)
 shape = SubResource("RectangleShape2D_qhp63")
+
+[node name="DrainSlabStop" type="StaticBody2D" parent="."]
+position = Vector2(577, 417)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DrainSlabStop"]
+shape = SubResource("RectangleShape2D_drain_stop")
 
 [node name="StopWater" type="Area2D" parent="." unique_id=356781241]
 visible = false
